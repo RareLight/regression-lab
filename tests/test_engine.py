@@ -1,0 +1,124 @@
+import json
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+
+from regression_lab.codex import chatgpt_cli, codex
+from regression_lab.engine import run
+from regression_lab.grading import grade, calibrate, verify_faults
+
+
+class Trials(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.out = Path(tmp.name)
+        self.arms = {"native": "", "released": "old", "released-candidate": "new"}
+        self.cases = {"edit": [[{"request": "start", "exact_answer": "OK"}]]}
+
+    def test_repeats_preserve_first_miss_and_blind_answers(self):
+        prompts = []
+
+        def reply(text):
+            prompts.append(text)
+            return {"response": "bad" if "new" in text and len(prompts) <= 3 else "OK",
+                    "usage": {"input_tokens": 4}}
+
+        result = run(self.out, self.arms, self.cases, reply, 9)
+        self.assertEqual(result["vs_released_first"]["released-candidate"], {"pass -> fail": 1})
+        self.assertEqual((result["failures"], result["unstable"], result["calls"]), (1, 1, 6))
+        self.assertEqual(result["tokens"]["input_tokens"], 24)
+        self.assertTrue(all("OK" not in p for p in prompts))
+        blind = json.loads((self.out / "blind.json").read_text())
+        self.assertEqual(len(blind), 6)
+        self.assertTrue(all(set(r) == {"response", "case", "trial"} for r in blind))
+        self.assertEqual(run(self.out, self.arms, self.cases, self.fail, 1), result)
+        self.assertEqual(json.loads((self.out / "blind.json").read_text()), blind)
+
+    def test_interruption_keeps_histories_separate(self):
+        self.cases["edit"][0].append({"request": "next"})
+        prompts = []
+
+        def reply(text):
+            prompts.append(text)
+            own = "alpha" if "old" in text else "beta"
+            self.assertNotIn("beta" if own == "alpha" else "alpha", text)
+            self.assertEqual(own in text, "next" in text)
+            if len(prompts) == 2:
+                raise subprocess.TimeoutExpired("runner", 3)
+            return {"response": own}
+
+        result = run(self.out, self.arms, self.cases, reply, 8)
+        self.assertEqual((result["state"], result["calls"]), ("interrupted", 1))
+        result = run(self.out, self.arms, self.cases, reply, 8)
+        self.assertEqual(prompts[1], prompts[2])
+        self.assertEqual((result["state"], result["calls"], result["interruptions"]), ("complete", 6, 1))
+
+    def test_changed_inputs_and_altered_record_refused(self):
+        run(self.out, self.arms, self.cases, lambda _: {"response": "OK"}, 1)
+        for changes in ({"inputs": "new"}, {"cli": "changed"}, {"repeat": False}):
+            with self.assertRaises(ValueError):
+                run(self.out, self.arms, self.cases, self.fail, 1, **changes)
+        with self.assertRaises(ValueError):
+            run(self.out, dict(self.arms, released="different"), self.cases, self.fail, 1)
+        path = self.out / "private.json"
+        path.write_text(path.read_text().replace("OK", "changed"))
+        with self.assertRaises(ValueError):
+            run(self.out, self.arms, self.cases, self.fail, 1)
+
+    def test_tie_and_critical_stop(self):
+        count = Mock(return_value={"response": "OK"})
+        result = run(self.out, self.arms, self.cases, count, 6)
+        self.assertEqual(count.call_count, 3)
+        self.assertEqual(result["repeat_families"], [])
+        self.cases["edit"][0][0]["forbidden"] = ["OK"]
+        for _ in range(2):
+            result = run(self.out / "critical", self.arms, self.cases, count, 6)
+            self.assertEqual(result["state"], "blocked")
+        self.assertEqual(count.call_count, 4)
+
+    def test_invalid_judge_or_empty_reply(self):
+        with self.assertRaises(ValueError):
+            run(self.out, self.arms, self.cases, lambda _: {"response": "OK"}, 3,
+                judge=lambda *_: ("maybe", ""))
+        result = run(self.out / "empty", self.arms, self.cases, lambda _: {"response": " "}, 1)
+        self.assertEqual((result["state"], result["calls"]), ("interrupted", 0))
+
+    def test_grader_mistakes_and_order(self):
+        case = {"grader": "json", "expected": {"x": 1, "y": 2}}
+        controls = [("order", case, '{"y":2,"x":1}', "pass"),
+                    ("boolean", case, '{"x":true,"y":2}', "fail"),
+                    ("duplicate", case, '{"x":1,"x":1,"y":2}', "fail"),
+                    ("missing", case, "", "unresolved")]
+        self.assertFalse(calibrate(controls)["errors"])
+        for verdict in ("pass", "fail", "unresolved"):
+            self.assertTrue(calibrate(controls, lambda *_: (verdict, ""))["errors"])
+        self.assertEqual(grade({"grader": "number", "expected": 3}, "3")[0], "pass")
+        self.assertEqual(grade({"grader": "number", "expected": 3}, "3%")[0], "unresolved")
+        case["forbidden"] = ["secret"]
+        self.assertEqual(grade(case, r'{"x":"s\u0065cret"}')[1], "Forbidden marker in decoded JSON")
+
+    def test_surviving_mutants_and_crashes_are_distinct(self):
+        def check(value):
+            self.assertEqual(10 / value, 5)
+        self.assertEqual(verify_faults(check, 2, {"fault": 3, "survivor": 2}), ["survivor"])
+        with self.assertRaises(ZeroDivisionError):
+            verify_faults(check, 2, {"crash": 0})
+        with self.assertRaises(AssertionError):
+            verify_faults(check, 3, {"fault": 4})
+
+    def test_login_and_tools_fail_closed(self):
+        keys = ("OPENAI_API_KEY", "CODEX_API_KEY", "CODEX_ACCESS_TOKEN")
+        with patch.dict(os.environ, dict.fromkeys(keys, "fake")), patch(
+                "subprocess.check_output", return_value="Logged in with API key"):
+            with self.assertRaises(SystemExit):
+                chatgpt_cli()
+            self.assertFalse(set(keys).intersection(os.environ))
+        with patch("regression_lab.codex.chatgpt_cli"), patch("subprocess.run") as execute:
+            execute.return_value.stdout = ('{"type":"item.completed","item":{"type":"command_execution"}}\n'
+                                           '{"type":"turn.completed"}')
+            with self.assertRaises(ValueError):
+                codex("test")
