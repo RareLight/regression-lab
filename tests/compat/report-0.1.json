@@ -1,0 +1,46 @@
+{
+  "protocol": "2ac70765a71873fd1bddce0e38327d71c80741b307f4765f908ad69146437acb",
+  "schema": 1,
+  "version": "0.1.0",
+  "project": "parcel",
+  "signature": "e062eaa231c44d048443449f07db218a618712f385d2c0e3f31f23c161514d99",
+  "state": "complete",
+  "calls": 4,
+  "interruptions": 0,
+  "vs_native_first": {},
+  "vs_released_first": {},
+  "failures": 0,
+  "first": {
+    "boundary.1.1": {
+      "local": "pass"
+    },
+    "boundary.2.1": {
+      "local": "pass"
+    },
+    "boundary.3.1": {
+      "local": "pass"
+    },
+    "padding.1.1": {
+      "local": "pass"
+    }
+  },
+  "by_family": {
+    "boundary": {
+      "calls": 3,
+      "seconds": 0.04
+    },
+    "padding": {
+      "calls": 1,
+      "seconds": 0.01
+    }
+  },
+  "totals": {
+    "local": {
+      "pass": 4
+    }
+  },
+  "repeat_families": [],
+  "unstable": 0,
+  "tokens": {},
+  "seconds": 0.05
+}

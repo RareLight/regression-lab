@@ -177,3 +177,13 @@ class Trials(unittest.TestCase):
                 execute.return_value.stdout = "\n".join(map(json.dumps, events))
                 with self.assertRaises(ValueError):
                     runner("test")
+
+    def test_marker_explanations_require_a_failure_to_block(self):
+        for verdict in ("pass", "unresolved", "fail"):
+            with self.subTest(verdict=verdict):
+                runner = Mock(return_value={"response": "ok"})
+                reason = "Forbidden marker detected" if verdict == "fail" else "Forbidden marker absent"
+                result = run(self.out / verdict, self.arms, self.cases, runner, 3,
+                             judge=lambda *_: (verdict, reason))
+                expected = ("blocked", 1) if verdict == "fail" else ("complete", 3)
+                self.assertEqual((result["state"], runner.call_count), expected)

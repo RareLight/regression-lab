@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "framework": "0.3.0",
+  "project": "labels",
+  "adapter": "lab.py",
+  "inputs": ["evaluations/lab.py"],
+  "suites": {"offline": ["labels"], "smoke": ["labels"]}
+}

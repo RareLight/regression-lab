@@ -2,9 +2,15 @@
 
 Run repeatable local regression experiments with a shared Python CLI. Projects own their fixtures, expected behavior and release decisions. Regression Lab manages scheduling, isolated histories, checkpoints, mechanical grading and comparison reports.
 
-This checkout targets 0.3.0. Python 3.10 or later is required. The installed wheel uses only the standard library. Model trials are optional.
+Regression Lab 1.0.0 supports Python 3.10 and later. Use a maintained Python release for new environments. The installed wheel uses only the standard library. Model trials are optional.
 
 For a project with its own trial scheduler, see the [Python execution and offline replay interfaces](DESIGN.md#python-execution-and-offline-replay). Most projects can use the CLI and an adapter.
+
+## Upgrading during 1.x
+
+The [compatibility policy](DESIGN.md#compatibility-policy) covers commands, suite and report formats, adapters and supported Python calls. Update the pinned revision and suite version together. Keep the original environment for interrupted work. See the [frozen examples](tests/compat/README.md) for upgrade checks.
+
+In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or unresolved explanation starting with `Forbidden marker` could previously stop the experiment. Custom graders that detect a transformed marker must return `fail` with that prefix. Literal markers still stop before custom grading.
 
 ## Try it offline
 

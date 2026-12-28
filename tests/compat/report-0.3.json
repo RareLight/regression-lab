@@ -1,0 +1,38 @@
+{
+  "protocol": "1788e3648220d432ed7859207003f4caceed98338c117f8b82d9f95476f13257",
+  "schema": 1,
+  "version": "0.3.0",
+  "project": "labels",
+  "signature": "a4509bb9986e6940f3b4abd3d8ab9b180a49d6081b66d6e522bddc068ab959ec",
+  "state": "complete",
+  "calls": 2,
+  "interruptions": 0,
+  "vs_native_first": {},
+  "vs_released_first": {},
+  "failures": 1,
+  "first": {
+    "labels.1.1": {
+      "local": "pass"
+    },
+    "labels.1.2": {
+      "local": "fail"
+    }
+  },
+  "by_family": {
+    "labels": {
+      "calls": 2,
+      "seconds": 0.0,
+      "mismatch": 1
+    }
+  },
+  "totals": {
+    "local": {
+      "pass": 1,
+      "fail": 1
+    }
+  },
+  "repeat_families": [],
+  "unstable": 0,
+  "tokens": {},
+  "seconds": 0.0
+}

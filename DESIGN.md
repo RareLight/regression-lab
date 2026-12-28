@@ -6,19 +6,26 @@ The starting point was a Python pilot with 40 saved task replies and two judge t
 
 The framework has no project registry, database or server. Project-specific release authorization, tool access, domain claims and package publication remain outside it.
 
-## Compatibility policy for the 0.3 candidate
+## Compatibility policy
 
-Python 3.10 is the minimum. The package version, suite schema and result schema are independent. Pin one exact framework revision and the corresponding package version in each consumer. During 0.x, support the current suite format on that exact package. Preserve read access to schema 1 summaries from 0.1 through 0.3. Reject unknown schema numbers. Resume only in the original environment with unchanged inputs and runner source, even within a package version. A grading change starts a new experiment.
+Starting with 1.0.0, a 1.x upgrade must work with existing documented integrations after updating the two pins. Pin an exact Git revision in the development requirements and match the suite’s `framework` to the installed package version. A stale pin remains an error. The package version, suite schema and result schema are independent.
 
-Before a breaking change, document the affected callers, replacement, migration example and rollback path. Rehearse the change on the independent example and all consumers. The proposed 1.x policy is to retain documented commands and hooks throughout the major version, announce deprecations at least one minor version before removal, and reserve breaking changes for a new major version. The 1.x commitment begins only after the interface is approved.
+| Public surface | 1.x commitment |
+| --- | --- |
+| CLI | Preserve documented commands, options and exit meanings. Use JSON for automation. Human-readable layout may change. |
+| Suite and reports | Accept schema 1 suites after repinning. Preserve field meanings and read schema 1 summaries from 0.1 onward. Readers should ignore additional optional fields. Reject unknown schemas. |
+| Project adapters | Keep the documented `cases`, `offline`, `grade`, `preflight` and `arms` calls and return conventions. |
+| Python | Preserve the documented calls to `engine.run`, `codex.CodexRunner`, `replay.verify`, `grading.grade`, `grading.calibrate`, `grading.verify_faults`, `skills.source`, `skills.comparison` and `skills.snapshots`. |
 
-| Surface | Support decision | Known callers and migration work |
-| --- | --- | --- |
-| CLI, declarative suite, adapter hooks and schema 1 summary | Documented interfaces for project adoption | Parcel and all three consumers. Keep the example runnable outside the checkout. |
-| `grading.grade`, `calibrate`, `verify_faults` and `skills.source`, `comparison`, `snapshots` | Supported utilities within the pinned release | Prompt Workshop uses calibration and snapshots. Project Realignment uses fault detection. The marketplace compares plugin combinations. |
-| `engine.run`, `codex.CodexRunner` and `replay.verify` | Supported Python interfaces within the pinned release | Prompt Workshop runs the pilot and custom paired trials. Marketplace tests inject an offline runner. |
-| Hashing, summary construction, raw Codex functions and flags | Internal, revision-specific | Use the runner's execution metadata and the offline verifier. |
-| Checkpoint, saved plan, reviewer implementation and temporary files | Private implementation details | Use the CLI to resume and validate. Edit only the verdict and reason in review sheets. Keep the original environment to read old private evidence. |
+Patch releases correct defects and security issues. Minor releases may add optional features. Deprecate a supported interface publicly at least one minor release before removing it. Retain the old interface throughout the major version. Breaking changes require a new major version. Document affected callers, the replacement, a migration example and rollback. Rehearse upgrades on Parcel and all three consumers before release.
+
+- **Python support.** Keep the Python 3.10 minimum throughout 1.x. Test CPython 3.10 through 3.15 in CI and add new stable minors after verification. Python 3.10 is a legacy compatibility target. Choose a [maintained Python](https://devguide.python.org/versions/) for new installations. Announce any minimum increase at least one minor release before a new major.
+- **Behavior.** Document and test changes that can affect grades, stopping rules, prompts or comparison results, including bug fixes. Include a before-and-after example and state which runs need fresh evidence. Keep historical results intact. Start a new experiment after changing grading rules. A successful replay verifies the supplied evidence without promising identical future model answers.
+- **Experiments.** Label experimental features explicitly in documentation and release notes before introduction. Require opt-in and document their limits. They may change or disappear within 1.x. Existing supported features cannot be relabeled to bypass compatibility.
+- **Maintenance.** Maintain the latest release of the current major series. Older lines remain available for reproducibility without guaranteed backports. A major upgrade requires an explicit project decision.
+- **Private details.** Hash functions, summary construction, Codex flags, temporary files, checkpoint layouts, saved plans and reviewer internals can change. Resume requires the original environment, source and inputs, even within one package version. Use the supported replay and review commands to inspect evidence.
+
+The [compatibility tests](tests/compat/README.md) exercise archived suites, adapters and reports against the installed wheel. Preserve these examples when extending the suite. Verify restored environments and old reports independently of new runs.
 
 ## Suite format 1
 
@@ -39,7 +46,7 @@ Replace the command and cases in the suite with `"adapter": "lab.py"`. Put the f
 
 - `cases()` returns the same family mapping as a declarative suite. Load project data locally.
 - `offline(request)` takes only the request and returns a dictionary with a nonempty string `response`. Use temporary workspaces and explicit timeouts for code checks. A command error interrupts the experiment. Represent a completed behavioral failure with an observable response.
-- Optional `grade(case, response)` returns a verdict and reason. Supported verdicts are `pass`, `fail` and `unresolved`. Use the built-in grader where possible. Preserve the forbidden marker check when overriding it.
+- Optional `grade(case, response)` returns a verdict and reason. Supported verdicts are `pass`, `fail` and `unresolved`. Use the built-in grader where possible. Literal forbidden markers fail before custom grading. For a marker detected in decoded or transformed text, return `("fail", "Forbidden marker in decoded text")`. The prefix `Forbidden marker` on a failure signals an immediate stop. Other failures remain ordinary misses.
 - Optional `preflight()` should raise ValueError for failed calibration before starting trials. Use `grading.calibrate` on labeled controls. Use `grading.verify_faults` with a valid input and faulty variants. An assertion represents detection. A crash propagates.
 - Optional `arms(baseline, candidate)` receives two paths or None and returns a mapping of identifier to guidance text for live trials. Use `native` for no supplied guidance. Suffix a candidate with `-candidate` to compare it with its released counterpart. The optional skills helpers deduplicate identical Markdown. Changes outside that text require separate verification.
 
@@ -68,7 +75,7 @@ def check(out, arms, families, judge):
 
 Replay supports completed checkpoints with recorded state from 0.2 onward and a migration reader for the original unversioned pilot. Those pilot files lack checksums. Use only trusted local evidence. For older experiments without recorded completion state, use the original installation. Replay checks observable results across versions. Resume additionally requires an unchanged protocol and inputs.
 
-For rollback restore the entire consumer revision, including its adapter, requirements and suite version. Keep a separate 0.2.0 environment at `e0bd9adce765da77cca2566a9392065cf2aabd46` for its unfinished trials.
+For rollback restore the entire consumer revision, including its adapter, requirements and suite version. For example, to restore 0.3.0 use the corresponding consumer commit and its environment at framework revision `65424960cb80645482c9e07c9d2f5875b3849aa0`.
 
 ## Results and upgrades
 

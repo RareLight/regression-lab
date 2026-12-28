@@ -215,7 +215,7 @@ def run(out, arms, families, runner, limit, cli="test", *, project="lab", inputs
             elif (record["prompt"] != digest(text) or not record["response"].strip()
                     or score(case, record["response"]) != (record["verdict"], record["reason"])):
                 raise ValueError("Conversation changed")
-            if record["reason"].startswith("Forbidden marker"):
+            if record["verdict"] == "fail" and record["reason"].startswith("Forbidden marker"):
                 return "blocked"
             results.setdefault(label, set()).add(record["verdict"])
             text += "\nPrevious assistant reply\n" + record["response"]

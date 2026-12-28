@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "framework": "0.1.0",
+  "project": "parcel",
+  "command": ["python3", "parcel.py"],
+  "inputs": ["parcel.py"],
+  "cases": {
+    "boundary": [
+      [{"request": "49999", "exact_answer": "standard"}],
+      [{"request": "50000", "exact_answer": "standard"}],
+      [{"request": "50001", "exact_answer": "manual"}]
+    ],
+    "padding": [[{"request": "050001", "exact_answer": "manual"}]]
+  },
+  "suites": {
+    "offline": ["boundary", "padding"],
+    "smoke": ["boundary"],
+    "targeted": ["boundary", "padding"],
+    "release": ["boundary", "padding"]
+  }
+}

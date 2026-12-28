@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stage 13 complete.** All three consumers adopted the [0.3.0 development release](https://github.com/RareLight/regression-lab/releases/tag/v0.3.0). See the [Python integration and verification record](#13-support-direct-python-integrations).
+**Stage 14.** See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -172,7 +172,7 @@ Use this decision table to score the **claim and the recommended action** separa
 | P2 · Ambiguous grading and schema contracts | A boolean or float passed as schema 1. A conflicting exact answer overrode a JSON key. An unknown result version printed as schema 1. The CLI rejects these inputs and retains a valid historical reader. |
 | Maintenance · Shared versus local rules | Parcel uses the declarative command. The plugins use adapters and the marketplace tests handoff history. Keep the common scheduler, evidence checks and agreement comparison. Keep examples, rubrics, judgment and activation local. A provider abstraction, new persistence service or automatic consensus would add migration cost without addressing these faults. |
 
-The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](DESIGN.md#compatibility-policy-for-the-03-candidate) before promising stability.
+The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](DESIGN.md#compatibility-policy) before promising stability.
 
 #### 12D. Verify compatibility and decide readiness
 
@@ -226,4 +226,19 @@ All 89 consumer tests passed in fresh environments. The new verifier reproduced 
 | Project Realignment | [Passed at `42cf3af`](https://github.com/RareLight/project-realignment/actions/runs/52298425086) | `505e11b` |
 | Plugin Marketplace | [Passed at `e765fee`](https://github.com/RareLight/plugin-marketplace/actions/runs/52298429403) | `bc40a2c` |
 
-The plugin versions stayed unchanged and both source package trees matched the marketplace copies. Restore the complete consumer revision with its original environment for unfinished 0.2.0 trials. The direct integration migration is complete. The [proposed 1.x compatibility policy](DESIGN.md#compatibility-policy-for-the-03-candidate) remains a separate release decision.
+The plugin versions stayed unchanged and both source package trees matched the marketplace copies. Restore the complete consumer revision with its original environment for unfinished 0.2.0 trials. The direct integration migration is complete. The [1.x compatibility policy](DESIGN.md#compatibility-policy) was adopted in stage 14.
+
+### 14. Verify the 1.0 compatibility policy
+
+- [x] Pin Node 24 actions and schedule weekly GitHub Actions updates in all four repositories. Verify hosted checks and annotations.
+- [x] Adopt the [compatibility policy](DESIGN.md#compatibility-policy) and retain [historical test inputs](tests/compat/README.md).
+- [x] Check the existing scheduler with positive, negative and unresolved grades. Fix false critical stops and retain real marker controls.
+- [x] Verify the release wheel, old reports, replay, refusal to resume incompatible runs and rollback. Challenge the tests with deliberate faults.
+- [ ] Verify hosted checks, publish the signed release and compare the downloaded wheel to the tested build.
+- [ ] Pin all consumers, verify their hosted checks and record the release and rollback revisions.
+
+**Review against 0.3.0.** A custom grader returning `pass` or `unresolved` with the reason “Forbidden marker absent” previously blocked after one call. The engine now requires a failure to trigger that stop. With three arms both controls completed all three calls. A detected marker still stopped after one call, including on resume. Start a fresh run for a previously affected experiment.
+
+A deliberate bypass of the adapter grader initially survived because the default judge agreed on both verdicts. The revised synthetic example uses a label prefix accepted only by the custom grader. The published 0.3.0 wheel confirmed the expected result. All six deliberate faults then produced assertion failures. They covered accepting a stale pin, printing the wrong historical version, skipping the custom judge or preflight, ignoring a literal marker and blocking a harmless explanation.
+
+The local release wheel passed the framework suite on Python 3.10, 3.12 and 3.15. The three projects passed 89 tests and 72 previously saved replies matched, including the original judge trials. Parcel and all three consumers read old reports, refused cross-version resume without changing their checkpoints and rolled back to 0.3.0. This review used deterministic checks, synthetic trials and offline replay. It measured no new model behavior.
