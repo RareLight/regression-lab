@@ -1,5 +1,10 @@
 name: Offline regression checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 6 * * 3'
 permissions:
   contents: read
 jobs:

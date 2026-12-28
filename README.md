@@ -102,3 +102,9 @@ Treat the entire run directory as private. The JSON summary and Markdown report 
 Read [design and compatibility](DESIGN.md) for scoring, historical comparisons, safe upgrades and limitations. See the [implementation checklist](IMPLEMENTATION_CHECKLIST.md) for adoption and release criteria.
 
 Licensed under the [GNU Affero General Public License version 3 only](LICENSE).
+
+## Routine monitoring
+
+GitHub Actions runs the installed-wheel tests and Parcel offline every Wednesday at 06:07 UTC as well as on pushes and pull requests. The three consumers run their own offline checks at staggered times. Dependabot proposes weekly GitHub Actions updates separately. Scheduled runs make no model calls and publish no releases.
+
+For a failure, retain the first failing run and compare its Python version, exact dependency revision and fixture with the last passing run. Reproduce the smallest failure locally. Check the nearest valid control before adjusting expectations. Keep project-specific cases and installed-host trials with their owners. Change the shared runner when the defect affects its contract or more than one consumer needs the same behavior.
