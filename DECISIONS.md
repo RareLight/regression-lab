@@ -1,6 +1,13 @@
 # Regression Lab decisions
 
-Draft for the [historical review pilot](EXPERIMENTS.md#review-prior-evidence). Keep shared methodology here. Link to the owning project's evidence for individual tests. Use the [entry template](EXPERIMENT_RECORD.md#decision-register-entry) for new topics.
+Optional reference for [historical review](EXPERIMENTS.md#review-prior-evidence). Keep shared methodology here. Link to the owning project's evidence for individual tests. Use the [entry template](EXPERIMENT_RECORD.md#decision-register-entry) for new topics.
+
+## Routine use of decision registers
+
+**2026-12-28 · Deferred** — Keep the registers available for individual questions. Skip integrating the full procedure into consumer workflows. The [matched pilot](HISTORY_PILOT.md#results) found fewer report requests, higher total input and no improvement in the scored decisions.
+
+- **Conditional.** Both workflows passed eight initial and four reserved decisions after adjudication. Short document menus made the baseline effective. The [earlier heading lookup](IMPLEMENTATION_CHECKLIST.md#21-finding-prior-decisions) measured topic matching alone.
+- **Reconsider when** actual reviews repeatedly overlook relevant prior work. Compare a single relevant entry with ordinary search on fresh cases, including changed requirements. Measure maintenance effort and check for assumptions imported from old examples.
 
 ## Evidence behind a passing offline check
 
@@ -22,7 +29,7 @@ Draft for the [historical review pilot](EXPERIMENTS.md#review-prior-evidence). K
 
 ## Shared automation for experiment history
 
-**2026-12-28 · Deferred** — Keep the [existing runner](src/regression_lab/engine.py) and [experiment record](EXPERIMENT_RECORD.md). The [automation review](PILOTS.md#automation-decisions) measured fault detection. It did not measure time saved by new infrastructure. The decision registers are a documentation pilot. Their effect on research effort remains unknown.
+**2026-12-28 · Deferred** — Keep the [existing runner](src/regression_lab/engine.py) and [experiment record](EXPERIMENT_RECORD.md). The [automation review](PILOTS.md#automation-decisions) measured fault detection. It did not measure time saved by new infrastructure. The [register pilot](#routine-use-of-decision-registers) measured model calls separately.
 
 | Proposal | Why defer it | Reopen when |
 | --- | --- | --- |

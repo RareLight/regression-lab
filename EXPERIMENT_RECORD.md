@@ -39,7 +39,7 @@ Link private evidence here. Separate automatic grades, reviewer verdicts and adj
 
 ## Decision register entry
 
-Keep one searchable `DECISIONS.md` per project. Use a stable topic heading without a date, version or verdict so links survive a change of mind. Copy only the sanitized entry below. Keep run details and unpublished cases in the private record.
+Optional for projects using a searchable `DECISIONS.md`. Use a stable topic heading without a date, version or verdict so links survive a change of mind. Copy only the sanitized entry below. Keep run details and unpublished cases in the private record.
 
 ```md
 ## Topic people will search for

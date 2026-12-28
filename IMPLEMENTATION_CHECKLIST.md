@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stages 20–21.** The [historical review procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) now have a [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history). The consumer reports linked there cover the coordinator and installed trials that were pending at Stage 17. See the [lookup check](#21-finding-prior-decisions) before comparing the pilot with the previous workflow.
+**Stages 20–22 complete.** The [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred. The next cross-project work is desktop verification.
 
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
@@ -332,5 +332,12 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - We used isolated, tool-free Codex CLI 0.180.0 sessions with gpt-6.3-astra at low effort. Each lookup received eight synthetic questions together and a sorted list of the eight second-level register headings. No project files, private runs or prior messages were accessible. A match required the exact heading of the owning topic.
 - The first lookup matched 6/8. The repeat matched 5/8. Both missed the optional guide link and the unwaived score of 12. The repeat also missed checkpoint recovery. Adding each entry's opening decision paragraph to the headings produced 8/8 matches on the same questions. Separate answer checks with the two originally missed entries recovered the decisions, limits and relevant reports.
 - **Limit.** This was a supplied index and one expanded lookup. It did not test unaided repository search, measure time saved or establish that the extra context caused the improvement. Use the topic and opening rationale when a title is ambiguous. Treat these examples as known controls. Reserve fresh questions for the comparison with the prior workflow.
+
+### 22. Comparing historical review with the existing workflow
+
+- [x] Freeze the cutoff, candidate, decision criteria, eight screening pairs and four reserved pairs. Verify that both configurations have the same report choices and receive no future outcomes.
+- [x] Compare independent selections and recommendations. Save blind judgments and disagreements before revealing labels. Verify the selected texts and replay all 48 author replies.
+- [x] Check the frozen workflow against the reserved pairs. Neither configuration gained a decision on the screen, so no split required a repeat or revision.
+- [x] Record the [decision and limitations](HISTORY_PILOT.md#review-and-limitations). Revisit selective retrieval only if actual reviews repeatedly miss prior evidence. Carry the unsupported zero assumption into semantic preservation testing.
 
 **Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.

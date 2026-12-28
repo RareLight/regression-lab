@@ -6,7 +6,9 @@ Use the [experiment record](EXPERIMENT_RECORD.md) in the project's existing note
 
 ## Review prior evidence
 
-Before a consequential change, look up the behavior or failure in the owning project's `DECISIONS.md`. Follow the topic to its report, current implementation and regression case. If there is no entry, search the relevant reports or Git history only as far as needed to resolve the question. Routine fixes with a clear local check can stay local.
+This section is optional. The [historical review pilot](HISTORY_PILOT.md) found that routinely supplying the whole register and procedure increased input without improving decisions in the sample. Routine fixes with a clear local check can stay local.
+
+When prior evidence could change a decision, look up the behavior or failure in the owning project's `DECISIONS.md`. Follow the topic to its report, current implementation and regression case. If there is no entry, search relevant reports or Git history only as far as needed to resolve the question.
 
 1. What did we try, including alternatives we dropped?
 2. What did the evidence establish, and what could the checks have missed?
@@ -76,4 +78,4 @@ Freeze the candidate before opening reserved cases. Verify the actual deliverabl
 
 Keep the full record and raw runs private. Share only a sanitized summary with enough revision, method and result detail for another maintainer to evaluate the decision. Report repeated manual work to the framework with its observed cost or error.
 
-For decisions worth revisiting, update the owning project's [topic entry](EXPERIMENT_RECORD.md#decision-register-entry). Link the evidence and the reason to reconsider. Preserve a superseded decision's rationale and link it to its replacement. The [framework register](DECISIONS.md) covers shared methods. Consumer projects own their product decisions.
+If the project keeps a [topic entry](EXPERIMENT_RECORD.md#decision-register-entry), link the evidence and the reason to reconsider. Preserve a superseded decision's rationale and link it to its replacement. The [framework register](DECISIONS.md) covers shared methods. Consumer projects own their product decisions.
