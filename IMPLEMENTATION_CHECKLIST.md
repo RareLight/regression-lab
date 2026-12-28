@@ -2,7 +2,7 @@
 
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
-**Framework decision after [Stages 15–19](#results-based-iteration-toward-110).** Keep 1.0.0 and the existing consumer pins. The [protocol](EXPERIMENTS.md), [worked example](examples/parcel/EXPERIMENT.md) and [consumer evidence](PILOTS.md) are verified locally. Next, publish the documentation and record the hosted check. Separate consumer behavior trials remain with their owners.
+**Framework decision after [Stages 15–19](#results-based-iteration-toward-110).** Keep 1.0.0 and the existing consumer pins. The [protocol](EXPERIMENTS.md), [worked example](examples/parcel/EXPERIMENT.md) and [consumer evidence](PILOTS.md) are published. The [hosted checks](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed. Next, use the protocol in the consumer projects and bring recurring problems back to the framework.
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -284,7 +284,7 @@ The goal is for a new project to run a defensible experiment, resume it after an
 - [x] Pause and resume the same run. Show how to start a new named run when inputs or grading change. Compare first attempts and preserve failures. Demonstrate replay or historical reporting using the appropriate supported interface.
 - [x] Minimize a failure and distinguish implementation, requirement, fixture, grader and environment problems. Correct a faulty check on both sides, preserve the original evidence and repeat the affected comparison.
 - [x] Decide whether to refine, simplify, keep, discard or defer. Check the frozen candidate on reserved inputs. If a case guides another edit, replace it before claiming fresh confirmation. Retain the smallest useful regression and its valid control.
-- [ ] Publish a worked example with commands, expected observations, limits and a completed decision record. Have a fresh checkout reproduce it without private files, plugins or a custom scheduler.
+- [x] Publish a worked example with commands, expected observations, limits and a completed decision record. Have a fresh checkout reproduce it without private files, plugins or a custom scheduler.
 
 ### 17. Pilot the protocol in the three consumers
 
@@ -317,10 +317,10 @@ Use the linked reports as historical evidence. Reused examples count as known co
 
 ### Evidence and handoff
 
-- **15–16.** The [record](EXPERIMENT_RECORD.md) and [Parcel walkthrough](examples/parcel/EXPERIMENT.md) were exercised with a Git archive of `056b85c` and the released 1.0.0 wheel on Python 3.12.16. The documented shell blocks reproduced all five runs, the one-call pause and resume, rejection across different answer keys and the independent padded boundary check. Local verification is complete. Publication remains open.
+- **15–16.** The [record](EXPERIMENT_RECORD.md) and [Parcel walkthrough](examples/parcel/EXPERIMENT.md) were exercised with a Git archive of `056b85c` and the released 1.0.0 wheel on Python 3.12.16. The documented shell blocks reproduced all five runs, the one-call pause and resume, rejection across different answer keys and the independent padded boundary check. The [published walkthrough](https://github.com/RareLight/regression-lab/blob/4d29be146399fbf60a21b73fa0225eb28a72ce35/examples/parcel/EXPERIMENT.md) matches the tested copy.
 - **17.** The [three consumer pilots](PILOTS.md) tested the scope of existing checks with controlled faults and restored each control. Offline replay verified 50 prior responses. The earlier peer review remained at 29/30 agreements. No new model behavior was measured. The coordinator's depth decision and fresh installed trials remain consumer tasks.
 - **18.** The [automation review](PILOTS.md#automation-decisions) found a narrower remedy. Identify the exact assertion for each claim and check that it fails on the intended fault. All three faults survived the offline smoke command alone and all three were caught by the named tests. No shared code change was accepted, so additional runner fault tests and migration work do not apply.
-- **19.** All 37 framework tests and the four Parcel controls passed with the installed release. Consumer validation and offline suites passed. The public interfaces, Python support, suite and report formats, published wheel, workflows and three consumer pins are unchanged. Keep the released wheel and restore the prior documentation for rollback. No artifact release or consumer upgrade is planned. The new documentation has local checks only.
-- [ ] Record the hosted offline workflow result for the documentation revision after publication. Reopen runner development if a reproducible gap remains after following the protocol.
+- **19.** All 37 framework tests and the four Parcel controls passed with the installed release. Consumer validation and offline suites passed. The public interfaces, Python support, suite and report formats, published wheel, workflows and three consumer pins are unchanged. Keep the released wheel and restore the prior documentation for rollback. No artifact release or consumer upgrade is planned.
+- [x] The [hosted workflow for `4d29be1`](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed the installed-wheel tests and Parcel smoke checks on CPython 3.10 through 3.15. The full experimental walkthrough ran locally. Reopen runner development if a reproducible gap remains after following the protocol.
 
 **Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.
