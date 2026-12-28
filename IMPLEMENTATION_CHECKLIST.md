@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stage 14.** See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
+**Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -234,11 +234,21 @@ The plugin versions stayed unchanged and both source package trees matched the m
 - [x] Adopt the [compatibility policy](DESIGN.md#compatibility-policy) and retain [historical test inputs](tests/compat/README.md).
 - [x] Check the existing scheduler with positive, negative and unresolved grades. Fix false critical stops and retain real marker controls.
 - [x] Verify the release wheel, old reports, replay, refusal to resume incompatible runs and rollback. Challenge the tests with deliberate faults.
-- [ ] Verify hosted checks, publish the signed release and compare the downloaded wheel to the tested build.
-- [ ] Pin all consumers, verify their hosted checks and record the release and rollback revisions.
+- [x] Verify hosted checks, publish the signed release and compare the downloaded wheel to the tested build.
+- [x] Pin all consumers, verify their hosted checks and record the release and rollback revisions.
 
 **Review against 0.3.0.** A custom grader returning `pass` or `unresolved` with the reason “Forbidden marker absent” previously blocked after one call. The engine now requires a failure to trigger that stop. With three arms both controls completed all three calls. A detected marker still stopped after one call, including on resume. Start a fresh run for a previously affected experiment.
 
 A deliberate bypass of the adapter grader initially survived because the default judge agreed on both verdicts. The revised synthetic example uses a label prefix accepted only by the custom grader. The published 0.3.0 wheel confirmed the expected result. All six deliberate faults then produced assertion failures. They covered accepting a stale pin, printing the wrong historical version, skipping the custom judge or preflight, ignoring a literal marker and blocking a harmless explanation.
 
 The local release wheel passed the framework suite on Python 3.10, 3.12 and 3.15. The three projects passed 89 tests and 72 previously saved replies matched, including the original judge trials. Parcel and all three consumers read old reports, refused cross-version resume without changing their checkpoints and rolled back to 0.3.0. This review used deterministic checks, synthetic trials and offline replay. It measured no new model behavior.
+
+[Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) shipped at signed commit `8366ba75ec475edd4f4f89efea63ab1b9d167008`. The [main](https://github.com/RareLight/regression-lab/actions/runs/52300961134) and [signed tag](https://github.com/RareLight/regression-lab/actions/runs/52301294166) workflows passed all 37 tests and the Parcel checks on CPython 3.10 through 3.15. The tested wheel, rebuild from the Git archive and downloaded release asset matched byte for byte. SHA-256 was `65a7a45ec9e729985f999b7c63a36e9a78f98374b47360ccfe1f9ab4fde23591`.
+
+| Consumer | Hosted verification | Restore for 0.3.0 |
+| --- | --- | --- |
+| Prompt Workshop | [Passed at `b592876`](https://github.com/RareLight/prompt-workshop/actions/runs/52301456041) | `e5b9a7c` |
+| Project Realignment | [Passed at `b8fa1d0`](https://github.com/RareLight/project-realignment/actions/runs/52301459395) | `5778cce` |
+| Plugin Marketplace | [Passed at `2b2f2dd`](https://github.com/RareLight/plugin-marketplace/actions/runs/52301464172) | `f689fd7` |
+
+For rollback, restore the listed revision and its 0.3.0 environment together. Both plugin trees matched the marketplace copies. No plugin package or version changed.
