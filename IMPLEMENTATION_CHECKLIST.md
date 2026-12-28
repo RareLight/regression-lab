@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stage 20 pilot.** The [historical review procedure](EXPERIMENTS.md#review-prior-evidence), [entry template](EXPERIMENT_RECORD.md#decision-register-entry) and [draft decisions](DECISIONS.md) are ready for retrospective review. Broader adoption depends on the comparison with the existing workflow.
+**Stages 20–21.** The [historical review procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) now have a [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history). The consumer reports linked there cover the coordinator and installed trials that were pending at Stage 17. See the [lookup check](#21-finding-prior-decisions) before comparing the pilot with the previous workflow.
 
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
@@ -324,5 +324,13 @@ Use the linked reports as historical evidence. Reused examples count as known co
 - **18.** The [automation review](PILOTS.md#automation-decisions) found a narrower remedy. Identify the exact assertion for each claim and check that it fails on the intended fault. All three faults survived the offline smoke command alone and all three were caught by the named tests. No shared code change was accepted, so additional runner fault tests and migration work do not apply.
 - **19.** All 37 framework tests and the four Parcel controls passed with the installed release. Consumer validation and offline suites passed. The public interfaces, Python support, suite and report formats, published wheel, workflows and three consumer pins are unchanged. Keep the released wheel and restore the prior documentation for rollback. No artifact release or consumer upgrade is planned.
 - [x] The [hosted workflow for `4d29be1`](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed the installed-wheel tests and Parcel smoke checks on CPython 3.10 through 3.15. The full experimental walkthrough ran locally. Reopen runner development if a reproducible gap remains after following the protocol.
+
+### 21. Finding prior decisions
+
+We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-the-fault) again and reviewed the consumer reports against the current package files. The reviewed registers cover eight topics. The following diagnostic tested whether a fresh session could identify a topic from a question.
+
+- We used isolated, tool-free Codex CLI 0.180.0 sessions with gpt-6.3-astra at low effort. Each lookup received eight synthetic questions together and a sorted list of the eight second-level register headings. No project files, private runs or prior messages were accessible. A match required the exact heading of the owning topic.
+- The first lookup matched 6/8. The repeat matched 5/8. Both missed the optional guide link and the unwaived score of 12. The repeat also missed checkpoint recovery. Adding each entry's opening decision paragraph to the headings produced 8/8 matches on the same questions. Separate answer checks with the two originally missed entries recovered the decisions, limits and relevant reports.
+- **Limit.** This was a supplied index and one expanded lookup. It did not test unaided repository search, measure time saved or establish that the extra context caused the improvement. Use the topic and opening rationale when a title is ambiguous. Treat these examples as known controls. Reserve fresh questions for the comparison with the prior workflow.
 
 **Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.
