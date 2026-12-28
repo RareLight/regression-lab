@@ -2,7 +2,9 @@
 
 Run repeatable local regression experiments with a shared Python CLI. Projects own their fixtures, expected behavior and release decisions. Regression Lab manages scheduling, isolated histories, checkpoints, mechanical grading and comparison reports.
 
-This checkout targets 0.2.0. Python 3.10 or later is required. The installed wheel uses only the standard library. Model trials are optional.
+This checkout targets 0.3.0. Python 3.10 or later is required. The installed wheel uses only the standard library. Model trials are optional.
+
+For a project with its own trial scheduler, see the [Python execution and offline replay interfaces](DESIGN.md#python-execution-and-offline-replay). Most projects can use the CLI and an adapter.
 
 ## Try it offline
 
@@ -49,7 +51,7 @@ The example uses local commands for every level. For a model-backed adapter, add
 
 ### Opt-in model comparisons
 
-A live adapter supplies configurations and the user requests. The Codex runner requires a ChatGPT login. It clears API-key overrides, uses an ephemeral read-only working directory and disables shell, plugins, apps, web, hooks, memories and subagents. Inspect [the pinned command](src/regression_lab/codex.py) and all supplied files first. Only send public guidance and synthetic requests. This measures behavior with supplied text. Check real installation, selection, file access and persistent threads separately.
+A live adapter supplies configurations and the user requests. The Codex runner requires a ChatGPT login. It removes API-key overrides from child processes, uses an ephemeral read-only working directory and disables shell, plugins, apps, web, hooks, memories and subagents. Inspect [the pinned command](src/regression_lab/codex.py) and all supplied files first. Only send public guidance and synthetic requests. This measures behavior with supplied text. Check real installation, selection, file access and persistent threads separately.
 
 ```sh
 regression compare --live --baseline /path/to/released/plugin --candidate plugin --name pair --limit 12

@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 from . import __version__
-from .codex import COMMAND, chatgpt_cli, codex
+from .codex import CodexRunner
 from .engine import SCHEMA, digest, markdown, run, save, validate
 from .grading import decode, grade
 from .review import agreement, prepare, reveal
@@ -165,7 +165,8 @@ def execute(args):
             raise ValueError("This suite has no live runner")
         paths = [Path(options[k]) if options[k] else None for k in ("baseline", "candidate")]
         arms = adapter.arms(*paths)
-        runner, cli, command = codex, chatgpt_cli(), COMMAND
+        runner = CodexRunner()
+        cli, command = runner.cli, runner.command
     else:
         if options["baseline"] or options["candidate"] or (adapter and suite != "offline"):
             raise ValueError("Use --live for model comparisons")

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "framework": "0.2.0",
+  "framework": "0.3.0",
   "project": "parcel",
   "command": ["python3", "parcel.py"],
   "inputs": ["parcel.py"],

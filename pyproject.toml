@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "regression-lab"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local regression experiments with bounded comparisons and resumable trials"
 readme = "README.md"
 requires-python = ">=3.10"

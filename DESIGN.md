@@ -6,9 +6,9 @@ The starting point was a Python pilot with 40 saved task replies and two judge t
 
 The framework has no project registry, database or server. Project-specific release authorization, tool access, domain claims and package publication remain outside it.
 
-## Compatibility policy for the 0.2 candidate
+## Compatibility policy for the 0.3 candidate
 
-Python 3.10 is the minimum. The package version, suite schema and result schema are independent. Pin one exact framework revision and the corresponding package version in each consumer. During 0.x, support the current suite format on that exact package. Preserve read access to schema 1 summaries from 0.1 and 0.2. Reject unknown schema numbers. Resume only in the original environment with unchanged inputs and runner source, even within a package version. A grading change starts a new experiment.
+Python 3.10 is the minimum. The package version, suite schema and result schema are independent. Pin one exact framework revision and the corresponding package version in each consumer. During 0.x, support the current suite format on that exact package. Preserve read access to schema 1 summaries from 0.1 through 0.3. Reject unknown schema numbers. Resume only in the original environment with unchanged inputs and runner source, even within a package version. A grading change starts a new experiment.
 
 Before a breaking change, document the affected callers, replacement, migration example and rollback path. Rehearse the change on the independent example and all consumers. The proposed 1.x policy is to retain documented commands and hooks throughout the major version, announce deprecations at least one minor version before removal, and reserve breaking changes for a new major version. The 1.x commitment begins only after the interface is approved.
 
@@ -16,8 +16,8 @@ Before a breaking change, document the affected callers, replacement, migration 
 | --- | --- | --- |
 | CLI, declarative suite, adapter hooks and schema 1 summary | Documented interfaces for project adoption | Parcel and all three consumers. Keep the example runnable outside the checkout. |
 | `grading.grade`, `calibrate`, `verify_faults` and `skills.source`, `comparison`, `snapshots` | Supported utilities within the pinned release | Prompt Workshop uses calibration and snapshots. Project Realignment uses fault detection. The marketplace compares plugin combinations. |
-| `engine.run` | Advanced integration for the pinned release | Prompt Workshop's pilot and marketplace tests invoke it directly. Preserve the replay tests before changing the call boundary. |
-| `engine.digest`, `engine.summarize`, `codex.COMMAND`, `codex.codex`, `codex.chatgpt_cli` | Internal, revision-specific | Prompt Workshop's pilot, replay scripts and adversarial runner import these. Before 1.0, decide which calls can move to the CLI and which need a supported replay or execution hook. |
+| `engine.run`, `codex.CodexRunner` and `replay.verify` | Supported Python interfaces within the pinned release | Prompt Workshop runs the pilot and custom paired trials. Marketplace tests inject an offline runner. |
+| Hashing, summary construction, raw Codex functions and flags | Internal, revision-specific | Use the runner's execution metadata and the offline verifier. |
 | Checkpoint, saved plan, reviewer implementation and temporary files | Private implementation details | Use the CLI to resume and validate. Edit only the verdict and reason in review sheets. Keep the original environment to read old private evidence. |
 
 ## Suite format 1
@@ -45,7 +45,30 @@ Replace the command and cases in the suite with `"adapter": "lab.py"`. Put the f
 
 Offline commands receive request text on standard input. Commands run without a shell. Local programs, adapters and input globs are trusted code and data. Validation imports an adapter and obtains its cases but never calls the built-in model runner. Live requests use the current arm's previous turns only. The CLI sends no answer keys to the runner. Avoid embedding secrets in any fixture.
 
-Direct Python callers use `engine.run(out, arms, families, runner, limit, cli, ...)`. Supply a directory path, named instruction strings, ordered conversations, a callable returning a JSON-serializable reply with a nonempty text `response`, a positive new-call budget and an execution identity. Include runner and grader dependencies in `inputs`. The result is the summary. A custom judge returns a supported verdict and a text reason. The engine stops on literal forbidden markers before calling a custom judge. The judge remains responsible for any additional checks on decoded or transformed data.
+## Python execution and offline replay
+
+Prefer the CLI for ordinary suites. Use Python when a project has a custom schedule, generates distinct follow-up requests for each arm or needs to verify saved trials. Direct Python callers use `engine.run(out, arms, families, runner, limit, cli, ...)`. Supply a directory path, named instruction strings, ordered conversations, a callable returning a JSON-serializable reply with a nonempty text `response`, a positive new-call budget and an execution identity. Include runner and grader dependencies in `inputs`. The result is the summary. A custom judge returns a supported verdict and a text reason. The engine stops on literal forbidden markers before calling a custom judge. The judge remains responsible for any additional checks on decoded or transformed data.
+
+Replace separate imports of the login check, command and model function with one `CodexRunner()` inside the explicit live path. Construction checks the ChatGPT login and records the CLI version. Every call rechecks both, uses a fresh directory and returns a dictionary containing `response` and optional `usage`. API-key overrides are removed from subprocess environments. The caller's environment stays unchanged. A custom scheduler can call `runner(prompt)` directly and record the same metadata.
+
+```python
+from regression_lab import engine, replay
+from regression_lab.codex import CodexRunner
+
+def live(out, arms, families, inputs, judge, limit):
+    runner = CodexRunner()
+    return engine.run(out, arms, families, runner, limit, runner.cli,
+                      command=runner.command, project="example", inputs=inputs, judge=judge)
+
+def check(out, arms, families, judge):
+    return replay.verify(out, arms, families, judge=judge)
+```
+
+`replay.verify` takes a completed run directory and the same arm texts, cases and scoring options. Pass `repeat=False` or `raw=True` if used originally. Supply a trusted offline judge. The verifier uses stored replies in a temporary directory, checks prompt hashes, turn order, verdicts, reasons and summary measurements, and returns the matched reply count. It raises `ValueError` on divergence. It never launches Codex, updates the original run or interprets a reproduced failure as a passing answer. It checks automatic grading only. Keep blind judgments separate.
+
+Replay supports completed checkpoints with recorded state from 0.2 onward and a migration reader for the original unversioned pilot. Those pilot files lack checksums. Use only trusted local evidence. For older experiments without recorded completion state, use the original installation. Replay checks observable results across versions. Resume additionally requires an unchanged protocol and inputs.
+
+For rollback restore the entire consumer revision, including its adapter, requirements and suite version. Keep a separate 0.2.0 environment at `e0bd9adce765da77cca2566a9392065cf2aabd46` for its unfinished trials.
 
 ## Results and upgrades
 

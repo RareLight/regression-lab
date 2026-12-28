@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from regression_lab.codex import chatgpt_cli, codex
+from regression_lab.codex import CodexRunner
 from regression_lab.engine import run
 from regression_lab.grading import grade, calibrate, verify_faults
 
@@ -131,15 +131,49 @@ class Trials(unittest.TestCase):
         with self.assertRaises(AssertionError):
             verify_faults(check, 3, {"fault": 4})
 
-    def test_login_and_tools_fail_closed(self):
+    def test_login_and_version_drift_fail_before_execution(self):
+        with patch("subprocess.run") as execute, patch("subprocess.check_output", side_effect=[
+                "Logged in with API key", "Logged in using ChatGPT", "1",
+                "Logged in using ChatGPT", "2"]):
+            with self.assertRaises(SystemExit):
+                CodexRunner()
+            runner = CodexRunner()
+            with self.assertRaisesRegex(ValueError, "version changed"):
+                runner("test")
+            execute.assert_not_called()
+
+    def test_live_identity_isolation_and_reply(self):
         keys = ("OPENAI_API_KEY", "CODEX_API_KEY", "CODEX_ACCESS_TOKEN")
         with patch.dict(os.environ, dict.fromkeys(keys, "fake")), patch(
-                "subprocess.check_output", return_value="Logged in with API key"):
-            with self.assertRaises(SystemExit):
-                chatgpt_cli()
-            self.assertFalse(set(keys).intersection(os.environ))
-        with patch("regression_lab.codex.chatgpt_cli"), patch("subprocess.run") as execute:
-            execute.return_value.stdout = ('{"type":"item.completed","item":{"type":"command_execution"}}\n'
-                                           '{"type":"turn.completed"}')
-            with self.assertRaises(ValueError):
-                codex("test")
+                "subprocess.check_output", side_effect=["Logged in using ChatGPT", "v1"] * 2
+                ) as check, patch("subprocess.run") as execute:
+            execute.return_value.stdout = (
+                '{"type":"item.completed","item":{"type":"agent_message","text":"OK"}}\n'
+                '{"type":"turn.completed","usage":{"input_tokens":2}}')
+            runner = CodexRunner()
+            self.assertEqual(runner.cli, "v1")
+            self.assertEqual(runner("task"), {"response": "OK", "usage": {"input_tokens": 2}})
+            self.assertEqual(execute.call_args.args, (runner.command,))
+            self.assertEqual(execute.call_args.kwargs["input"], "task")
+            self.assertFalse(execute.call_args.kwargs.get("shell"))
+            for call in [*check.call_args_list, execute.call_args]:
+                self.assertFalse(set(keys).intersection(call.kwargs["env"]))
+            self.assertTrue(all(os.environ[k] == "fake" for k in keys))
+            disabled = {value for flag, value in zip(runner.command, runner.command[1:])
+                        if flag == "--disable"}
+            self.assertTrue({"plugins", "shell_tool", "apps", "hooks"} <= disabled)
+            for option in ("--ignore-user-config", "--no-read-memories", "--no-subagents", "--ephemeral"):
+                self.assertIn(option, runner.command)
+            for flag, value in (("--web-search", "disabled"), ("--sandbox", "read-only")):
+                self.assertEqual(runner.command[runner.command.index(flag) + 1], value)
+
+    def test_unexpected_tools_and_incomplete_turns_fail(self):
+        with patch("subprocess.check_output", side_effect=["Logged in using ChatGPT", "v1"] * 3), patch(
+                "subprocess.run") as execute:
+            runner = CodexRunner()
+            for kind, final in [("command_execution", "turn.completed"), ("agent_message", "turn.failed")]:
+                events = [{"type": "item.completed", "item": {"type": kind, "text": "x"}},
+                          {"type": final}]
+                execute.return_value.stdout = "\n".join(map(json.dumps, events))
+                with self.assertRaises(ValueError):
+                    runner("test")

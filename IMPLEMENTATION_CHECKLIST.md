@@ -172,7 +172,7 @@ Use this decision table to score the **claim and the recommended action** separa
 | P2 · Ambiguous grading and schema contracts | A boolean or float passed as schema 1. A conflicting exact answer overrode a JSON key. An unknown result version printed as schema 1. The CLI rejects these inputs and retains a valid historical reader. |
 | Maintenance · Shared versus local rules | Parcel uses the declarative command. The plugins use adapters and the marketplace tests handoff history. Keep the common scheduler, evidence checks and agreement comparison. Keep examples, rubrics, judgment and activation local. A provider abstraction, new persistence service or automatic consensus would add migration cost without addressing these faults. |
 
-The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](DESIGN.md#compatibility-policy-for-the-02-candidate) before promising stability.
+The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](DESIGN.md#compatibility-policy-for-the-03-candidate) before promising stability.
 
 #### 12D. Verify compatibility and decide readiness
 
