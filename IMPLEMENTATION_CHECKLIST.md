@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stage 12 complete.** All three consumers adopted the [0.2.0 development release](https://github.com/RareLight/regression-lab/releases/tag/v0.2.0). See the [verification record](#release-and-adoption). Before 1.0, decide which direct Python integrations to support and demonstrate the migration of the remaining callers.
+**Stage 13 complete.** All three consumers adopted the [0.3.0 development release](https://github.com/RareLight/regression-lab/releases/tag/v0.3.0). See the [Python integration and verification record](#13-support-direct-python-integrations).
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -66,7 +66,7 @@ Before choosing a stable API, keep the mechanical checks and review of natural-l
 
 ## Follow-up stages toward 1.0
 
-The original nine stages covered 0.1.0. The following stages describe the local 0.2.0 candidate and proposed work before a stable release. Each project still decides whether to adopt a revision.
+The original nine stages covered 0.1.0. Stages 10 through 13 cover the 0.2.0 and 0.3.0 development releases. Each project still decides whether to adopt a revision.
 
 ### 10. Preserve blind judgments through interruptions
 
@@ -208,3 +208,22 @@ On 2026-12-27 the approved development release shipped as signed tag [v0.2.0](ht
 | [Plugin Marketplace](https://github.com/RareLight/plugin-marketplace/actions/runs/52207700307) | Passed at `bc40a2c`. Tracked installation trees still match both source packages. |
 
 Each consumer installed the same immutable revision from Git in a fresh environment before the main branch update. Both plugin publication jobs skipped unchanged versions. To roll back, restore the prior test dependency at `85c6a2884841a319930bf5069aebb506341d31c4` with suite version 0.1.0 and its original environment. Preserve newer runs for reporting in their corresponding environments.
+
+### 13. Support direct Python integrations
+
+- [x] Document [execution and offline replay](DESIGN.md#python-execution-and-offline-replay). Use the same ChatGPT-only runner for the CLI and Prompt Workshop’s custom trials. Preserve separate histories and grading rules.
+- [x] Replace the pilot’s private helper imports. Add offline verification for completed trials and negative tests for changed prompts, scheduling, grades and damaged evidence.
+- [x] Rehearse upgrades and rollback across Parcel and all three consumers. Earlier reports remained readable and rejected cross-version resumes preserved the old checkpoints.
+- [x] Publish the [signed 0.3.0 prerelease](https://github.com/RareLight/regression-lab/releases/tag/v0.3.0) and verify the installed Git revision in each consumer.
+
+The wheel passed 33 tests on each of Python 3.10, 3.12 and 3.15 locally. Hosted checks passed on [main](https://github.com/RareLight/regression-lab/actions/runs/52298174717) and the [tag](https://github.com/RareLight/regression-lab/actions/runs/52298295453). The local build, rebuild from commit `65424960cb80645482c9e07c9d2f5875b3849aa0` and downloaded wheel matched byte for byte. SHA-256 was `f3bf81259b05dac855fac7eb8d21aa4a5fc25334712efa3ec34cc6c77ec0403e`.
+
+All 89 consumer tests passed in fresh environments. The new verifier reproduced 40 pilot replies and two judge replies. Separate Project Realignment checks reproduced 30 replies and their review mappings. These checks used saved evidence and simulated Codex subprocesses. They establish replay compatibility without measuring fresh model behavior.
+
+| Consumer | Hosted verification | Restore for 0.2.0 |
+| --- | --- | --- |
+| Prompt Workshop | [Passed at `a70e164`](https://github.com/RareLight/prompt-workshop/actions/runs/52298420259) | `d655298` |
+| Project Realignment | [Passed at `42cf3af`](https://github.com/RareLight/project-realignment/actions/runs/52298425086) | `505e11b` |
+| Plugin Marketplace | [Passed at `e765fee`](https://github.com/RareLight/plugin-marketplace/actions/runs/52298429403) | `bc40a2c` |
+
+The plugin versions stayed unchanged and both source package trees matched the marketplace copies. Restore the complete consumer revision with its original environment for unfinished 0.2.0 trials. The direct integration migration is complete. The [proposed 1.x compatibility policy](DESIGN.md#compatibility-policy-for-the-03-candidate) remains a separate release decision.
