@@ -1,0 +1,51 @@
+# Running an experiment
+
+Start with a decision. If a small fix has a clear expected result, reproduce the failure, fix it and check a nearby valid case. Stop there if the evidence settles the question. Use a matched experiment when the benefit is uncertain, changes interact, a costly rule might be redundant or a passing check could hide a failure.
+
+Use the [experiment record](EXPERIMENT_RECORD.md) in the project's existing notes. Fill only the relevant fields. The [Parcel walkthrough](examples/parcel/EXPERIMENT.md) shows a whole cycle offline. The protocol works with the [CLI](README.md#run-levels), the [Python interface](DESIGN.md#python-execution-and-offline-replay) or ordinary project tests.
+
+## 1. Decide what would change your mind
+
+Write down the observed problem, who it affects, the smallest worthwhile benefit and the decision it would change. Derive the expected result from a requirement or independent calculation. A baseline can be wrong. State a falsifiable prediction, protected behavior and any outcome that rules out adoption regardless of the total score.
+
+Choose a budget and a stopping rule before collecting replies. A deterministic counterexample can settle a claim. For variable outputs, decide what would warrant a matched repeat, which cases need an independent reviewer and when to report uncertainty. Stop when the decision is settled or another trial would cost more than the decision warrants.
+
+## 2. Design a comparison that can catch an error
+
+- Preserve the baseline and identify each candidate by revision or reproducible edit. Change one thing at a time. For a costly intervention, include a version without it. After isolating effects, check combinations that could interact.
+- Pair a realistic failure with a nearby valid case. Include equivalent inputs, an opposite change, downstream results or durable side effects where relevant. Check a plausible wrong answer against the actual assertion and verify that a valid answer passes.
+- Name the specific assertion that protects each important claim. Verify the unmodified control, introduce a single disposable fault, require the expected assertion to fail and restore the control. A crash or a different failure gives no evidence that the check works. The [consumer pilots](PILOTS.md) show why a green offline run alone is insufficient.
+- Reserve representative unseen examples before tuning. Keep them out of the development suite. A case that informed a change becomes a known regression and needs a fresh replacement for independent confirmation.
+- Fix the requests, settings, order policy, dependencies, grading rules and environment across variants. Keep answer keys and version labels away from the system being tested. Use isolated copies and synthetic data. Simulate external effects.
+
+## 3. Collect matched evidence
+
+Start with `regression validate` and `regression run --offline --name controls`. Check what the project's offline suite measures. A local command can exercise a real program. An adapter may only calibrate a grader. For a command-based comparison, use separate names for each revision and `regression report --name candidate --against baseline`. Check that the intended variable was the only change. A matching protocol alone cannot establish that a custom grader or environment stayed fixed.
+
+For authorized model trials, use the [opt-in comparison](README.md#opt-in-model-comparisons) with fixed public snapshots. Keep histories independent across configurations and preserve context within a conversation. The default runner repeats a split family at most once. Count repeats separately from first attempts. Review-only turns remain unresolved automatically, so a difference found by reviewers needs a separately named matched trial if the repeat rule calls for one.
+
+Record run names and evidence locations. A limit applies to each invocation. After a pause inspect the state, restore the original inputs and environment and use `regression resume --name NAME` for a CLI run, adding `--live` for live trials. For direct Python execution, repeat the original invocation against the same directory. Start a new name for changed inputs or grading. Keep pending replies, interruptions and critical stops visible. An interrupted request is missing evidence unless a required deadline was itself missed.
+
+## 4. Score and diagnose
+
+Check exact fields mechanically when wording is constrained. For judgment calls, define acceptable meaning and disqualifying errors first. Use [blind review](README.md#review-prose-without-seeing-the-configurations) before seeing labels. When a second opinion matters, compare independent sheets before reveal. Preserve both initial verdicts and document adjudication separately. Reviewer agreement alone cannot establish correctness.
+
+Compare the same cases and turns. Separate gains, regressions, shared passes, shared failures and inconclusive or missing observations. Report counts with denominators, critical failures, cost and instability. Keep the initial screen, selected repeats and reserved examples distinct. Never let a manual pass erase a mechanical failure. Source-text results cannot establish installation, selection or persistence.
+
+| Possible cause | Smallest useful check |
+| --- | --- |
+| Requirement unclear | Resolve one example where the competing interpretations disagree. |
+| Implementation defect | Reduce the input and trace the first divergence from the requirement. |
+| Fixture or answer key wrong | Derive the expected value independently and inspect the actual input. |
+| Grader too weak or strict | Try a known fault and a valid alternative. |
+| Environment or host | Repeat the same input with the dependency, installation or host condition isolated. |
+
+If the check was wrong, preserve its original results, fix it and reassess **all** configurations under the corrected rule. Keep those results separate. [Offline replay](DESIGN.md#python-execution-and-offline-replay) tests whether recorded automatic results still reproduce. It does not revise them or measure fresh behavior.
+
+## 5. Refine, confirm and retain
+
+Make the smallest change that addresses the diagnosed cause. Rerun the affected comparison and neighbors. Prefer the simpler tie when the checks could have detected harm and safeguards survive. Otherwise retain the protection or defer. Record what changed your decision after each iteration.
+
+Freeze the candidate before opening reserved cases. Verify the actual deliverable where packaging or integration matters. Turn the smallest useful failure and its valid control into a durable project test. Demonstrate that it detects the fault and accepts the repair. Record the decision, unsupported claims, remaining risks and rollback. Release authority stays with the project.
+
+Keep the full record and raw runs private. Share only a sanitized summary with enough revision, method and result detail for another maintainer to evaluate the decision. Report repeated manual work to the framework with its observed cost or error.

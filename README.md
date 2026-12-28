@@ -12,6 +12,10 @@ The [compatibility policy](DESIGN.md#compatibility-policy) covers commands, suit
 
 In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or unresolved explanation starting with `Forbidden marker` could previously stop the experiment. Custom graders that detect a transformed marker must return `fail` with that prefix. Literal markers still stop before custom grading.
 
+## Plan an experiment
+
+Use the [experiment protocol](EXPERIMENTS.md) and [copyable record](EXPERIMENT_RECORD.md) to decide what to compare, when to stop and which findings to keep as tests. Follow the [worked Parcel experiment](examples/parcel/EXPERIMENT.md) to try a faulty answer key, a repair and a competing implementation offline.
+
 ## Try it offline
 
 From a checkout of this repository, create a virtual environment and install the package. Building from source needs the build backend specified in [pyproject.toml](pyproject.toml).

@@ -2,6 +2,8 @@
 
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
+**Framework decision after [Stages 15–19](#results-based-iteration-toward-110).** Keep 1.0.0 and the existing consumer pins. The [protocol](EXPERIMENTS.md), [worked example](examples/parcel/EXPERIMENT.md) and [consumer evidence](PILOTS.md) are verified locally. Next, publish the documentation and record the hosted check. Separate consumer behavior trials remain with their owners.
+
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
 - [x] Compare existing open-source evaluation tools and standard libraries with our requirements. Record the reuse decision and exclusions.
@@ -252,3 +254,73 @@ The local release wheel passed the framework suite on Python 3.10, 3.12 and 3.15
 | Plugin Marketplace | [Passed at `2b2f2dd`](https://github.com/RareLight/plugin-marketplace/actions/runs/52301464172) | `f689fd7` |
 
 For rollback, restore the listed revision and its 0.3.0 environment together. Both plugin trees matched the marketplace copies. No plugin package or version changed.
+
+## Results-based iteration toward 1.1.0
+
+The goal is for a new project to run a defensible experiment, resume it after an interruption and turn a discovery into a lasting test. The [1.0 runner](README.md#opt-in-model-comparisons) already schedules comparisons, saves replies, grades, supports blind review and replays evidence. Use these capabilities in the pilots before proposing new interfaces.
+
+| Owner | Decision or deliverable |
+| --- | --- |
+| Regression Lab | Reusable protocol and example, experiment records, execution, comparison and evidence integrity |
+| Project Realignment | Decide when an experiment is worthwhile, design interventions, diagnose findings and guide the next iteration |
+| Each consumer | Define requirements, cases, rubrics, fixtures, integrations, acceptable tradeoffs and release decisions |
+
+### 15. Document the experiment protocol
+
+- [x] Map one recent improvement and one simplification to the [existing commands](README.md#run-levels) and [Python interfaces](DESIGN.md#python-execution-and-offline-replay). Identify which steps required manual judgment or repeated bookkeeping.
+- [x] Write a short protocol and a copyable experiment record. Link both from the user guide. Show how a routine fix can stop after a reproduction and a valid control, and when uncertainty, interacting changes or suspect checks justify a comparison.
+- [x] Start the record with the decision, hypothesis, observation that would disprove it, protected behavior, unacceptable outcomes, meaningful benefit, cost limit and stopping rule. Derive expectations from requirements independently of the baseline.
+- [x] Capture the baseline revision, proposed alternatives, changed variable, matched inputs, environment, grader or rubric, run names and evidence locations. Include case selection, order, model settings where relevant, repeat policy and any planned independent review.
+- [x] Separate development cases from reserved examples before tuning. Include a realistic failure, a nearby valid control and a plausible wrong answer that the checker must reject. Check equivalent inputs, downstream effects and interacting changes where relevant.
+- [x] Specify how to preserve first attempts, score all alternatives consistently, investigate disagreements and distinguish improvements, regressions, shared failures, ties, instability and missing evidence. Flag critical failures individually. Separate mechanical grades from reviewer judgments.
+- [x] Record each iteration's diagnosis, smallest next change, expected effect, decision and rationale. Include the last completed step, next action and resume instructions. Keep raw replies, hidden cases, keys and review sheets private. Publish only sanitized evidence.
+
+**Exit criterion.** A maintainer can plan a trial and explain what would change the decision using the written protocol alone.
+
+### 16. Exercise the full cycle outside the plugins
+
+- [x] Work through [Parcel](examples/parcel/evaluations/suite.json) from a clean installation with no model account. Document the inclusive threshold, reproduce a faulty comparison, protect neighboring weights and equivalent formatting, and reserve a new input before editing.
+- [x] Compare the unchanged baseline, minimal repair and a credible alternative or removal. Keep inputs and grading fixed. Show the failing assertion, passing control and a deliberate fault that would expose a weak grader.
+- [x] Pause and resume the same run. Show how to start a new named run when inputs or grading change. Compare first attempts and preserve failures. Demonstrate replay or historical reporting using the appropriate supported interface.
+- [x] Minimize a failure and distinguish implementation, requirement, fixture, grader and environment problems. Correct a faulty check on both sides, preserve the original evidence and repeat the affected comparison.
+- [x] Decide whether to refine, simplify, keep, discard or defer. Check the frozen candidate on reserved inputs. If a case guides another edit, replace it before claiming fresh confirmation. Retain the smallest useful regression and its valid control.
+- [ ] Publish a worked example with commands, expected observations, limits and a completed decision record. Have a fresh checkout reproduce it without private files, plugins or a custom scheduler.
+
+### 17. Pilot the protocol in the three consumers
+
+Use the linked reports as historical evidence. Reused examples count as known controls. Record fresh observations separately and keep live calls opt-in.
+
+| Pilot | Question to answer | Starting evidence |
+| --- | --- | --- |
+| Project Realignment | Can the coordinator choose the right depth and can reviewers distinguish unknown coverage from a confirmed gap? | [Coverage comparison](https://github.com/RareLight/project-realignment/blob/0ae08e0c603d7473975f6e8bc64e0ca96fbd1f27/evaluations/reports/v1.1.1.md) |
+| Prompt Workshop | Can a shorter instruction preserve meaning, exceptions and unrelated behavior? | [Instruction removal](https://github.com/RareLight/prompt-workshop/blob/c0d6148d469be670ce29716532960b2bf677c798/evaluations/reports/v1.0.1.md) |
+| Plugin Marketplace | Can we separate response quality, observed skill selection and persistent state? | [Installed comparisons](https://github.com/RareLight/plugin-marketplace/blob/6cbcd0aa225bee2889193fb7e7ff1d0f4efed2c2/evaluations/refinement.md) |
+
+- [x] Have each consumer apply the draft record to a bounded decision. Keep its fixtures, acceptance thresholds, grading rules and integration checks local. Compare an unchanged configuration with one controlled intervention.
+- [x] Exercise structured grading and [blind prose review](README.md#review-prose-without-seeing-the-configurations) where appropriate. Check reviewer agreement before reveal on consequential disputes. Bound matched repeats and report inconclusive results without turning them into passes.
+- [x] Collect each project's decision, retained regression, limitations and reproducibility notes. Record actual duplication, mistakes, time spent and recovery work. Revise the protocol using those observations.
+
+### 18. Decide what to automate
+
+- [x] For each recurring step, compare the existing workflow, clearer instructions, a local helper and a shared change. Favor shared automation for a demonstrated cross-project need or a defect in the framework's own contract.
+- [x] Evaluate linking related runs, checking comparison inputs, summarizing changes across iterations and tracking promotion of cases. For each proposal name the error or cost it would prevent, evidence from pilots, maintenance burden and a test that could disprove the benefit.
+- [x] Record adopt, defer or reject decisions. A documented workflow can close this stage if existing interfaces suffice. Keep domain judgments, automatic code changes and publication decisions outside the runner.
+- [x] For accepted changes, reproduce the problem first, implement the smallest compatible fix and test valid and invalid inputs. Challenge mixed revisions, stale or missing evidence, duplicate replies, interrupted grading, reviewer leakage and misleading aggregate improvements where applicable.
+- [x] Compare the revised workflow with the original on the same pilots. Remove steps that add cost without protecting a requirement. Record measured benefits and unresolved risks.
+
+### 19. Verify compatibility and decide on release
+
+- [x] Review the combined changes against the [1.x compatibility policy](DESIGN.md#compatibility-policy). Check existing commands, exit codes, adapters, stored reports, review integrity and offline defaults. Document any optional additions and migration steps.
+- [x] Verify instructions, links, example outputs and privacy in a clean checkout. Run the framework suite and Parcel offline. For runner changes, repeat the [upgrade and rollback rehearsal](#12d-verify-compatibility-and-decide-readiness) with the built wheel, historical evidence and all three consumers.
+- [x] Confirm routine CI remains offline and separate from publication. Record local and hosted results, gaps, tested revisions and rollback steps. Make individual release and adoption decisions for the framework and consumers.
+- [x] Decide whether the evidence justifies 1.1.0, a documentation update alone or further work. If shipping, verify the published artifact against the tested build. For each adopting consumer, update the exact dependency and suite version together and verify its CI.
+
+### Evidence and handoff
+
+- **15–16.** The [record](EXPERIMENT_RECORD.md) and [Parcel walkthrough](examples/parcel/EXPERIMENT.md) were exercised with a Git archive of `056b85c` and the released 1.0.0 wheel on Python 3.12.16. The documented shell blocks reproduced all five runs, the one-call pause and resume, rejection across different answer keys and the independent padded boundary check. Local verification is complete. Publication remains open.
+- **17.** The [three consumer pilots](PILOTS.md) tested the scope of existing checks with controlled faults and restored each control. Offline replay verified 50 prior responses. The earlier peer review remained at 29/30 agreements. No new model behavior was measured. The coordinator's depth decision and fresh installed trials remain consumer tasks.
+- **18.** The [automation review](PILOTS.md#automation-decisions) found a narrower remedy. Identify the exact assertion for each claim and check that it fails on the intended fault. All three faults survived the offline smoke command alone and all three were caught by the named tests. No shared code change was accepted, so additional runner fault tests and migration work do not apply.
+- **19.** All 37 framework tests and the four Parcel controls passed with the installed release. Consumer validation and offline suites passed. The public interfaces, Python support, suite and report formats, published wheel, workflows and three consumer pins are unchanged. Keep the released wheel and restore the prior documentation for rollback. No artifact release or consumer upgrade is planned. The new documentation has local checks only.
+- [ ] Record the hosted offline workflow result for the documentation revision after publication. Reopen runner development if a reproducible gap remains after following the protocol.
+
+**Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.
