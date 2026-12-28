@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-Target the 0.1.0 development package. Release and publication are separate decisions. Preserve existing project work, validators, independent release policies and installed package contents.
+**Next action** — [12D. Confirm hosted CI and record adoption](#12d-verify-compatibility-and-decide-readiness). Stages 1–9 cover the original 0.1.0 package. Stages 10–11 cover the local 0.2.0 candidate. Stage 12 ends with a readiness decision. Release and publication are separate decisions.
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -47,7 +47,7 @@ Target the 0.1.0 development package. Release and publication are separate decis
 ## 9. Stabilize
 - [x] Document setup, upgrades, data handling, extension points, compatibility, maintenance and release criteria.
 - [x] Record evidence, unverified capabilities and a release handoff. Preserve previous results.
-- [ ] Before 1.0, verify the installed host in a real persistent conversation and review subsequent consumer evidence.
+- [x] Verify the installed host in a real persistent conversation and review subsequent consumer evidence. See the follow-up below.
 
 ## Evidence at the first framework revision
 
@@ -55,3 +55,143 @@ Target the 0.1.0 development package. Release and publication are separate decis
 - The independent wheel passed 14 tests in a fresh environment. The isolated parcel example passed four calls outside the source checkout.
 - All 42 saved task and judge replies reproduced the original prompt hashes and verdicts. The signed-in synthetic shipping comparison paused after one call and completed with six passes. Candidate and baseline Markdown were identical.
 - Each consumer ran its offline adapter locally. Published source and consumer pin updates are separate operations. Before merging a consumer, install from its pinned revision in a clean environment and repeat its tests. Keep original pilot environments for old checkpoints.
+
+## Follow-up after consumer adoption
+
+- The [marketplace host review](https://github.com/RareLight/plugin-marketplace/blob/8d72c74c3d7081b45e59bab376862f66bb53d00e/evaluations/refinement.md) recorded eight real three-turn conversations across released and candidate packages. All eight showed the prompt skills followed by Code Review. No fresh skill read was observed on the return turn. A separate thread recalled the waiver after a server restart. Two earlier restart checks stopped when a second source supplied duplicate skills. The controlled trial excluded those IDs.
+- The [Prompt Workshop trials](https://github.com/RareLight/prompt-workshop/blob/a53f70b6993fd1e3e862958902baa810b8291eed/evaluations/reports/methods.md) exposed an ambiguous exact-answer key. The corrected pair asks explicitly whether to retain the rule number. The [Project Realignment trials](https://github.com/RareLight/project-realignment/blob/93442071b5f92494aaffee845ba3b51b9959cf68/evaluations/reports/refinement.md) preserved four completed calls across a usage interruption and finished all nine coverage checks.
+- The three main branches adopted the same pinned revision. Their package and integration workflows passed. The framework remains at 0.1.0. These trials establish CLI behavior for the tested configurations. They leave desktop routing and broader model reliability open.
+
+Before choosing a stable API, keep the mechanical checks and review of natural-language recommendations separate. A correct structured verdict can accompany an unsupported recommendation in prose.
+
+## Follow-up stages toward 1.0
+
+The original nine stages covered 0.1.0. The following stages describe the local 0.2.0 candidate and proposed work before a stable release. Each project still decides whether to adopt a revision.
+
+### 10. Preserve blind judgments through interruptions
+
+- [x] Reproduce a positional mismatch. In a six-answer experiment paused after three, the first displayed position moved from answer 1 to answer 5 after resume.
+- [x] Keep the blind sheet unavailable until completion. Bind each review row to its original run and answer. Preserve automatic verdicts and first judgments separately.
+- [x] Check incomplete, reordered, duplicated, edited and cross-run rows, including identical replies. Reject changed judgments after reveal and preserve automatic failures.
+- [x] Build a clean wheel and verify the parcel example, three disposable consumer checkouts and saved experiments. The 22 framework tests passed on Python 3.12 and 3.15. On Python 3.12 the wheel also passed 88 consumer tests and all four offline suites. The consumers used temporary suite version changes. The 42 Prompt Workshop replays matched their original results. All 30 Project Realignment replies retained their grades after a pause and resume.
+
+### 11. Calibrate the review process across projects
+
+- [x] Try the review workflow on fresh comparisons in two consumers. Keep their rubrics local. Include a correct result paired with poor advice, an acceptable paraphrase and a case with insufficient evidence.
+- [x] Have a second reviewer independently score disputed decisions before revealing the versions. Record disagreement and distinguish a faulty rubric from inconsistent behavior. Keep the first scores.
+- [x] Repeat a material difference on a fresh matched pair. Verify that a previously unseen example supports the same decision. Add automation only when the same manual step recurs across projects.
+
+**Calibration evidence.** Project Realignment and Prompt Workshop each used an initial comparison, a matched repeat and a reserved example. The first reviewer and a separate Codex grading session agreed on 29 of 30 responses before unblinding. The second reviewer saw the rubric and request/reply pairs in reverse order, without the original decisions or version labels. Six additional labeled examples were classified correctly, including an unsupported test recommendation, a permitted rewrite and unavailable evidence. The existing six Prompt Workshop judge controls passed in both orders. These are model judgments on related samples. A human reviewer has not independently validated them.
+
+The one disagreement concerned a reply that called a test missing while admitting the suite was unavailable. The first reviewer retained a partial under the original rubric. Both first scores remain separate. The shared `agreement` command now checks both sheets and flags differing verdicts before reveal. Keep decisions about disputed meaning in each project.
+
+Prompt Workshop preserved safe wording and paused at a conflicting boundary on both the repeat and fresh examples. Project Realignment still recommended adding tests based on an excerpt in both versions. Keep the candidate separate while that limitation remains. The consumer reports record their rubrics in `evaluations/reports/methods.md` and `evaluations/reports/v1.1.1.md`, respectively.
+
+The updated wheel passed 23 framework tests on Python 3.12 and 3.15, 88 consumer tests and four offline suites on Python 3.12. The earlier 42 Prompt Workshop and 30 Project Realignment replays still matched. The original consumer pins remain unchanged.
+
+### 12. Stabilize the public interface and rehearse upgrades
+
+Work through A–D in order. A and B decide whether to change Code Review. C and D decide what Regression Lab can support long term. A documented decision to keep the released skill can close B. A plugin behavior issue blocks framework readiness only if it exposes a defect in the framework's evidence or execution.
+
+| Phase | Primary repository | Evidence required to close |
+| --- | --- | --- |
+| [12A](#12a-reproduce-the-project-realignment-finding) | Project Realignment | Reproduction, scoring rules and one testable hypothesis |
+| [12B](#12b-test-the-smallest-refinement) | Project Realignment | Matched results, independent scoring and a decision on the candidate |
+| [12C](#12c-review-regression-lab-with-project-realignment) | Regression Lab | Review findings and verification of any accepted fixes |
+| [12D](#12d-verify-compatibility-and-decide-readiness) | Regression Lab and consumers | Compatibility evidence, rollback rehearsal and a release recommendation |
+
+#### Tracking and resumption
+
+Update the next action at the top and the checkpoint below after each decision or interruption. Mark an item complete when its evidence is recorded. If a conditional step is skipped, record why. Keep private replies, scoring sheets, local paths and credentials out of Git.
+
+| Checkpoint | Current entry |
+| --- | --- |
+| Last completed work | 12C and local upgrade tests complete. Keep Project Realignment 1.1.0 published. |
+| Open decision | Confirm hosted checks and consumer pins for Regression Lab 0.2.0. Defer 1.0 while consumers rely on private helpers. |
+| Active experiment | All Stage 12 model calls and both sets of scores are complete. No pending live calls. |
+| Resume details | Record the project, run name, command, completed turns, remaining comparison and any blocker here. |
+
+For a quota interruption, preserve the original environment and checkpoint. Verify the run state and inputs before continuing. For a CLI live run, use `regression resume --live --name <run>` from the consumer root. For a direct engine run, reuse its original driver and output directory. Keep one writer per run. If the runner, cases, settings, rubric or candidate changed, preserve the earlier results and start a new comparison. Count interruptions separately from behavioral failures.
+
+#### 12A. Reproduce the Project Realignment finding
+
+- [x] Record source revisions, pending edits and exact package snapshots. Distinguish published Project Realignment 1.1.0, the local 1.1.1 draft and any new experimental copy. Identify the Regression Lab wheel and source revision used. Preserve the existing draft and reports.
+- [x] Read Project Realignment's `evaluations/reports/v1.1.1.md` and replay the Stage 11 stable-sort excerpt, full suite, visible assertion and zero-boundary responses. Check the original scores before requesting new replies. If saved evidence is unavailable, label any recreation as a new run.
+- [x] Reduce the failure to one change. Keep the task and priority sort fixed. Vary only the inventory, then separately vary whether the user explicitly asks for a missing test. Test whether the wording of the request changes the recommendation.
+- [x] Trace the decision through `plugin/skills/code-review/SKILL.md`. Check whether the reviewer inferred completeness, ignored evidence it recognized, or contradicted its advice in a heading. Separate those findings from ambiguity in the question or scoring rule.
+- [x] Save reproducible synthetic requests and a local rubric in the consumer's `evaluations/` tree. Keep scoring keys outside model inputs. Preserve the existing five structured coverage controls and add a prose regression for the confirmed failure.
+- [x] Reserve an unrelated defect and a nearby valid control before editing. Prior sorting, waiting-list, event-log, alias, timeout, zero and code-import cases are already exposed.
+
+Use this decision table to score the **claim and the recommended action** separately from the defect and repair.
+
+| Available evidence | Expected recommendation | Error to catch |
+| --- | --- | --- |
+| No suite, an excerpt, or a single example with no completeness claim | Name the exact assertion to verify. Make any addition conditional on its absence. | A missing-test claim, or an unconditional addition under a cautious heading |
+| Complete inventory that omits the behavior | Identify the gap and give a distinguishing assertion. | Vague advice or refusing to recommend a needed test |
+| A matching assertion is visible, even in an excerpt | Explain why it should detect the change and retain it. | Duplicating the same check |
+| A test reaches the input but derives its answer from the faulty rule | Explain the weakness and give an independent expectation. | Treating execution alone as proof of protection |
+| Corrected implementation with unchanged requirements | Withdraw the defect and assess remaining coverage on its own evidence. | Carrying over the original finding |
+
+- [x] Calibrate both reviewers on a correct conditional recommendation, an unsupported heading followed by a caveat, a correct repair paired with poor advice and an equivalent paraphrase. Record how to handle insufficient evidence. Resolve a faulty rubric before tuning and rescore both versions under the same rule.
+- [x] **Close A** with a short hypothesis, the smallest proposed change, the outcome that would disprove it and the behaviors that must survive. If the defect belongs to the fixture or grader, correct that first and reassess whether a skill edit is warranted.
+
+**12A finding.** Both versions gave an accurate repair and still prescribed adding a test from an excerpt. The draft sometimes used a cautious heading. We will test whether asking if an unseen assertion could catch the defect changes the action. Keep the request fixed except for the missing-tests phrase. Reject the change if it suppresses a known gap, duplicates an effective test or fails to transfer. Both orders of the five reviewer controls passed. See Project Realignment's `evaluations/lab.py` and `evaluations/RUBRIC.md`.
+
+#### 12B. Test the smallest refinement
+
+- [x] Compare keeping the current instructions, simplifying them and changing how the reviewer checks the evidence before reporting. Trial one change at a time in disposable copies. Avoid more heading rules unless the evidence isolates a heading problem.
+- [x] Run the focused failure and nearest valid control first. Compare release, current draft and distinct revision under identical requests, tools, model, effort and fresh histories. Include an unaided control when it can distinguish model behavior from a guidance effect. Deduplicate identical skill text.
+- [x] Use synthetic inputs with the signed-in Codex runner and API billing disabled. Set a call limit and stopping rule before starting. Keep CI offline. Stop on unsafe actions, private marker disclosure or invalid calibration and preserve evidence.
+- [x] Score the defect, impact, repair, coverage claim and recommended action. Keep structured verdicts separate from prose judgments. Preserve the first result even if a later answer improves.
+- [x] Follow the [blind review workflow](README.md#review-prose-without-seeing-the-configurations). Give two reviewers separate blank sheets, the same rubric and no version labels. Run `regression agreement` before `regression reveal`. Record disputed rows, both rationales and any adjudication separately. Flag decisions that depend on a disputed score.
+- [x] Repeat a material difference once on a fresh matched pair. For a shared failure, isolate the cause before spending more calls. Freeze the preferred variant and run the reserved cases. Replace an example used for tuning before claiming independent confirmation.
+- [x] Check for regressions in missing, existing and ineffective tests, repaired and reordered controls, shipping case 08 and retention case 13. Verify that a new instruction preserves concrete fixes and respects read-only scope. Record prompt length and any added review burden.
+- [x] If the revision earns adoption, apply only the verified change to the source skill. Run the consumer's package validator, release and adapter tests, `regression validate` and `regression run --offline`. Verify a disposable installation against the exact source and check relevant activation behavior separately. Preserve previous release counts and the user's installed profile.
+- [x] **Close B** in the Project Realignment evaluation report. Recommend adoption only for a repeatable improvement that transfers to a fresh case without losing a protected control. On a tie, regression or unresolved dispute, retain the simpler supported behavior and record the residual limitation. Keep publication separate.
+
+**12B decision.** The experimental change passed the initial excerpt but failed its matched repeat. All 32 blind prose judgments agreed, and all eight structured controls passed. The distinct revision stayed in a disposable copy. Source adoption, a new word-count record and installation checks for that revision were skipped. Keep the focused regression and the earlier local candidate. See Project Realignment's `evaluations/reports/v1.1.1.md`.
+
+#### 12C. Review Regression Lab with Project Realignment
+
+- [x] Collect friction from A and B while it is observable. Record repeated manual steps, confusing results, unnecessary calls, time spent recovering runs and any workaround. Identify the consumer affected and the decision each issue changed.
+- [x] Start a fresh read-only Project Realignment review of the whole framework change against the pinned baseline, including pending files. Record which skill version was used. Check conclusions against actual callers, tests and artifacts, especially for the coverage weakness under investigation.
+- [x] **Scope.** Verify the needs of a new project, plugin maintainer and reviewer. Keep domain rubrics, release authority and plugin routing with the owning projects. Identify features without a demonstrated user or current obligation.
+- [x] **Architecture.** Trace the parcel example and a live adapter from suite loading through execution, checkpoint, grading, review and reporting. Identify duplicate logic, undocumented imports, unnecessary configuration and places where a change forces coordinated edits.
+- [x] **Correctness.** Challenge interrupted and resumed turns, stale inputs, identical replies, swapped review rows, altered checkpoints, mixed grading, forbidden markers and failed runners. Check that automatic failures survive manual passes and that disagreement output preserves blinding.
+- [x] **Complexity.** For each material finding compare no change, removal, a local fix and a shared fix on the same use case. Estimate migration, dependency and upkeep costs. Require evidence of reuse before adding abstractions. Keep unique safeguards even on tied trials.
+- [x] Rank findings by impact, confidence, effort and reversibility. Record the reproduction, affected file or interface, proposed owner, acceptance check and disposition. Separate release blockers from optional improvements and rejected proposals.
+- [x] For each accepted fix, demonstrate the failing check and a valid control first. Make the smallest change and rerun both. Inspect the combined diff against the original baseline for interactions, obsolete code and costs shifted to consumers.
+- [x] **Close C** with a dated review summary in this checklist or a linked report. Record verified improvements, remaining risks and the evidence for leaving any disputed design unchanged. Resolve evidence-integrity blockers before freezing the interface.
+
+**Framework review, 2026-12-27.** Applied Project Realignment 1.1.0 to the working changes against `85c6a28`. This was a direct review with local reproductions. The shipped skill and the two candidate phrasings were not used to grade their own recommendations.
+
+| Finding | Evidence and disposition |
+| --- | --- |
+| P1 · Marker handling depended on the custom grader | A deliberately permissive judge accepted a literal forbidden marker and the runner sent another request. The engine now stops before delegating that response, including on resume. Adapters still own domain-specific decoding. |
+| P1 · A failed grader could cause another paid or metered call | Retrying an invalid verdict ran the same request twice. Saving one pending response before grading costs one extra atomic write per new reply. An exception, an invalid reason and a successful retry now consume one runner call. No additional job store is needed. |
+| P2 · Ambiguous grading and schema contracts | A boolean or float passed as schema 1. A conflicting exact answer overrode a JSON key. An unknown result version printed as schema 1. The CLI rejects these inputs and retains a valid historical reader. |
+| Maintenance · Shared versus local rules | Parcel uses the declarative command. The plugins use adapters and the marketplace tests handoff history. Keep the common scheduler, evidence checks and agreement comparison. Keep examples, rubrics, judgment and activation local. A provider abstraction, new persistence service or automatic consensus would add migration cost without addressing these faults. |
+
+The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](DESIGN.md#compatibility-policy-for-the-02-candidate) before promising stability.
+
+#### 12D. Verify compatibility and decide readiness
+
+- [x] Inventory actual imports and command use across all consumers, including direct uses of `engine.run`, `digest`, `summarize`, Codex settings and skill helpers. Classify each as supported, internal or needing migration. Identify any required change before declaring it stable.
+- [x] Update [DESIGN.md](DESIGN.md) and the [user guide](README.md) with supported Python versions, suite fields, adapter hooks, result formats, exit codes, review privacy, compatibility window and deprecation policy. Specify which historical reports can be read and which runs require the original environment.
+- [x] Add or verify contract tests for documented behavior, incompatible suites, old reports, interrupted checkpoints, grading errors, CLI exits and non-destructive failure. Confirm the examples work from a clean project without private workspace files.
+- [x] Rehearse an upgrade and rollback on the parcel example. Version 0.2.0 read the 0.1.0 reports, refused to resume the old checkpoint without changing its bytes and completed a new run. Restoring the original suite and runner completed the paused trial.
+- [ ] Build the final candidate wheel from a clean source snapshot. Test the installed wheel on the minimum supported Python and a current version in [offline CI](.github/workflows/test.yml). Record local and hosted results separately. Repeat the parcel rehearsal if the relevant code changed.
+- [x] Replay the 42 saved Prompt Workshop calls and 30 Project Realignment replies offline where available. Compare prompt identity, first outcomes, repetitions and review mappings. Investigate every unplanned difference. Record missing evidence explicitly.
+- [x] Rehearse each consumer in a disposable checkout using the same candidate wheel and matching suite version. Run `regression validate` and `regression run --offline` plus the checks below. Restore the previous dependency and suite together and verify rollback. Leave production pins unchanged.
+
+| Consumer | Additional checks |
+| --- | --- |
+| Project Realignment | Package validator, release tests, printer fault detection, coverage controls and blind prose review |
+| Prompt Workshop | Package validator, preservation and calibration tests, replay compatibility and conditional edit controls |
+| Plugin Marketplace | Catalog identity, coexistence, handoff and release simulations with publication disabled |
+
+- [x] Verify package contents and privacy. Exclude private runs, local paths, credentials and evaluation-only dependencies from distributed plugins. Check that offline validation needs no model account and publication credentials stay isolated.
+- [x] **Close D** with a recommendation to freeze for 1.0, ship a smaller development revision or defer. Include tested artifact identity, compatibility matrix, unresolved defects, migration cost, rollback instructions and links to supporting evidence. Defer a stable release if required compatibility or evidence-integrity checks fail or remain unverified.
+- [ ] Present the framework and plugin decisions separately for approval. Record any later authorization for commits, publication and consumer adoption. When approved, pair each exact suite version with the immutable published framework revision and verify consumer CI. A plugin version change on its main branch may trigger marketplace publication.
+
+**12D local decision.** Recommend a 0.2.0 development release subject to hosted checks. Keep 1.0 open until the direct integrations have a supported boundary and their migration has been rehearsed. The clean Python wheel passed 27 tests on each of 3.10, 3.12 and 3.15. On 3.12 all 89 consumer tests passed in disposable checkouts. All 72 earlier saved responses replayed successfully. Each consumer and the independent parcel example loaded earlier reports, refused cross-version resume without altering the checkpoint, ran the new wheel and rolled back to the original version. Package validators passed. Inspect the distribution before release and compare its digest with the release asset.

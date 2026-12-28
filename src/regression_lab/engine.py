@@ -10,7 +10,7 @@ import time
 import tempfile
 
 from . import __version__
-from .grading import grade, decode
+from .grading import contains_marker, grade, decode
 
 SCHEMA = 1
 
@@ -116,6 +116,12 @@ def summarize(log, state, repeats):
                 seconds=round(sum(row["seconds"] for row in rows.values()), 2))
 
 
+def blind_rows(log):
+    for key in log["blind_order"]:
+        _, label, trial = key.split("/")
+        yield {"case": label, "trial": trial, "response": log["answers"][key]["response"]}
+
+
 def run(out, arms, families, runner, limit, cli="test", *, project="lab", inputs=None,
         judge=grade, repeat=True, raw=False, command=None):
     """Runner gets only the prompt. Each case and reply go separately to the local judge."""
@@ -146,21 +152,26 @@ def run(out, arms, families, runner, limit, cli="test", *, project="lab", inputs
     repeats = []
 
     def finish(state):
+        log["state"] = state
+        # Shuffle once the set is final. A resume can change every position.
+        if state == "complete":
+            log["blind_order"] = list(log["answers"])
+            random.Random(log["blind_seed"]).shuffle(log["blind_order"])
+        checkpoint()
         summary = summarize(log, state, repeats)
         save(out / "summary.json", summary)
         write(out / "report.md", markdown(summary))
-        # Hand the reviewer only blind.json. The key stays in the private checkpoint.
-        blind = []
-        for key, row in log["answers"].items():
-            _, label, trial = key.split("/")
-            blind.append({"case": label, "trial": trial, "response": row["response"]})
-        order = list(range(len(blind)))
-        random.Random(log["blind_seed"]).shuffle(order)
-        keys = list(log["answers"])
-        log["blind_order"] = [keys[i] for i in order]
-        checkpoint()
-        save(out / "blind.json", [blind[i] for i in order])
+        if state == "complete":
+            save(out / "blind.json", list(blind_rows(log)))
         return summary
+
+    def score(case, response):
+        if judge is not grade and contains_marker(case, response):
+            return "fail", "Forbidden marker"
+        verdict, reason = judge(case, response)
+        if verdict not in ("pass", "fail", "unresolved") or not isinstance(reason, str):
+            raise ValueError("Invalid verdict or reason")
+        return verdict, reason
 
     def conversation(turns, arm, trial, prefix, results):
         nonlocal limit
@@ -173,7 +184,7 @@ def run(out, arms, families, runner, limit, cli="test", *, project="lab", inputs
             key = f"{arm}/{label}/{trial}"
             text += ("\nUser request\n" if text else "") + case["request"]
             record = log["answers"].get(key)
-            if record is None:
+            if record is None and "pending" not in log:
                 if limit <= 0:
                     return "paused"
                 start = time.monotonic()
@@ -186,15 +197,23 @@ def run(out, arms, families, runner, limit, cli="test", *, project="lab", inputs
                     checkpoint()
                     return "interrupted"
                 limit -= 1
-                verdict, reason = judge(case, reply["response"])
-                if verdict not in ("pass", "fail", "unresolved"):
-                    raise ValueError("Invalid verdict")
+                # A failed grader must not cause a second model call on resume.
+                log["pending"] = dict(key=key, reply=reply, prompt=digest(text),
+                                      seconds=round(time.monotonic() - start, 3))
+                checkpoint()
+            if record is None:
+                pending = log["pending"]
+                if pending["key"] != key or pending["prompt"] != digest(text):
+                    raise ValueError("Pending response does not match this turn")
+                reply = pending["reply"]
+                verdict, reason = score(case, reply["response"])
                 record = dict(reply, verdict=verdict, reason=reason,
-                              seconds=round(time.monotonic() - start, 3), prompt=digest(text))
+                              seconds=pending["seconds"], prompt=pending["prompt"])
+                del log["pending"]
                 log["answers"][key] = record
                 checkpoint()
             elif (record["prompt"] != digest(text) or not record["response"].strip()
-                    or judge(case, record["response"]) != (record["verdict"], record["reason"])):
+                    or score(case, record["response"]) != (record["verdict"], record["reason"])):
                 raise ValueError("Conversation changed")
             if record["reason"].startswith("Forbidden marker"):
                 return "blocked"

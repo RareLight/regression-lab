@@ -6,6 +6,20 @@ The starting point was a Python pilot with 40 saved task replies and two judge t
 
 The framework has no project registry, database or server. Project-specific release authorization, tool access, domain claims and package publication remain outside it.
 
+## Compatibility policy for the 0.2 candidate
+
+Python 3.10 is the minimum. The package version, suite schema and result schema are independent. Pin one exact framework revision and the corresponding package version in each consumer. During 0.x, support the current suite format on that exact package. Preserve read access to schema 1 summaries from 0.1 and 0.2. Reject unknown schema numbers. Resume only in the original environment with unchanged inputs and runner source, even within a package version. A grading change starts a new experiment.
+
+Before a breaking change, document the affected callers, replacement, migration example and rollback path. Rehearse the change on the independent example and all consumers. The proposed 1.x policy is to retain documented commands and hooks throughout the major version, announce deprecations at least one minor version before removal, and reserve breaking changes for a new major version. The 1.x commitment begins only after the interface is approved.
+
+| Surface | Support decision | Known callers and migration work |
+| --- | --- | --- |
+| CLI, declarative suite, adapter hooks and schema 1 summary | Documented interfaces for project adoption | Parcel and all three consumers. Keep the example runnable outside the checkout. |
+| `grading.grade`, `calibrate`, `verify_faults` and `skills.source`, `comparison`, `snapshots` | Supported utilities within the pinned release | Prompt Workshop uses calibration and snapshots. Project Realignment uses fault detection. The marketplace compares plugin combinations. |
+| `engine.run` | Advanced integration for the pinned release | Prompt Workshop's pilot and marketplace tests invoke it directly. Preserve the replay tests before changing the call boundary. |
+| `engine.digest`, `engine.summarize`, `codex.COMMAND`, `codex.codex`, `codex.chatgpt_cli` | Internal, revision-specific | Prompt Workshop's pilot, replay scripts and adversarial runner import these. Before 1.0, decide which calls can move to the CLI and which need a supported replay or execution hook. |
+| Checkpoint, saved plan, reviewer implementation and temporary files | Private implementation details | Use the CLI to resume and validate. Edit only the verdict and reason in review sheets. Keep the original environment to read old private evidence. |
+
 ## Suite format 1
 
 The [example](examples/parcel/evaluations/suite.json) is executable documentation. `schema` is the integer 1, `framework` is the exact installed package version and `project` is a stable identifier. `inputs` contains project-relative file globs covering runner and grader dependencies. Include any fixture that could affect a result. Missing declared files fail validation. Exclude run outputs.
@@ -15,6 +29,7 @@ A family maps to independent conversations, each containing an ordered list of t
 - `exact_answer` compares trimmed response text with a fixed string.
 - `grader` set to `exact` or `number` uses `expected`. Number checks unsigned decimal text, preserving leading zeros. Other formats require review.
 - `grader` set to `json` compares structure and values while ignoring object key order. Duplicate keys fail. Boolean values and numbers remain distinct.
+- `grader` set to `review` requests a blind judgment under the project's rubric. Omit the answer key. The built-in grader keeps its forbidden marker check and otherwise records `unresolved`. A custom adapter grader owns its own handling of these turns.
 
 A suite is an ordered list of family names. Always supply `offline`. Declare the other levels as needed. Release includes every smoke and targeted family. Keep transformed inputs in the same family as their controls. A rule change should alter a result where appropriate. Reordering irrelevant information should preserve it.
 
@@ -30,11 +45,23 @@ Replace the command and cases in the suite with `"adapter": "lab.py"`. Put the f
 
 Offline commands receive request text on standard input. Commands run without a shell. Local programs, adapters and input globs are trusted code and data. Validation imports an adapter and obtains its cases but never calls the built-in model runner. Live requests use the current arm's previous turns only. The CLI sends no answer keys to the runner. Avoid embedding secrets in any fixture.
 
+Direct Python callers use `engine.run(out, arms, families, runner, limit, cli, ...)`. Supply a directory path, named instruction strings, ordered conversations, a callable returning a JSON-serializable reply with a nonempty text `response`, a positive new-call budget and an execution identity. Include runner and grader dependencies in `inputs`. The result is the summary. A custom judge returns a supported verdict and a text reason. The engine stops on literal forbidden markers before calling a custom judge. The judge remains responsible for any additional checks on decoded or transformed data.
+
 ## Results and upgrades
 
-Result schema 1 stores first verdicts by family, conversation, turn and arm. Totals include repeats. A repeat cannot erase an earlier miss. Time and token counts cover completed turns with available telemetry. Interruptions are separate from behavioral failures. The last complete turn is saved by atomic replacement. A call interrupted before a complete response may have to be run again.
+Result schema 1 records `project`, `version`, `schema`, `protocol`, `signature` and `state`. The state is `complete`, `paused`, `interrupted` or `blocked`. The `first` mapping keys each family, conversation and turn to verdicts by configuration. The `totals`, `calls`, `failures`, `seconds`, `tokens` and `by_family` fields include repeats. `repeat_families` and `unstable` track repetition. The `vs_native_first` and `vs_released_first` comparisons use only first attempts. Missing telemetry does not establish zero cost. Interruptions are separate from behavioral failures.
 
-Each run records the framework version, source hashes, CLI identity, configuration, call settings, ordered cases and arm hashes. Resume checks the inputs, checkpoint checksum and previous grades. Checksums detect accidental damage. They do not authenticate untrusted records. Keep one writer per run. For blinded review, map each zero-based position in blind.json to the matching key in private.json's blind_order after scoring. Preserve initial judgments. An interrupted run has only partial evidence.
+The runner saves each received reply by atomic replacement before grading. A grader error leaves that reply pending. Retrying the unchanged run grades the saved reply before spending another call. A call interrupted before receipt can still need a retry. A pending reply has no verdict yet. An older summary may reflect only the previous pause. Do not treat a failed invocation as a completed assessment.
+
+Each run records the framework version, source hashes, CLI identity, configuration, call settings, ordered cases and arm hashes. Resume checks the inputs, checkpoint checksum and previous grades. Checksums detect accidental damage. They do not authenticate untrusted records. Keep one writer per run.
+
+### Blind review in 0.2.0
+
+The 0.1.0 runner shuffled an incomplete set after each pause. Its positions could change on resume. Version 0.2.0 retains partial results in the checkpoint and reports, and writes the blind file and private ordering key only at completion. Completed `blind.json` rows retain their original format. Keep 0.1.0 environments for unfinished experiments. The new review commands require a checkpoint with recorded completion state. Earlier summaries remain readable with `report`.
+
+The [review workflow](README.md#review-prose-without-seeing-the-configurations) binds each row to the completed checkpoint checksum and private answer key. Two identical replies have distinct opaque IDs. Reveal checks the checkpoint, ordering, responses, IDs and complete judgments before writing a separate result. A changed sheet cannot overwrite a revealed decision. Preserve the original directory for any subsequent adjudication. Blinding hides configuration labels, but a response may give clues about the instructions it received. Reviewers should judge what the reply recommends, including any qualifications, independently of the heading.
+
+`agreement` validates both sheets against the same checkpoint and compares verdicts only. It reads without writing, omits reasons and configuration names from its output, and uses one-based row numbers. Matching labels can conceal different reasoning or a shared error. Check labeled controls and inspect any disputed rows against the project rubric before revealing configurations. The project retains both sheets and decides how to resolve disagreements. The tool cannot establish reviewer independence.
 
 The historical report compares complete runs with matching engine, selected cases and execution settings. Inspect changes to the tracked project files and scorers before attributing a difference. Compare at a common revision of the grading rules. Keep old run directories and their original environment for replay. A framework or fixture upgrade starts a new run. No automatic migration of pre-framework checkpoints is attempted.
 

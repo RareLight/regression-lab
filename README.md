@@ -2,7 +2,7 @@
 
 Run repeatable local regression experiments with a shared Python CLI. Projects own their fixtures, expected behavior and release decisions. Regression Lab manages scheduling, isolated histories, checkpoints, mechanical grading and comparison reports.
 
-Version 0.1.0 is a development release. Python 3.10 or later is required. The installed wheel uses only the standard library. Model trials are optional.
+This checkout targets 0.2.0. Python 3.10 or later is required. The installed wheel uses only the standard library. Model trials are optional.
 
 ## Try it offline
 
@@ -59,7 +59,35 @@ regression report --name pair
 
 The limit applies to new calls per invocation. Resume after an interruption or allowance reset. A configuration split triggers at most one matched repeat of the entire family. Ties stop after the first pass. A detected forbidden marker blocks further calls. Never infer safety from the absence of a marker alone.
 
+If a grader errors after a reply arrives, resume with the same environment and inputs to retry scoring without reissuing that request. Keep the old directory if the fix changes the adapter or framework. Use a new run name for a changed experiment.
+
+### Review prose without seeing the configurations
+
+Use this when a structured answer can be correct while the recommended action is wrong. Define the decision and examples of acceptable advice in the project rubric before reading replies. A turn with `"grader": "review"` remains automatically unresolved. A completed run with unresolved answers exits 1. You can also review mechanically scored replies to audit a grader.
+
+1. Check that the run is complete. From the project root, run `regression review --name pair`. This creates `evaluations/runs/pair/review.json` once. For a local demonstration use the completed `first` run above in place of `pair`.
+2. Read only the sheet and the project rubric. Keep the sheet private. Fill in every `verdict` with `pass`, `partial`, `fail` or `unresolved` and give a specific `reason`. Leave the rows in order and preserve the IDs and evidence. Save progress in the sheet.
+3. For a second opinion, start both reviewers with separate copies of the **blank** sheet and the same rubric. Save the second completed copy as `peer.json` beside `review.json`. Run `regression agreement --name pair` before revealing the configurations. It reports matching verdicts and lists disputed rows by number and case. Exit 0 means the labels match, 1 means some differ, and 2 means the evidence is invalid. Two matching failures count as agreement. Preserve both sheets and record any adjudication separately.
+4. Run `regression reveal --name pair` after scoring. It saves the first reviewer's judgments in `reviewed.json` and displays them alongside the automatic verdicts. A partial, failed or unresolved review or a failed automatic check returns 1. Invalid evidence returns 2. Repeating reveal with unchanged judgments is safe.
+
+The review commands work offline and leave the original grades, run status, repeat schedule and release policy unchanged. A review pass alone cannot resolve a run for CI. When reviewers find a difference that deserves a repeat, start a fresh matched run under a new name.
+
 ## Evidence and maintenance
+
+### Upgrade and rollback
+
+Keep the old environment and run directories intact. In a disposable checkout install the candidate wheel in a fresh environment, match the suite's `framework` field to `regression --version`, and run the project checks plus `regression validate` and `regression run --offline`. Use `regression report` to check older schema 1 summaries. A changed runner must refuse to resume the old checkpoint. To roll back, restore the earlier test requirement, suite and environment together and resume the original run there. Publish an immutable revision before updating consumer pins.
+
+### Command results
+
+| Command | Exit 0 | Exit 1 | Exit 2 |
+| --- | --- | --- | --- |
+| `validate`, `review`, `report` | Validated, prepared or printed | — | Invalid inputs or unavailable evidence |
+| `run`, `compare`, `resume` | Complete with all automatic checks passing | Complete with failures or unresolved replies | Incomplete, blocked or invalid invocation |
+| `agreement` | All labels match | At least one difference | Invalid evidence |
+| `reveal` | Every review passed and no automatic failure | Other completed judgments | Invalid evidence |
+
+These codes describe ordinary command outcomes. An account check, build problem or unexpected adapter exception can terminate the process separately. Inspect the diagnostic and run state before retrying. A successful report command only confirms the report was read.
 
 Treat the entire run directory as private. The JSON summary and Markdown report show first results and totals. The private checkpoint contains actual replies, the blind review key, settings and fingerprints. The plan may contain absolute paths. The blind file removes arm labels and grading keys but contains verbatim replies. Review and sanitize any exported material. Use local, trusted suites only. Python adapters and commands execute with your permissions, including during validation of adapters.
 

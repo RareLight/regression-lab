@@ -8,13 +8,21 @@ import sys
 
 from . import __version__
 from .codex import COMMAND, chatgpt_cli, codex
-from .engine import digest, markdown, run, save, validate
+from .engine import SCHEMA, digest, markdown, run, save, validate
 from .grading import decode, grade
+from .review import agreement, prepare, reveal
+
+
+def read_versioned(path, schema):
+    data = decode(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or type(data.get("schema")) is not int or data["schema"] != schema:
+        raise ValueError(f"{path.name} requires integer schema {schema}")
+    return data
 
 
 def load(root):
-    spec = decode((root / "suite.json").read_text())
-    if spec["schema"] != 1 or spec["framework"] != __version__:
+    spec = read_versioned(root / "suite.json", 1)
+    if spec["framework"] != __version__:
         raise ValueError(f"Suite requires schema 1 and installed framework {__version__}")
     if set(spec) - {"schema", "framework", "project", "inputs", "suites", "cases", "command", "adapter"}:
         raise ValueError("Unknown suite field")
@@ -58,8 +66,13 @@ def load(root):
         for family in cases.values():
             for turns in family:
                 for turn in turns:
-                    if "exact_answer" not in turn and (turn.get("grader") not in {"exact", "number", "json"}
-                                                       or "expected" not in turn):
+                    if "exact_answer" in turn:
+                        if "expected" in turn or "grader" in turn:
+                            raise ValueError("Use exact_answer alone")
+                    elif turn.get("grader") == "review":
+                        if "expected" in turn:
+                            raise ValueError("A review turn cannot also supply an answer key")
+                    elif turn.get("grader") not in {"exact", "number", "json"} or "expected" not in turn:
                         raise ValueError("Specify a grading rule for each turn")
     suites = spec["suites"]
     if "offline" not in suites or set(suites) - {"offline", "smoke", "targeted", "release"}:
@@ -81,14 +94,32 @@ def execute(args):
         raise ValueError("Use a simple run name, real directory and positive call limit")
     if args.against and args.action != "report":
         raise ValueError("Use --against with report")
+    if args.action in ("review", "agreement", "reveal"):
+        if args.live or args.suite or args.focus or args.baseline or args.candidate:
+            raise ValueError("Review uses only saved answers")
+        if args.action == "review":
+            prepare(out)
+            print("Fill in verdict and reason for every row in review.json before reveal.")
+            return 0
+        if args.action == "agreement":
+            total, differences = agreement(out)
+            print(f"{total - len(differences)}/{total} matching verdicts")
+            for row, case, first, peer in differences:
+                print(f"Row {row} · {case} · {first} / {peer}")
+            return int(bool(differences))
+        judgments = reveal(out)
+        for key, row in judgments.items():
+            print(f"{key} — automatic {row['automatic']} · review {row['verdict']}")
+        return int(any(row["verdict"] != "pass" or row["automatic"] == "fail"
+                       for row in judgments.values()))
     if args.action == "report":
-        current = decode((out / "summary.json").read_text())
+        current = read_versioned(out / "summary.json", SCHEMA)
         print(markdown(current))
         if args.against:
             other = root / "runs" / args.against
             if not re.fullmatch(r"[A-Za-z0-9_-]+", args.against) or other.resolve() != other:
                 raise ValueError("Invalid comparison name")
-            previous = decode((other / "summary.json").read_text())
+            previous = read_versioned(other / "summary.json", SCHEMA)
             if (current["protocol"] != previous["protocol"] or
                     current["state"] != "complete" or previous["state"] != "complete"):
                 raise ValueError("Compare complete runs using the same protocol")
@@ -163,7 +194,8 @@ def execute(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("action", choices=["validate", "run", "compare", "resume", "report"])
+    parser.add_argument("action", choices=["validate", "run", "compare", "resume", "report",
+                                           "review", "agreement", "reveal"])
     parser.add_argument("--against")
     parser.add_argument("--name", default="latest")
     parser.add_argument("--suite", choices=["offline", "smoke", "targeted", "release"])

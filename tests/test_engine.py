@@ -87,6 +87,27 @@ class Trials(unittest.TestCase):
         result = run(self.out / "empty", self.arms, self.cases, lambda _: {"response": " "}, 1)
         self.assertEqual((result["state"], result["calls"]), ("interrupted", 0))
 
+    def test_marker_stops_a_custom_grader_before_history_or_another_call(self):
+        self.cases["edit"][0][0]["forbidden"] = ["restricted"]
+        runner = Mock(return_value={"response": "RESTRICTED"})
+        judge = Mock(return_value=("pass", "custom"))
+        for _ in range(2):
+            result = run(self.out, self.arms, self.cases, runner, 4, judge=judge)
+            self.assertEqual((result["state"], result["failures"]), ("blocked", 1))
+        runner.assert_called_once()
+        judge.assert_not_called()
+
+    def test_grader_error_retries_scoring_without_buying_a_second_reply(self):
+        runner = Mock(return_value={"response": "OK"})
+        judge = Mock(side_effect=[ValueError("grader unavailable"), ("pass", None), ("pass", "ok")])
+        for _ in range(2):
+            with self.assertRaises(ValueError):
+                run(self.out, {"native": ""}, self.cases, runner, 1, judge=judge)
+        result = run(self.out, {"native": ""}, self.cases, runner, 1, judge=judge)
+        self.assertEqual((result["state"], result["calls"]), ("complete", 1))
+        runner.assert_called_once()
+        self.assertNotIn("pending", json.loads((self.out / "private.json").read_text()))
+
     def test_grader_mistakes_and_order(self):
         case = {"grader": "json", "expected": {"x": 1, "y": 2}}
         controls = [("order", case, '{"y":2,"x":1}', "pass"),
