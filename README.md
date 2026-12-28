@@ -14,6 +14,8 @@ In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or
 
 ## Plan an experiment
 
+For a consequential change, [review prior evidence](EXPERIMENTS.md#review-prior-evidence) and check the [decision register](DECISIONS.md) for what would justify a new comparison. This procedure is being piloted.
+
 Use the [experiment protocol](EXPERIMENTS.md) and [copyable record](EXPERIMENT_RECORD.md) to decide what to compare, when to stop and which findings to keep as tests. Follow the [worked Parcel experiment](examples/parcel/EXPERIMENT.md) to try a faulty answer key, a repair and a competing implementation offline.
 
 ## Try it offline

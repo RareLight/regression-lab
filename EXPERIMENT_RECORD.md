@@ -5,6 +5,8 @@ Copy the relevant parts into the project's private notes. Use one record per dec
 ## Before collecting results
 
 - **Decision and owner** — What problem matters, to whom, and which choices are open?
+- **Prior evidence** — Link the topic and report. What was tried and learned? Which claims still apply, under which assumptions, and what changed? See [historical review](EXPERIMENTS.md#review-prior-evidence).
+- **Remaining question** — What would a new result change? If nothing, record the decision and skip data collection. Otherwise name the smallest useful check and what it adds.
 - **Prediction** — What result should change, by how much, and what would disprove it?
 - **Constraints** — Which requirements, exceptions and critical failures govern the decision? Where does the expected answer come from?
 - **Variants** — Identify the original revision, intervention, alternative or removal and the one variable being changed.
@@ -33,3 +35,20 @@ Link private evidence here. Separate automatic grades, reviewer verdicts and adj
 - Keep, simplify, revise, reject or defer, with the reason and any rollback
 - Permanent regression, valid control, owning suite and evidence that the test discriminates
 - Sanitized report, release owner and any repeated work worth simplifying
+- Topic link, changed claims and the condition for reopening the decision
+
+## Decision register entry
+
+Keep one searchable `DECISIONS.md` per project. Use a stable topic heading without a date, version or verdict so links survive a change of mind. Copy only the sanitized entry below. Keep run details and unpublished cases in the private record.
+
+```md
+## Topic people will search for
+
+**YYYY-MM-DD · Decision** — State the choice, affected scope, alternatives and decisive reason.
+
+- **Claim and applicability** — Give each material claim its own status, assumptions and limits.
+- **Evidence** — Link the report, relevant implementation, regression case and valid control where available.
+- **Reconsider when** — Name the changed assumption or observation and the smallest check that could reverse the decision.
+```
+
+Use **adopted** for a new choice, **retained** for an existing choice that survived a challenge, **rejected** for an alternative with demonstrated harm, **deferred** for an option whose benefit does not yet justify action, and **inconclusive** when evidence cannot distinguish the options. When replacing a decision, keep its dated rationale under the same topic, mark it **superseded** and link to the dated replacement. Link back from the replacement. Track [claim applicability](EXPERIMENTS.md#assess-each-claim) separately.

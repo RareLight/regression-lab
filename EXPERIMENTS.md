@@ -4,6 +4,32 @@ Start with a decision. If a small fix has a clear expected result, reproduce the
 
 Use the [experiment record](EXPERIMENT_RECORD.md) in the project's existing notes. Fill only the relevant fields. The [Parcel walkthrough](examples/parcel/EXPERIMENT.md) shows a whole cycle offline. The protocol works with the [CLI](README.md#run-levels), the [Python interface](DESIGN.md#python-execution-and-offline-replay) or ordinary project tests.
 
+## Review prior evidence
+
+Before a consequential change, look up the behavior or failure in the owning project's `DECISIONS.md`. Follow the topic to its report, current implementation and regression case. If there is no entry, search the relevant reports or Git history only as far as needed to resolve the question. Routine fixes with a clear local check can stay local.
+
+1. What did we try, including alternatives we dropped?
+2. What did the evidence establish, and what could the checks have missed?
+3. Which assumptions have changed since then?
+4. What remains uncertain for this decision?
+5. What new observation would change the choice?
+
+**Stop** if the earlier evidence still settles the question. Cite it and record why it applies. **Recheck** only the affected claim if an assumption changed, evidence conflicts or uncertainty could reverse the decision. State what a repeat could teach us, including why a previously unsuccessful approach deserves another trial. If the evidence is missing, say so and proceed from the current requirements. A newer report takes precedence only where it resolves the same question under applicable conditions.
+
+### Assess each claim
+
+| Claim | What to verify before reuse |
+| --- | --- |
+| Requirement or counterexample | Does the current requirement still imply the same result for the disputed input? |
+| Implementation or regression protection | Does the current code still exercise the same path, and does the assertion distinguish the fault from a valid neighbor? |
+| Relative effectiveness of instructions | Did the wording, tasks, model, reasoning settings or grading rubric change materially? Keep useful failure cases even when an old comparison needs repeating. |
+| Installation, selection or persistence | Check the package, metadata, host, enabled sources and available traces. A correct answer alone cannot establish selection. |
+| Time, usage or maintenance cost | Recheck the workload, environment, pricing or team process before using an earlier measurement to justify an investment. |
+
+Use **current** when the relevant assumptions still hold, **conditional** when the claim applies only within named limits, and **needs revalidation** when a material assumption changed or cannot be verified. Use **superseded** for a claim replaced by linked evidence and **historical** for an observation kept solely for context. Assign these labels to individual claims. A single report can contain several kinds.
+
+Keep prior verdicts, preferred alternatives and review keys out of blind scoring. If the experiment tests historical research itself, give each configuration only the history allowed by the design. Withhold later outcomes from both. Previously used cases remain known controls.
+
 ## 1. Decide what would change your mind
 
 Write down the observed problem, who it affects, the smallest worthwhile benefit and the decision it would change. Derive the expected result from a requirement or independent calculation. A baseline can be wrong. State a falsifiable prediction, protected behavior and any outcome that rules out adoption regardless of the total score.
@@ -49,3 +75,5 @@ Make the smallest change that addresses the diagnosed cause. Rerun the affected 
 Freeze the candidate before opening reserved cases. Verify the actual deliverable where packaging or integration matters. Turn the smallest useful failure and its valid control into a durable project test. Demonstrate that it detects the fault and accepts the repair. Record the decision, unsupported claims, remaining risks and rollback. Release authority stays with the project.
 
 Keep the full record and raw runs private. Share only a sanitized summary with enough revision, method and result detail for another maintainer to evaluate the decision. Report repeated manual work to the framework with its observed cost or error.
+
+For decisions worth revisiting, update the owning project's [topic entry](EXPERIMENT_RECORD.md#decision-register-entry). Link the evidence and the reason to reconsider. Preserve a superseded decision's rationale and link it to its replacement. The [framework register](DECISIONS.md) covers shared methods. Consumer projects own their product decisions.

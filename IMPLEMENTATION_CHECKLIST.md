@@ -1,5 +1,7 @@
 # Unified regression framework implementation checklist
 
+**Stage 20 pilot.** The [historical review procedure](EXPERIMENTS.md#review-prior-evidence), [entry template](EXPERIMENT_RECORD.md#decision-register-entry) and [draft decisions](DECISIONS.md) are ready for retrospective review. Broader adoption depends on the comparison with the existing workflow.
+
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
 **Framework decision after [Stages 15–19](#results-based-iteration-toward-110).** Keep 1.0.0 and the existing consumer pins. The [protocol](EXPERIMENTS.md), [worked example](examples/parcel/EXPERIMENT.md) and [consumer evidence](PILOTS.md) are published. The [hosted checks](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed. Next, use the protocol in the consumer projects and bring recurring problems back to the framework.
