@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Next action** — [12D. Confirm hosted CI and record adoption](#12d-verify-compatibility-and-decide-readiness). Stages 1–9 cover the original 0.1.0 package. Stages 10–11 cover the local 0.2.0 candidate. Stage 12 ends with a readiness decision. Release and publication are separate decisions.
+**Stage 12 complete.** All three consumers adopted the [0.2.0 development release](https://github.com/RareLight/regression-lab/releases/tag/v0.2.0). See the [verification record](#release-and-adoption). Before 1.0, decide which direct Python integrations to support and demonstrate the migration of the remaining callers.
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -106,10 +106,10 @@ Update the next action at the top and the checkpoint below after each decision o
 
 | Checkpoint | Current entry |
 | --- | --- |
-| Last completed work | 12C and local upgrade tests complete. Keep Project Realignment 1.1.0 published. |
-| Open decision | Confirm hosted checks and consumer pins for Regression Lab 0.2.0. Defer 1.0 while consumers rely on private helpers. |
+| Last completed work | 12D. Hosted checks and production pins verified. Project Realignment stays at 1.1.0 and Prompt Workshop at 1.0.0. |
+| Open decision | Evaluate whether the Prompt Workshop pilot can use the documented interface for replay and Codex execution. Preserve current behavior during that experiment. |
 | Active experiment | All Stage 12 model calls and both sets of scores are complete. No pending live calls. |
-| Resume details | Record the project, run name, command, completed turns, remaining comparison and any blocker here. |
+| Resume details | No pending checkpoint. Record project, run name, command and remaining work here if a future comparison pauses. |
 
 For a quota interruption, preserve the original environment and checkpoint. Verify the run state and inputs before continuing. For a CLI live run, use `regression resume --live --name <run>` from the consumer root. For a direct engine run, reuse its original driver and output directory. Keep one writer per run. If the runner, cases, settings, rubric or candidate changed, preserve the earlier results and start a new comparison. Count interruptions separately from behavioral failures.
 
@@ -180,9 +180,9 @@ The same controlled replies were replayed after the fixes. The additional pendin
 - [x] Update [DESIGN.md](DESIGN.md) and the [user guide](README.md) with supported Python versions, suite fields, adapter hooks, result formats, exit codes, review privacy, compatibility window and deprecation policy. Specify which historical reports can be read and which runs require the original environment.
 - [x] Add or verify contract tests for documented behavior, incompatible suites, old reports, interrupted checkpoints, grading errors, CLI exits and non-destructive failure. Confirm the examples work from a clean project without private workspace files.
 - [x] Rehearse an upgrade and rollback on the parcel example. Version 0.2.0 read the 0.1.0 reports, refused to resume the old checkpoint without changing its bytes and completed a new run. Restoring the original suite and runner completed the paused trial.
-- [ ] Build the final candidate wheel from a clean source snapshot. Test the installed wheel on the minimum supported Python and a current version in [offline CI](.github/workflows/test.yml). Record local and hosted results separately. Repeat the parcel rehearsal if the relevant code changed.
+- [x] Build the final candidate wheel from a clean source snapshot. Test the installed wheel on the minimum supported Python and a current version in [offline CI](.github/workflows/test.yml). Record local and hosted results separately. Repeat the parcel rehearsal if the relevant code changed.
 - [x] Replay the 42 saved Prompt Workshop calls and 30 Project Realignment replies offline where available. Compare prompt identity, first outcomes, repetitions and review mappings. Investigate every unplanned difference. Record missing evidence explicitly.
-- [x] Rehearse each consumer in a disposable checkout using the same candidate wheel and matching suite version. Run `regression validate` and `regression run --offline` plus the checks below. Restore the previous dependency and suite together and verify rollback. Leave production pins unchanged.
+- [x] Rehearse each consumer in a disposable checkout using the same candidate wheel and matching suite version. Run `regression validate` and `regression run --offline` plus the checks below. Restore the previous dependency and suite together and verify rollback. Keep production pins unchanged during rehearsal.
 
 | Consumer | Additional checks |
 | --- | --- |
@@ -192,6 +192,19 @@ The same controlled replies were replayed after the fixes. The additional pendin
 
 - [x] Verify package contents and privacy. Exclude private runs, local paths, credentials and evaluation-only dependencies from distributed plugins. Check that offline validation needs no model account and publication credentials stay isolated.
 - [x] **Close D** with a recommendation to freeze for 1.0, ship a smaller development revision or defer. Include tested artifact identity, compatibility matrix, unresolved defects, migration cost, rollback instructions and links to supporting evidence. Defer a stable release if required compatibility or evidence-integrity checks fail or remain unverified.
-- [ ] Present the framework and plugin decisions separately for approval. Record any later authorization for commits, publication and consumer adoption. When approved, pair each exact suite version with the immutable published framework revision and verify consumer CI. A plugin version change on its main branch may trigger marketplace publication.
+- [x] Present the framework and plugin decisions separately for approval. Record any later authorization for commits, publication and consumer adoption. When approved, pair each exact suite version with the immutable published framework revision and verify consumer CI. A plugin version change on its main branch may trigger marketplace publication.
 
-**12D local decision.** Recommend a 0.2.0 development release subject to hosted checks. Keep 1.0 open until the direct integrations have a supported boundary and their migration has been rehearsed. The clean Python wheel passed 27 tests on each of 3.10, 3.12 and 3.15. On 3.12 all 89 consumer tests passed in disposable checkouts. All 72 earlier saved responses replayed successfully. Each consumer and the independent parcel example loaded earlier reports, refused cross-version resume without altering the checkpoint, ran the new wheel and rolled back to the original version. Package validators passed. Inspect the distribution before release and compare its digest with the release asset.
+**12D local decision.** Recommend a 0.2.0 development release subject to hosted checks. Keep 1.0 open until the direct integrations have a supported boundary and their migration has been rehearsed. The clean Python wheel passed 27 tests on each of 3.10, 3.12 and 3.15. On 3.12 all 89 consumer tests passed in disposable checkouts. All 72 earlier saved responses replayed successfully. Each consumer and the independent parcel example loaded earlier reports, refused cross-version resume without altering the checkpoint, ran the new wheel and rolled back to the original version. Package validators passed. The archive and wheel checks found no private run data.
+
+#### Release and adoption
+
+On 2026-12-27 the approved development release shipped as signed tag [v0.2.0](https://github.com/RareLight/regression-lab/releases/tag/v0.2.0) at `e0bd9adce765da77cca2566a9392065cf2aabd46`. The independently rebuilt wheel from that commit and the downloaded release asset matched the tested wheel byte for byte. Its SHA-256 digest is `2c0be5c6f9c9f1945d637920a545d39edc717c8c0ecd4727a1eae0707ebc60ee`.
+
+| Hosted verification | Result |
+| --- | --- |
+| Regression Lab [branch](https://github.com/RareLight/regression-lab/actions/runs/52207374380), [main](https://github.com/RareLight/regression-lab/actions/runs/52207463771) and [tag](https://github.com/RareLight/regression-lab/actions/runs/52207642826) | Passed the Python 3.10, 3.12 and 3.15 matrix |
+| [Project Realignment](https://github.com/RareLight/project-realignment/actions/runs/52207694163) | Passed at `505e11b`. The [coverage report](https://github.com/RareLight/project-realignment/blob/505e11b40bc2589674e59ab765521d79ca35fae7/evaluations/reports/v1.1.1.md) records the unreleased draft. |
+| [Prompt Workshop](https://github.com/RareLight/prompt-workshop/actions/runs/52207697352) | Passed at `d655298`. See the [calibration report](https://github.com/RareLight/prompt-workshop/blob/d655298c7a2e61eb65d361de77b7d2e887a3593d/evaluations/reports/methods.md). |
+| [Plugin Marketplace](https://github.com/RareLight/plugin-marketplace/actions/runs/52207700307) | Passed at `bc40a2c`. Tracked installation trees still match both source packages. |
+
+Each consumer installed the same immutable revision from Git in a fresh environment before the main branch update. Both plugin publication jobs skipped unchanged versions. To roll back, restore the prior test dependency at `85c6a2884841a319930bf5069aebb506341d31c4` with suite version 0.1.0 and its original environment. Preserve newer runs for reporting in their corresponding environments.
