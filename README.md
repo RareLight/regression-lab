@@ -113,6 +113,8 @@ Licensed under the [GNU Affero General Public License version 3 only](LICENSE).
 
 ## Routine monitoring
 
+Use the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) to turn a reported failure into a regression, decide when to rerun affected checks and review possible duplicates. The [short record](EXPERIMENT_RECORD.md#from-a-reported-failure) fits a routine fix.
+
 GitHub Actions runs the installed-wheel tests and Parcel offline every Wednesday at 06:07 UTC as well as on pushes and pull requests. The three consumers run their own offline checks at staggered times. Dependabot proposes weekly GitHub Actions updates separately. Scheduled runs make no model calls and publish no releases.
 
 For a failure, retain the first failing run and compare its Python version, exact dependency revision and fixture with the last passing run. Reproduce the smallest failure locally. Check the nearest valid control before adjusting expectations. Keep project-specific cases and installed-host trials with their owners. Change the shared runner when the defect affects its contract or more than one consumer needs the same behavior.

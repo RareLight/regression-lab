@@ -39,3 +39,43 @@ The source trials originally used `engine.run` with fixed public Markdown. Recor
 | Promote cases and assess routing | Keep each regression beside its owner. A shared tracker would duplicate local test inventory and could expose hidden cases. Host reads require host-specific evidence. | Revisit if multiple projects lose the same kind of regression despite recording its owning test. |
 
 The added work was three focused checks per consumer across original, fault and restoration. The trials measured fault detection. Engineering time saved remains unknown. No runner behavior, schema, pins or release policy changed. A future shared implementation should address a demonstrated gap that survives these checks.
+
+## Maintenance review
+
+**2026-12-28.** We applied the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) to two decisions. Could a changed answer key silently accept the wrong behavior? Could we avoid repeating the same model calls across repositories? We tested the first question in clean source archives and the second with simulated replies. We made no live model calls.
+
+### Can an incorrect answer key pass the suite?
+
+The [model comparison](MODEL_COMPARISON.md#results-by-task) exposed a stale four-hour cutoff in a long handoff. We reduced that failure to the existing short conversation. A typo correction must preserve the original strict threshold. The first disagreement with an inclusive implementation is four hours. The final user decision then includes four and keeps the waiver. This tests whether the checker protects the decision. It does not reproduce the model's behavior on a shorter prompt.
+
+The marketplace test supplied its own answer key as the simulated answer. The Prompt Workshop shipping test checked only that the changed and repaired answers differed. In the shipping example, free shipping starts at 5000 cents. Changing the comparison to strict charges 350 cents at exactly 5000. Repairing it restores the zero fee. We used these requirements to supply independent answers in each repository.
+
+| Check | First faults, introduced separately | Reserved fault after freezing the tests |
+| --- | --- | --- |
+| [Project Realignment](https://github.com/RareLight/project-realignment/blob/84907ae20fa594e0ea2a7189a8266ba4c7d8ae62/evaluations/test_lab.py) and [Prompt Workshop](https://github.com/RareLight/prompt-workshop/blob/e96039bd69184f5507f59c82b99351b74259298b/evaluations/test_pilot.py) shipping | Change the expected overcharge from 350 to 35 cents in each copy | Mark the repaired implementation as a regression while retaining a zero overcharge |
+| [Prompt Workshop](https://github.com/RareLight/prompt-workshop/blob/e96039bd69184f5507f59c82b99351b74259298b/evaluations/test_pilot.py) and [marketplace](https://github.com/RareLight/plugin-marketplace/blob/73402caf03f9ec62980cc954c39530bee3734ee0/evaluations/test_lab.py) handoff | Keep the old cutoff or drop the waiver in the expected final sentence in each copy | Change the expected first disagreement from four hours to five |
+
+**Result.** The original unit suites missed all six initial faults and all four reserved faults. The revised suites caught 6/6 and 4/4 respectively. Every clean and restored suite passed. The separate printer, calibration and catalog smoke checks stayed green throughout. Only evaluation tests and documentation changed.
+
+To repeat, take Git archives of Project Realignment `c154a79`, Prompt Workshop `35b295b` and marketplace `32442a0`. Use each project's pinned test environment. Run the original unit suite and offline command, then repeat with just the linked replacement test file. Change only the grading key in `evaluations/lab.py` or Workshop's `evaluations/pilot.py`. Use a fresh run name each time. Require the intended assertion to fail and repeat after restoration.
+
+An initial restoration check failed in two working copies after the one-character change. A separate reproduction showed that Python could import a cached value after a same-length edit within the same timestamp. We discarded that comparison and reran both phases in clean archives with bytecode writes disabled for all commands. We verified the restored text and absence of cached bytecode before each check.
+
+### Which comparisons overlap?
+
+We compared the complete Workshop source pilot, Realignment's shipping family and the marketplace's short handoff with the released packages. With correct simulated replies, the pilot planned 32 calls, the shipping comparison six and the handoff 12. All 18 calls in the two narrower comparisons also appeared in the pilot.
+
+- The three Realignment shipping requests matched the pilot under native and Realignment-only instructions.
+- The three handoff turns matched in all four configurations, including their simulated conversation histories.
+- We checked rendered prompt digests, case definitions and grades for correct, faulty and empty answers. Reordered JSON keys and outer whitespace on exact replies remained valid. Different prior replies can change later prompts.
+
+**Decision.** Plan a single observation for genuinely identical work when conducting a combined campaign. This could avoid up to 18 of those 50 first calls. No actual savings were established. Keep each project's standalone cases and offline checks. The projects can run independently, a pilot cannot substitute for a host trial, and a new candidate or changed history can break the match. Reconsider shared scheduling only if measured duplicate work recurs despite this planning step.
+
+The new Workshop shipping check replaces its narrower predecessor. We gave the changed and repaired cases the same faulty key. Both tests failed on that fault and passed before and after it. The replacement also checks the amount and reordered case. No other cases were retired.
+
+### Decisions to revisit
+
+- **Model transfer.** The short edits passed across all four tested models. The [longer comparison](MODEL_COMPARISON.md#results-by-task) still found unsupported actions, missing evidence and lost updates. Keep the long cases. Recheck the affected claims after material changes.
+- **Historical advice.** Keep the [targeted lookup](EXPERIMENTS.md#review-prior-evidence) optional. Reuse the current requirement as the source of truth. Older examples cannot supply a missing contract.
+- **Shared costs.** The [grader audit](MODEL_COMPARISON.md#diagnostic-recheck) required six additional calls to recalibrate and recheck 34 items. Supply the relevant source facts and separate the decision from unsupported additions before scoring. Reconsider a shared helper if repeated grading corrections across projects can be traced to the same omission.
+- **Release.** Retain the shared runner, pins and plugin versions. The demonstrated gaps were in local tests. There is no new installable candidate. Follow each owner's release procedure if a behavior change is proposed.

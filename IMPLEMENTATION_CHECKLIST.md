@@ -346,4 +346,12 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - [x] Calibrate two reviewers, include six archived replies and preserve original scores before adjudication. [Audit and recheck](MODEL_COMPARISON.md#reviewer-agreement-and-audit) the effect of omitted evidence and unclear coverage criteria.
 - [x] Record [where behavior transferred](MODEL_COMPARISON.md#results-by-task), remaining uncertainty, cost and reopening conditions. Update the experimental procedure and record. Keep the runner, consumer pins and packages unchanged.
 
+### 27. Maintain the regression suites
+
+- [x] Connect the [short failure record](EXPERIMENT_RECORD.md#from-a-reported-failure) to the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle). Keep synthetic reproductions and controls with their owners.
+- [x] Check the cadence against the four offline workflows and separate targeted, release, model and installed checks. Retain the existing weekly monitoring.
+- [x] Complete a [maintenance review](PILOTS.md#maintenance-review). Challenge existing tests with initial and reserved faults, verify the replacement against the old fault and review duplicate calls, stale claims, automation and release costs.
+
+**Next review.** Start with the next real finding, material environment change or release candidate. Revisit claims affected by that event. Record actual duplication if equivalent live work is scheduled twice.
+
 **Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.

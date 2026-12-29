@@ -47,3 +47,10 @@ Optional reference for [historical review](EXPERIMENTS.md#review-prior-evidence)
 | Central case and routing tracker | Copying cases could expose reserved examples. The [routing pilot](https://github.com/RareLight/plugin-marketplace/blob/d15f02c28c8f1718ac761608baf6d5e91f1a9e1d/evaluations/routing.md#what-the-traces-establish) needed host-specific evidence. | Several projects lose the same type of regression despite recording the owning test. First check whether a link to the local assertion suffices. |
 
 **Conditional.** These decisions apply to the current consumers. The [coordinator comparison](https://github.com/RareLight/project-realignment/blob/2132d0f65155d58ebd93097e1b6c655423fbe496/evaluations/reports/coordinator-depth.md#does-the-paragraph-change-the-answer) illustrates a separate limit. Supplying the guide to both configurations answered a question about advice but left file discovery unresolved. Check that the comparison can expose the claimed difference before automating it.
+
+## Duplicated comparisons across repositories
+
+**2026-12-28 · Retained** — Keep each consumer independently testable. Check planned overlap before a multi-project live comparison. The [maintenance review](PILOTS.md#which-comparisons-overlap) found that the Workshop pilot could cover 18 first calls also planned by the two narrower comparisons under matched conditions.
+
+- **Conditional.** The comparison used fixed synthetic replies. A changed instruction, earlier reply, environment or grading rule can invalidate reuse. Keep independent confirmations separate.
+- **Reconsider when** the same unnecessary work recurs across projects. Record actual duplicate calls, time and cause before proposing shared automation. Keep answer checks local so they still run when a consumer is tested alone.

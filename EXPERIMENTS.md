@@ -4,6 +4,30 @@ Start with a decision. If a small fix has a clear expected result, reproduce the
 
 Use the [experiment record](EXPERIMENT_RECORD.md) in the project's existing notes. Fill only the relevant fields. The [Parcel walkthrough](examples/parcel/EXPERIMENT.md) shows a whole cycle offline. The protocol works with the [CLI](README.md#run-levels), the [Python interface](DESIGN.md#python-execution-and-offline-replay) or ordinary project tests.
 
+## Maintenance cycle
+
+Start with the smallest check that could change the decision. Keep the record beside the owning project. A routine fix with an independent expected result and a passing neighbor can stop there.
+
+1. **Capture privately.** Record the affected decision, current requirement, observed result, version and relevant host conditions. Replace private data with invented values. Preserve the relationship that caused the failure, including earlier turns if necessary. If the synthetic case no longer reproduces it, keep the claim open and note what evidence is missing.
+2. **Locate the first divergence.** Check the input, expected answer, grader and environment before changing product behavior. Pair the failure with a nearby valid case. For a changed check, demonstrate that the old check misses a plausible fault and the replacement catches it for the intended reason. See [diagnosis](#4-score-and-diagnose).
+3. **Compare and confirm.** For uncertain changes, reserve an unseen example, set a budget and compare one change against the same baseline. Freeze the candidate before confirmation. If confirmation changes the design, replace the used example before making a new claim. Keep an inconclusive result visible.
+4. **Keep the regression.** Put the smallest distinguishing case and its valid control in the owning suite. Keep exact checks offline where possible and give judgment calls a separate rubric. Record the assertion, result, limitations, rollback and trigger to revisit. Publish only a sanitized summary.
+
+### When to run checks
+
+| Trigger | Checks and decision |
+| --- | --- |
+| Commit, push or pull request | Run affected deterministic tests locally. On pushes and pull requests run the repository's offline CI, including focused tests and suite validation. The weekly rerun checks for environment drift. |
+| Proposed behavior change | Reproduce on the unchanged revision, then compare the affected family and its closest control under matched settings. Escalate when results conflict, fixes interact or a safeguard might be lost. |
+| Release candidate | Challenge the frozen change with plausible faults, reserved examples and the affected integrations. Check the actual installed artifact, including routing and handoffs where applicable. Record skipped checks and remaining uncertainty before the release decision. |
+| Material model, grader, host or dependency change | Reopen only affected claims. Regrade shared replies when reviewers change. Check fresh matched requests for behavior, verified reads for routing and an actual restart for persistence. |
+
+### Review the suite
+
+At release review or after a recurring failure, revisit the evidence behind each affected decision. Name the unique fault, valid neighbor and cost of each overlapping check. Before retiring a test, verify that its replacement catches the same faults, accepts the same valid alternatives and still covers the relevant configurations in CI or the release process. Preserve independent and high-consequence checks. Record how to restore any rotated case.
+
+When planning live comparisons, check for identical work across projects. Count a shared observation once only when the inputs, history, instructions, model settings, grading and decision match. Keep deliberate repeats, independent confirmation and host trials separate. Measure recurring costs or errors before adding shared automation. The [first maintenance review](PILOTS.md#maintenance-review) demonstrates the distinction.
+
 ## Review prior evidence
 
 This section is optional. The [historical review pilot](HISTORY_PILOT.md) found that routinely supplying the whole register and procedure increased input without improving decisions in the sample. Routine fixes with a clear local check can stay local.

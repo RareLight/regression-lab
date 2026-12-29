@@ -2,6 +2,14 @@
 
 Copy the relevant parts into the project's private notes. Use one record per decision and one row per comparison. See the [protocol](EXPERIMENTS.md) and [completed example](examples/parcel/EXPERIMENT.md#decision-record).
 
+## From a reported failure
+
+For a small fix, use these three lines alone. Expand below when the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) calls for a comparison.
+
+- **Observation** — Owner, affected revision and environment, expected behavior and source, observed consequence.
+- **Reproduction** — Minimal synthetic input or sequence, valid neighbor, first divergence and any difference from the original setting.
+- **Disposition** — Fix or defer, distinguishing assertion or rubric, evidence before and after, remaining uncertainty and next trigger.
+
 ## Before collecting results
 
 - **Decision and owner** — What problem matters, to whom, and which choices are open?
@@ -35,6 +43,7 @@ Link private evidence here. Separate automatic grades, reviewer verdicts and adj
 - Frozen revision, reserved results, installed checks where applicable and limitations
 - Keep, simplify, revise, reject or defer, with the reason and any rollback
 - Permanent regression, valid control, owning suite and evidence that the test discriminates
+- For overlapping checks, the unique fault or equivalent replacement, cost, keep or retire decision and condition for restoration
 - Sanitized report, release owner and any repeated work worth simplifying
 - Topic link, changed claims and the condition for reopening the decision
 
