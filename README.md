@@ -18,6 +18,8 @@ When an earlier decision could change the work, the [decision register](DECISION
 
 Use the [experiment protocol](EXPERIMENTS.md) and [copyable record](EXPERIMENT_RECORD.md) to decide what to compare, when to stop and which findings to keep as tests. Follow the [worked Parcel experiment](examples/parcel/EXPERIMENT.md) to try a faulty answer key, a repair and a competing implementation offline.
 
+For recurring failures, the optional [evolutionary refinement protocol](EVOLUTION.md) describes a comparison with conventional edits. [Rehearse candidate selection](examples/parcel/SELECTION.md) offline before deciding whether to run that experiment.
+
 ## Try it offline
 
 From a checkout of this repository, create a virtual environment and install the package. Building from source needs the build backend specified in [pyproject.toml](pyproject.toml).

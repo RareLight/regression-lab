@@ -1,6 +1,8 @@
 # Unified regression framework implementation checklist
 
-**Stages 20–22 complete.** The [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred. The next cross-project work is desktop verification.
+**Stage 28 complete.** The [offline rehearsal](#28-formalize-the-method-and-experimental-controls) covers selection safeguards. Stage 29 will test whether preserving alternative branches improves results under equal budgets.
+
+**Stages 20–22 complete.** The [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred.
 
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
@@ -352,6 +354,14 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - [x] Check the cadence against the four offline workflows and separate targeted, release, model and installed checks. Retain the existing weekly monitoring.
 - [x] Complete a [maintenance review](PILOTS.md#maintenance-review). Challenge existing tests with initial and reserved faults, verify the replacement against the old fault and review duplicate calls, stale claims, automation and release costs.
 
-**Next review.** Start with the next real finding, material environment change or release candidate. Revisit claims affected by that event. Record actual duplication if equivalent live work is scheduled twice.
+### 28. Formalize the method and experimental controls
+
+- [x] Define [bounded evolutionary refinement](EVOLUTION.md), when to use it and how to compare alternatives without exposing reserved cases. Add [optional branch history](EXPERIMENT_RECORD.md#optional-branch-history) to the private record.
+- [x] Rehearse [Parcel selection](examples/parcel/SELECTION.md) with Regression Lab 1.0.0. Replayed 38 local replies. Two complementary parents survived until a stronger child passed both protections and all four selection cases. The example refused an extra call.
+- [x] Verify the exercise rejects six deliberate faults in temporary copies. These bypassed the veto, dropped a specialist, kept a redundant tie, admitted a paused run, accepted unresolved evidence or exceeded the allowance. All 37 framework tests and four offline Parcel checks passed. Runner, packages and pins are unchanged.
+
+**Next experiment.** Choose an independent synthetic task and freeze the [Stage 29 comparison](EVOLUTION.md#stage-29-comparison-design) before proposals. The offline exercise establishes no benefit over conventional refinement.
+
+**Next maintenance review.** Start with the next real finding, material environment change or release candidate. Revisit claims affected by that event. Record actual duplication if equivalent live work is scheduled twice.
 
 **Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.

@@ -100,6 +100,8 @@ If the check was wrong, preserve its original results, fix it and reassess **all
 
 Make the smallest change that addresses the diagnosed cause. Rerun the affected comparison and neighbors. Prefer the simpler tie when the checks could have detected harm and safeguards survive. Otherwise retain the protection or defer. Record what changed your decision after each iteration.
 
+For recurring failures or competing fixes with distinct strengths, consider a [bounded comparison of refinement methods](EVOLUTION.md). Its effectiveness remains untested. Keep ordinary maintenance as the default.
+
 Freeze the candidate before opening reserved cases. Verify the actual deliverable where packaging or integration matters. Turn the smallest useful failure and its valid control into a durable project test. Demonstrate that it detects the fault and accepts the repair. Record the decision, unsupported claims, remaining risks and rollback. Release authority stays with the project.
 
 Keep the full record and raw runs private. Share only a sanitized summary with enough revision, method and result detail for another maintainer to evaluate the decision. Report repeated manual work to the framework with its observed cost or error.

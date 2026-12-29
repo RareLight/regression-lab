@@ -32,6 +32,19 @@ For a small fix, use these three lines alone. Expand below when the [maintenance
 
 Link private evidence here. Separate automatic grades, reviewer verdicts and adjudication. Record gains, regressions, ties, shared failures and unresolved cases with denominators. Call out critical misses independently. Preserve earlier rows after correcting a check.
 
+## Optional branch history
+
+For a [bounded comparison](EVOLUTION.md), freeze the shared starting revision and evidence, the two parent policies, resource limits per method, protected cases, advancement threshold and stopping rules. List the private partitions and who can see each one. Record the overlap check and confirmation custodian. Keep separate histories for the two methods and exclude this section from blind packets.
+
+Copy once per attempt, including rejected or interrupted work.
+
+- **Identity** — Method, attempt, parent revision(s), choice reason, component, exact diff and resulting revision.
+- **Prediction** — Observable failure and source, competing explanation, expected gain, threatened behavior and disconfirming result.
+- **Evidence** — Private run links, first wins and losses against parent and original, protections, unresolved cases, repeats and review status.
+- **Cost** — Attempted calls by purpose, retries, shared charges, tokens, time, review effort, instruction growth and remaining allowance by phase.
+- **Disposition** — Keep, replace, reject or pause, with reason. Record surviving strengths, failed edits, limits on reuse and next hypothesis.
+- **Checkpoint** — Surviving parents, attempts per parent, consecutive stalls, next eligible action and link to the resume details below.
+
 ## Pause or resume
 
 - Last completed step, current state, pending work and remaining allowance
