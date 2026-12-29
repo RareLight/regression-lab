@@ -2,6 +2,14 @@
 
 Optional reference for [historical review](EXPERIMENTS.md#review-prior-evidence). Keep shared methodology here. Link to the owning project's evidence for individual tests. Use the [entry template](EXPERIMENT_RECORD.md#decision-register-entry) for new topics.
 
+## Comparing model behavior and reviewer judgments
+
+**2026-12-28 · Retained** — Keep the current runner and use the [overlap check](EXPERIMENTS.md#4-score-and-diagnose) when a model or grader change could alter a decision. Regrade a few existing replies alongside fresh replies and supply any evidence needed to judge their factual claims.
+
+- **Current.** The [blind audit](MODEL_COMPARISON.md#reviewer-agreement-and-audit) separated three disagreements over omitted source evidence from two over coverage advice and one over scoring a lost threshold. Preserve original scores when rechecking.
+- **Conditional.** The [task results](MODEL_COMPARISON.md#results-by-task) cover one low-effort configuration per family with supplied instructions. The same short edits passed in all four. Longer handoffs exposed different errors.
+- **Reconsider when** models, reviewer criteria, source evidence or host behavior change materially. Recheck affected claims on matched inputs. Require fresh controls before crediting a proposed correction.
+
 ## Routine use of decision registers
 
 **2026-12-28 · Deferred** — Keep the registers available for individual questions. Skip integrating the full procedure into consumer workflows. The [matched pilot](HISTORY_PILOT.md#results) found fewer report requests, higher total input and no improvement in the scored decisions.

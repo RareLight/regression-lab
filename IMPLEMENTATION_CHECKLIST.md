@@ -340,4 +340,10 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - [x] Check the frozen workflow against the reserved pairs. Neither configuration gained a decision on the screen, so no split required a repeat or revision.
 - [x] Record the [decision and limitations](HISTORY_PILOT.md#review-and-limitations). Revisit selective retrieval only if actual reviews repeatedly miss prior evidence. Carry the unsupported zero assumption into semantic preservation testing.
 
+### 26. Check model compatibility and independent grading
+
+- [x] Freeze the [matched requests, historical evidence and released packages](MODEL_COMPARISON.md#design). Collect 48 first replies and 16 scheduled repeats across four author configurations. Verify all 64 offline.
+- [x] Calibrate two reviewers, include six archived replies and preserve original scores before adjudication. [Audit and recheck](MODEL_COMPARISON.md#reviewer-agreement-and-audit) the effect of omitted evidence and unclear coverage criteria.
+- [x] Record [where behavior transferred](MODEL_COMPARISON.md#results-by-task), remaining uncertainty, cost and reopening conditions. Update the experimental procedure and record. Keep the runner, consumer pins and packages unchanged.
+
 **Resumption.** At each pause, record the last completed item, evidence reference, unresolved decision and next action here. Keep private run details in the owning project's ignored run directory. Mark conditional work complete only with evidence or a reason it did not apply.

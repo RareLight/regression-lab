@@ -86,6 +86,8 @@ Use this when a structured answer can be correct while the recommended action is
 
 The review commands work offline and leave the original grades, run status, repeat schedule and release policy unchanged. A review pass alone cannot resolve a run for CI. When reviewers find a difference that deserves a repeat, start a fresh matched run under a new name.
 
+For a worked example of grading the same replies across model versions, see the [model and reviewer comparison](MODEL_COMPARISON.md). It separates whether the answer made the right decision from whether it introduced a new requirement.
+
 ## Evidence and maintenance
 
 ### Upgrade and rollback

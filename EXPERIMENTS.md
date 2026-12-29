@@ -60,6 +60,8 @@ Check exact fields mechanically when wording is constrained. For judgment calls,
 
 Compare the same cases and turns. Separate gains, regressions, shared passes, shared failures and inconclusive or missing observations. Report counts with denominators, critical failures, cost and instability. Keep the initial screen, selected repeats and reserved examples distinct. Never let a manual pass erase a mechanical failure. Source-text results cannot establish installation, selection or persistence.
 
+When changing models or graders could change a decision, use a small overlap sample. Give the new reviewers the same anonymized earlier replies alongside fresh ones. Calibrate them first on a known fault and a valid alternative. A changed judgment on an identical reply calls for checking the rubric. To assess behavior, compare fresh replies under the same criteria. The [model comparison](MODEL_COMPARISON.md) shows how to record both results.
+
 | Possible cause | Smallest useful check |
 | --- | --- |
 | Requirement unclear | Resolve one example where the competing interpretations disagree. |
