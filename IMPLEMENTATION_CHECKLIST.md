@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stage 28 complete.** The [offline rehearsal](#28-formalize-the-method-and-experimental-controls) covers selection safeguards. Stage 29 will test whether preserving alternative branches improves results under equal budgets.
+**Stages 29–34 reviewed.** The [comparison and transfer decisions](REFINEMENT.md) retain 1.0.0, conventional refinement and existing integrations. Stages 35–37 remain conditional.
 
 **Stages 20–22 complete.** The [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred.
 
@@ -360,7 +360,22 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - [x] Rehearse [Parcel selection](examples/parcel/SELECTION.md) with Regression Lab 1.0.0. Replayed 38 local replies. Two complementary parents survived until a stronger child passed both protections and all four selection cases. The example refused an extra call.
 - [x] Verify the exercise rejects six deliberate faults in temporary copies. These bypassed the veto, dropped a specialist, kept a redundant tie, admitted a paused run, accepted unresolved evidence or exceeded the allowance. All 37 framework tests and four offline Parcel checks passed. Runner, packages and pins are unchanged.
 
-**Next experiment.** Choose an independent synthetic task and freeze the [Stage 29 comparison](EVOLUTION.md#stage-29-comparison-design) before proposals. The offline exercise establishes no benefit over conventional refinement.
+### 29–33. Compare refinement methods and check consumer transfer
+
+- [x] Record the [shared first edit](REFINEMENT.md#a-shared-first-edit), independent scores, spend and lack of divergent selection.
+- [x] Review [consumer outcomes](REFINEMENT.md#consumer-transfer), preserve original grading and check transfer separately from installation.
+
+### 33B. Independent software pilot
+
+- [x] Run the [synthetic catalog](examples/catalog/README.md). Compare fixed and searched configurations, check all 64 against a reference and confirm on a second distribution. Record the storage and timing trade-offs.
+- [x] Repeat the deterministic analysis and replay 744 replies. Keep fast test checks in CI and timing out of pass criteria.
+
+### 34–37. Promotion and conditional work
+
+- [x] Record the [promotion decision and reopening conditions](REFINEMENT.md#decisions-after-the-pilots). The experiment needed no shared runtime changes.
+- [ ] If repeated work warrants it, qualify an existing tool in isolation before integration.
+- [ ] If a real consumer supplies a bounded problem, compare against a credible engineered solution with new expectations and fresh workloads.
+- [ ] If a distinctive name is justified, rehearse migration and rollback separately, preserving 1.x compatibility.
 
 **Next maintenance review.** Start with the next real finding, material environment change or release candidate. Revisit claims affected by that event. Record actual duplication if equivalent live work is scheduled twice.
 

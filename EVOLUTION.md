@@ -1,8 +1,16 @@
 # Bounded evolutionary refinement
 
-Use this optional procedure when a failure recurs after a focused fix or when plausible fixes preserve different important behaviors. The question is whether retaining several lines of improvement earns its cost. Stage 28 rehearses the decisions offline. It leaves the effectiveness question open for Stage 29.
+Use this optional procedure when a failure recurs after a focused fix or when plausible fixes preserve different important behaviors. The question is whether retaining several lines of improvement earns its cost. The [first comparison](REFINEMENT.md) reached a shared solution before selection diverged.
 
 Start with the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle). Reproduce the miss and a valid neighbor. Check the requirement, grader, installation, routing and available evidence before editing instructions. If a small repair resolves a known cause and survives its controls, finish there. Skip search when the expected result is disputed or the observation cannot be reproduced.
+
+## When search helps
+
+[Search-based software engineering](https://mcminn.info/publications/Harman2011.pdf) gives us a way to describe the problem. Define the representation, permitted changes, independent evaluation, hard constraints, cost and stopping rule. [Genetic improvement](https://discovery.ucl.ac.uk/id/eprint/10038273/) applies search to an existing implementation. Neither requires that every repair use an evolutionary algorithm. [Blot and Petke](https://perso.eleves.ens-rennes.fr/people/aymeric.blot/files/papers/blot_tevc_2021.pdf) found local search stronger overall than genetic programming in their comparison. Test that baseline seriously.
+
+Compare to a credible engineering solution. If the space is small, enumerate it to measure what search misses. When justified, compare uniform random proposals, greedy local changes and population search with the same legal changes, evaluation and cost limit. Repeat randomized searches with recorded seeds. Count rejected work. Share identical proposals and observations only while inputs, context, parent and evidence match. Charge each path its nominal cost and report actual spend once. Keep independent confirmation and stability repeats separate. Record the first divergent choice or mark selection unexercised.
+
+Reject violations of mandatory requirements before optimizing other outcomes. Record units, direction, measurement conditions, acceptable uncertainty and the minimum useful change for each metric. Among eligible alternatives keep trade-offs where no other candidate is at least as good everywhere and better somewhere. State how the owner chooses between them before opening confirmation. Report evidence of instability. Never use replayed elapsed time to establish a fresh performance gain.
 
 ## What we borrow
 

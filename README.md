@@ -1,6 +1,6 @@
 # Regression Lab
 
-Run repeatable local regression experiments with a shared Python CLI. Projects own their fixtures, expected behavior and release decisions. Regression Lab manages scheduling, isolated histories, checkpoints, mechanical grading and comparison reports.
+A lightweight framework for evidence-driven software evaluation, regression testing, comparative experimentation and iterative improvement. Projects own their fixtures, expected behavior and release decisions. Regression Lab manages scheduling, isolated histories, checkpoints, mechanical grading and comparison reports.
 
 Regression Lab 1.0.0 supports Python 3.10 and later. Use a maintained Python release for new environments. The installed wheel uses only the standard library. Model trials are optional.
 
@@ -14,11 +14,15 @@ In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or
 
 ## Plan an experiment
 
+Start with an independent requirement and the smallest check that can settle the decision. See [how to challenge a check](EXPERIMENTS.md#challenge-an-evaluation) and [when to use search](EVOLUTION.md#when-search-helps).
+
 When an earlier decision could change the work, the [decision register](DECISIONS.md) and [prior evidence questions](EXPERIMENTS.md#review-prior-evidence) are available for a targeted lookup. The [historical review pilot](HISTORY_PILOT.md) found no gain from routinely supplying both.
 
 Use the [experiment protocol](EXPERIMENTS.md) and [copyable record](EXPERIMENT_RECORD.md) to decide what to compare, when to stop and which findings to keep as tests. Follow the [worked Parcel experiment](examples/parcel/EXPERIMENT.md) to try a faulty answer key, a repair and a competing implementation offline.
 
 For recurring failures, the optional [evolutionary refinement protocol](EVOLUTION.md) describes a comparison with conventional edits. [Rehearse candidate selection](examples/parcel/SELECTION.md) offline before deciding whether to run that experiment.
+
+For a software-only comparison, the [synthetic catalog](examples/catalog/README.md) compares an engineered index with bounded searches and verifies the finalists against a separate reference.
 
 ## Try it offline
 

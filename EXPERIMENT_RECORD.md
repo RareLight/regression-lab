@@ -24,6 +24,14 @@ For a small fix, use these three lines alone. Expand below when the [maintenance
 - **If models or reviewers change** — Which saved replies will both reviewers grade blind? Which known errors and valid alternatives test the rubric? Record agreement before adjudication separately from changes in newly generated answers.
 - **Limits** — Set the time or call budget, repeat condition, stopping rule and scope of authorized actions.
 
+## Optional search controls
+
+- Allowed changes, baseline engineering solution, search methods and independent evaluator.
+- Constraints that reject a result, objectives with units and direction, resource limit, uncertainty and minimum useful effect.
+- Conditions for sharing identical work, logical charge to each path, actual shared spend and the first decision at which the policies differ.
+- Independent reviewer packet check. Choose a valid claim depending on the supplied evidence and a plausible overclaim. Check that each reviewer can distinguish both before scoring. Archive corrections separately.
+- Replication unit, seed or workload, stability repeats, untouched confirmation, and what to report if the search never exercises the distinguishing choice.
+
 ## Evidence by iteration
 
 | Phase and run names | Change tested | Matched first outcomes | Repeats, cost and missing evidence | Diagnosis and next decision |

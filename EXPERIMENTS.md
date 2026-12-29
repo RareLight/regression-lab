@@ -28,6 +28,19 @@ At release review or after a recurring failure, revisit the evidence behind each
 
 When planning live comparisons, check for identical work across projects. Count a shared observation once only when the inputs, history, instructions, model settings, grading and decision match. Keep deliberate repeats, independent confirmation and host trials separate. Measure recurring costs or errors before adding shared automation. The [first maintenance review](PILOTS.md#maintenance-review) demonstrates the distinction.
 
+## Challenge an evaluation
+
+Choose the smallest useful technique. Keep native tests, expectations and release decisions with the owner. Record the property, its preconditions and an observation that would disprove it.
+
+| Technique | Procedure | Limit |
+| --- | --- | --- |
+| [Mutation](https://homes.cs.washington.edu/~rjust/publ/mutants_real_faults_fse_2014.pdf) | Introduce one plausible defect into an isolated implementation, fixture or answer key. Check clean, changed and restored runs. Save a different fault for verification. | A crash or unrelated assertion proves nothing about the intended fault. Inspect survivors for equivalent behavior. |
+| [Property-based testing](https://github.com/HypothesisWorks/hypothesis) | Derive legal inputs from the contract. Enumerate small domains or generate and minimize failures. Preserve the smallest counterexample and a passing neighbor. | Keep the input generator independent of candidate behavior. A finite sample cannot prove the property. |
+| [Metamorphic testing](https://eprints.whiterose.ac.uk/id/eprint/110335/) | Declare what a transformation must preserve or change. Pair a harmless reordering with a change that must reverse the decision. | Keep related cases together. A consistently wrong system can satisfy a relationship. |
+| [Differential testing](https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf) | Run independent implementations on identical inputs. Minimize disagreements and settle them from the requirement or independent examples. | Agreement alone cannot establish correctness. Leave disputed outcomes unresolved. |
+
+Protect evaluation from the search. A proposer may see only the authorized development evidence. Changes to expected results, mandatory conditions, scoring or benchmark workloads require independent review and a new comparison. Never run untrusted generated code in a trusted adapter.
+
 ## Review prior evidence
 
 This section is optional. The [historical review pilot](HISTORY_PILOT.md) found that routinely supplying the whole register and procedure increased input without improving decisions in the sample. Routine fixes with a clear local check can stay local.
@@ -100,7 +113,7 @@ If the check was wrong, preserve its original results, fix it and reassess **all
 
 Make the smallest change that addresses the diagnosed cause. Rerun the affected comparison and neighbors. Prefer the simpler tie when the checks could have detected harm and safeguards survive. Otherwise retain the protection or defer. Record what changed your decision after each iteration.
 
-For recurring failures or competing fixes with distinct strengths, consider a [bounded comparison of refinement methods](EVOLUTION.md). Its effectiveness remains untested. Keep ordinary maintenance as the default.
+For recurring failures or competing fixes with distinct strengths, consider a [bounded comparison of refinement methods](EVOLUTION.md). The [first pilot](REFINEMENT.md) ended before the policies diverged. Keep ordinary maintenance as the default.
 
 Freeze the candidate before opening reserved cases. Verify the actual deliverable where packaging or integration matters. Turn the smallest useful failure and its valid control into a durable project test. Demonstrate that it detects the fault and accepts the repair. Record the decision, unsupported claims, remaining risks and rollback. Release authority stays with the project.
 

@@ -54,3 +54,10 @@ Optional reference for [historical review](EXPERIMENTS.md#review-prior-evidence)
 
 - **Conditional.** The comparison used fixed synthetic replies. A changed instruction, earlier reply, environment or grading rule can invalidate reuse. Keep independent confirmations separate.
 - **Reconsider when** the same unnecessary work recurs across projects. Record actual duplicate calls, time and cause before proposing shared automation. Keep answer checks local so they still run when a consumer is tested alone.
+
+## Choosing a refinement method
+
+**2026-12-29 · Retained** — Start with a conventional repair and an independent check. The [shared instruction edit](REFINEMENT.md#a-shared-first-edit) left no opportunity to compare parent choices. The [catalog experiment](examples/catalog/README.md#first-result) found no advantage over the greedy index. Neither supports deploying an optimizer by default.
+
+- **Adopted** — Match the reviewer calibration to facts needed for judgment. Both reviewers shared the same evidence omission in the [transfer comparison](REFINEMENT.md#consumer-transfer).
+- **Deferred** — The [post-pilot decisions](REFINEMENT.md#decisions-after-the-pilots) retain 1.0.0, the current name and consumer pins. Reopen with complementary viable candidates, a costly recurring integration problem or an independently testable real workload.
