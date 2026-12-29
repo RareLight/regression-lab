@@ -8,6 +8,8 @@ Use the [experiment record](EXPERIMENT_RECORD.md) in the project's existing note
 
 Start with the smallest check that could change the decision. Keep the record beside the owning project. A routine fix with an independent expected result and a passing neighbor can stop there.
 
+Use the [ordinary development entry](EXPERIMENT_RECORD.md#ordinary-development) to include successful work alongside failures. Append later observations to the same decision. At review, [check attribution and denominators](EVIDENCE.md#counting-and-attribution) before comparing outcomes.
+
 1. **Capture privately.** Record the affected decision, current requirement, observed result, version and relevant host conditions. Replace private data with invented values. Preserve the relationship that caused the failure, including earlier turns if necessary. If the synthetic case no longer reproduces it, keep the claim open and note what evidence is missing.
 2. **Locate the first divergence.** Check the input, expected answer, grader and environment before changing product behavior. Pair the failure with a nearby valid case. For a changed check, demonstrate that the old check misses a plausible fault and the replacement catches it for the intended reason. See [diagnosis](#4-score-and-diagnose).
 3. **Compare and confirm.** For uncertain changes, reserve an unseen example, set a budget and compare one change against the same baseline. Freeze the candidate before confirmation. If confirmation changes the design, replace the used example before making a new claim. Keep an inconclusive result visible.

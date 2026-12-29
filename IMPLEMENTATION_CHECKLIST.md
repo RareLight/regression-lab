@@ -1,5 +1,7 @@
 # Unified regression framework implementation checklist
 
+**Stages 34A and 34B.** The [short record](EVIDENCE.md) is in use for the Lab. The [v1 benchmarks](examples/benchmarks/README.md) are development controls. The next experiment is Stage 34C. Freeze independent selection and confirmation families before comparing strategies.
+
 **Stages 29–34 reviewed.** The [comparison and transfer decisions](REFINEMENT.md) retain 1.0.0, conventional refinement and existing integrations. Stages 35–37 remain conditional.
 
 **Stages 20–22 complete.** The [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred.
@@ -370,9 +372,28 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - [x] Run the [synthetic catalog](examples/catalog/README.md). Compare fixed and searched configurations, check all 64 against a reference and confirm on a second distribution. Record the storage and timing trade-offs.
 - [x] Repeat the deterministic analysis and replay 744 replies. Keep fast test checks in CI and timing out of pass criteria.
 
-### 34–37. Promotion and conditional work
+### 34. Promotion decision
 
 - [x] Record the [promotion decision and reopening conditions](REFINEMENT.md#decisions-after-the-pilots). The experiment needed no shared runtime changes.
+
+### 34A. Capture ordinary outcomes
+
+- [x] Extend the existing [record](EXPERIMENT_RECORD.md#ordinary-development). Rehearse three retrospective decisions, including a comparison that stopped early and a grader correction. Treat quota interruptions as operational events.
+- [x] Try it prospectively on benchmark design. Link the follow-up correction to that decision.
+- [ ] Collect the next relevant Workshop revision and Realignment follow-up. At maintenance review check which fields changed decisions and retire unused ones.
+
+### 34B. Check benchmark structure
+
+- [x] Document the six [public tasks](examples/benchmarks/README.md), alternatives, constraints, gains, evidence limits and private split procedure.
+- [x] Enumerate the small spaces. Verify different parent choices, early stopping, noise, late failure, adversarial controls, deterministic replay and resumption. Run the [offline tests](examples/benchmarks/test_v1.py) in CI.
+
+### 34C–34D. Compare methods and test prospective choices
+
+- [ ] Freeze the private splits and comparison budget. Compare conventional engineering, random, local and evolutionary methods. Report measured cost, uncertainty, failures and the first different choice.
+- [ ] Use fresh families to check predictions made before seeing the outcome. Retain conventional refinement unless the evidence supports a change.
+
+### 35–37. Conditional work
+
 - [ ] If repeated work warrants it, qualify an existing tool in isolation before integration.
 - [ ] If a real consumer supplies a bounded problem, compare against a credible engineered solution with new expectations and fresh workloads.
 - [ ] If a distinctive name is justified, rehearse migration and rollback separately, preserving 1.x compatibility.

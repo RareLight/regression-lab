@@ -24,6 +24,7 @@ jobs:
       - run: python -m pip install --no-index dist/*.whl
       - run: python -m unittest discover -s tests -v
       - run: python -m unittest discover -s examples/catalog -v
+      - run: python -m unittest discover -s examples/benchmarks -v
       - working-directory: examples/parcel
         run: |
           regression validate

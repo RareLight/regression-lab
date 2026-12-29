@@ -16,6 +16,8 @@ In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or
 
 Start with an independent requirement and the smallest check that can settle the decision. See [how to challenge a check](EXPERIMENTS.md#challenge-an-evaluation) and [when to use search](EVOLUTION.md#when-search-helps).
 
+Record ordinary work in [three lines](EXPERIMENT_RECORD.md#ordinary-development), including when the first fix succeeds. The [first review](EVIDENCE.md) shows how to count follow-ups. Use the [offline refinement benchmarks](examples/benchmarks/README.md) to check whether a comparison can distinguish strategies before running it.
+
 When an earlier decision could change the work, the [decision register](DECISIONS.md) and [prior evidence questions](EXPERIMENTS.md#review-prior-evidence) are available for a targeted lookup. The [historical review pilot](HISTORY_PILOT.md) found no gain from routinely supplying both.
 
 Use the [experiment protocol](EXPERIMENTS.md) and [copyable record](EXPERIMENT_RECORD.md) to decide what to compare, when to stop and which findings to keep as tests. Follow the [worked Parcel experiment](examples/parcel/EXPERIMENT.md) to try a faulty answer key, a repair and a competing implementation offline.

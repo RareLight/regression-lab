@@ -10,6 +10,16 @@ For a small fix, use these three lines alone. Expand below when the [maintenance
 - **Reproduction** — Minimal synthetic input or sequence, valid neighbor, first divergence and any difference from the original setting.
 - **Disposition** — Fix or defer, distinguishing assertion or rubric, evidence before and after, remaining uncertainty and next trigger.
 
+## Ordinary development
+
+Use these three lines for one decision in the owner's existing notes, including an ordinary success or an early stop. For a failure, add any missing details to the entry above instead of making a second entry.
+
+- **Decision** — Date, owner, task, revision, intended result and source. Mark prospective or retrospective.
+- **Observation** — Method, first result, follow-up and evidence link. Include the comparison revision and cause if known.
+- **Action** — Keep, correct, stop or defer. Give the reason and the smallest check or event that would change the decision.
+
+Append only costs that matter and can be established, such as calls, elapsed time, review effort, code or instruction growth and ongoing maintenance. Missing cost is unknown. Link reports instead of copying them. See the [counting rules and first review](EVIDENCE.md).
+
 ## Before collecting results
 
 - **Decision and owner** — What problem matters, to whom, and which choices are open?
