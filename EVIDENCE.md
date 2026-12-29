@@ -27,6 +27,31 @@ These are retrospective examples, selected to check the record. They cannot esti
 - **Observation.** Parcel reached zero errors. The cache rules chose different parents. A [test](examples/benchmarks/test_v1.py) caught the triage rule assigning FLAG to blank and null IDs without a specification. Keeping those outcomes unresolved fixed the check. All nine tests passed without model calls.
 - **Action.** Keep the correction with this one design decision. Use the public cases for development and reserve independent tasks for comparison.
 
-## Next observations
+## Plugin maintenance review
 
-For the next Realignment review, compare the original and second-pass findings. For the next Workshop revision, preserve the user's action boundary and any added instruction cost. For the next Lab comparison, record whether the methods had an opportunity to diverge. At the following maintenance review, link each recurring problem to a discriminating check and retire fields that did not inform a decision. Leave genuinely unobserved outcomes open.
+Two development decisions informed this review. Each includes its follow-ups. The counts below cover only the final comparison cycle, from the valid-alternatives trial and the exhibit trial through the joint installation. Earlier diagnosis remains in the linked reports.
+
+| Observation | Smallest useful check | Decision |
+| --- | --- | --- |
+| [Project Realignment](https://github.com/RareLight/project-realignment/blob/323e2cbebc796a8c20ca0e000671cf560ddd7739/evaluations/reports/property-scope.md) could prescribe an unsupported CSV ending even while correctly asking for a missing test. A Sol repeat exposed the error after a clean first comparison. | Keep the data fixed. Compare decoded values, then require exact bytes. Score what to assert separately from whether to inspect or add a test. | Keep the failed cross-model result. A separately planned [Astra comparison](https://github.com/RareLight/project-realignment/blob/323e2cbebc796a8c20ca0e000671cf560ddd7739/evaluations/reports/v1.1.2.md) supported the frozen revision for that workflow. Reopen on recurrence or a change of target. |
+| [Prompt Workshop](https://github.com/RareLight/prompt-workshop/blob/2b0fc04b92d89eaab157f6a1696d9c5d148811b3/evaluations/reports/v1.0.2.md) could assign an extra permission in a question, then produce a correct final prompt. | Score the clarification and its own final response. Compare stopping at an endpoint with reevaluating once. | Keep both turns and the explicit follow-up control. A final-only check would have missed every faulty question in this comparison. |
+| Two Workshop calibration keys missed simultaneous errors. A grader also overlooked equality. | Check an already-present room number at exactly six crates, then change only the arrival rule. | Keep the first marks, correct the key before scoring and supply the same evidence to both graders. A grader correction is separate from an author improvement. |
+| A correct installed reply sometimes lacked a verifiable read. | Compare automatic and explicit access in fresh conversations. Record file evidence separately from the answer. | Count the two joint handoffs once. Preserve single-plugin controls that localize failures. |
+
+### What the calls bought
+
+| Comparison | Source replies | Grader calls including calibration | Installed turns |
+| --- | ---: | ---: | ---: |
+| Realignment, two authors and a diagnostic | 37 | 10 | 0 |
+| Realignment, fresh Astra acceptance | 10 | 4 | 10 |
+| Workshop, first attempts, repeats and transfer | 42 | 10 | 15 |
+| Combined candidates | 0 | 0 | 6 |
+| Total | 89 | 24 | 31 |
+
+The 89 source replies contained 68 distinct prompt and author-model pairs. The other 21 comprised 16 matched repeat inputs, two repeated controls for the wording diagnosis and three new acceptance observations on known inputs. Repeated conversations can differ after the first answer. Comparing only the opening request would miss that difference. We found no accidental duplicate source calls in this sample. Keep deliberate repeats and shared handoffs. There is no measured case here for a cross-project cache.
+
+### Keep the record small
+
+Keep the requested behavior, first divergence, valid neighbor, target environment, evidence link and decision. Keep instruction growth in the owner report (20 words in the final Realignment edit and 22 in Workshop). Remove duplicated date, owner and revision entries when the linked revision already identifies them. Omit speculative time savings and empty cost categories. Restore an explicit field when its absence makes attribution or replay ambiguous. Leave detailed trial settings and receipts with the owning suite.
+
+The common work was deciding what a user actually required. Each project needed different examples and acceptance criteria. Retain local rubrics, the shared offline runner and conventional refinement. Reconsider shared tooling if the same avoidable work or scoring defect recurs across owners with measurable cost.

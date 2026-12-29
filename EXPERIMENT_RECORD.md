@@ -14,7 +14,7 @@ For a small fix, use these three lines alone. Expand below when the [maintenance
 
 Use these three lines for one decision in the owner's existing notes, including an ordinary success or an early stop. For a failure, add any missing details to the entry above instead of making a second entry.
 
-- **Decision** — Date, owner, task, revision, intended result and source. Mark prospective or retrospective.
+- **Decision** — Task, intended result and source. Mark prospective or retrospective. Link the owning revision once. Supply the owner, date or revision separately only when the link leaves it unclear.
 - **Observation** — Method, first result, follow-up and evidence link. Include the comparison revision and cause if known.
 - **Action** — Keep, correct, stop or defer. Give the reason and the smallest check or event that would change the decision.
 
@@ -30,7 +30,7 @@ Append only costs that matter and can be established, such as calls, elapsed tim
 - **Variants** — Identify the original revision, intervention, alternative or removal and the one variable being changed.
 - **Cases** — List the failure, valid neighbor, fault used to challenge the check and relevant interactions. Identify the reserved set privately without exposing answers.
 - **Evidence for each claim** — Name the assertion or rubric, its owning suite, observed failure with the seeded fault and result after restoration. What remains outside this check?
-- **Method** — Record suite, runner, dependency and grader revisions, host, model settings if used, order, isolation, rubric, blinding and reviewer plan.
+- **Method** — Identify the release target and any secondary checks. Record suite, runner, dependency and grader revisions, host, model settings if used, order, isolation, rubric, blinding and reviewer plan.
 - **If models or reviewers change** — Which saved replies will both reviewers grade blind? Which known errors and valid alternatives test the rubric? Record agreement before adjudication separately from changes in newly generated answers.
 - **Limits** — Set the time or call budget, repeat condition, stopping rule and scope of authorized actions.
 

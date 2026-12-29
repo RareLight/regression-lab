@@ -380,7 +380,7 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 
 - [x] Extend the existing [record](EXPERIMENT_RECORD.md#ordinary-development). Rehearse three retrospective decisions, including a comparison that stopped early and a grader correction. Treat quota interruptions as operational events.
 - [x] Try it prospectively on benchmark design. Link the follow-up correction to that decision.
-- [ ] Collect the next relevant Workshop revision and Realignment follow-up. At maintenance review check which fields changed decisions and retire unused ones.
+- [x] Review the Workshop and Realignment revisions. [Separate repeated evidence from duplicated work](EVIDENCE.md#plugin-maintenance-review), keep the discriminating controls and remove duplicate attribution fields from short records.
 
 ### 34B. Check benchmark structure
 
