@@ -28,6 +28,8 @@ For a software-only comparison, the [synthetic catalog](examples/catalog/README.
 
 The [test ordering study](examples/benchmarks/ORDERING.md) compares equal search budgets, verifies where parent choices diverged and shows why the selection winner still needed fresh workloads.
 
+The [prospective decision study](examples/benchmarks/DECISION.md) tests when to stop and when to spend more on search. Automatic selection remains disabled.
+
 ## Try it offline
 
 From a checkout of this repository, create a virtual environment and install the package. Building from source needs the build backend specified in [pyproject.toml](pyproject.toml).

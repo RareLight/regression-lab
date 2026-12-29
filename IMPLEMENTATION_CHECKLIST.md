@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stages 34A and 34B.** The [short record](EVIDENCE.md) is in use for the Lab. The [v1 benchmarks](examples/benchmarks/README.md) are development controls. The [Stage 34C comparison](examples/benchmarks/ORDERING.md) found no repeatable benefit from branch retention. Stage 34D will test a decision rule prospectively.
+**Stages 34A–34D.** The [short record](EVIDENCE.md) is in use for the Lab. The [v1 benchmarks](examples/benchmarks/README.md) are development controls. The [Stage 34C comparison](examples/benchmarks/ORDERING.md) found no repeatable benefit from branch retention. The [prospective rule](examples/benchmarks/DECISION.md) saved evaluations but earned a useful gain in only one domain. Continue conventional refinement with fresh checks. Keep search manual.
 
 **Stages 29–34 reviewed.** The [comparison and transfer decisions](REFINEMENT.md) retain 1.0.0, conventional refinement and existing integrations. Stages 35–37 remain conditional.
 
@@ -391,7 +391,7 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 
 - [x] Freeze the private splits and comparison budget. Compare conventional engineering, random, local and evolutionary methods. Report measured cost, uncertainty, failures and the first different choice.
 - [x] Confirm both groups of locked finalists, replay the original histories after the tie correction and [report paired outcomes](examples/benchmarks/ORDERING.md#frozen-orders-on-unseen-workloads). Keep the current workflow.
-- [ ] Use fresh families to check predictions made before seeing the outcome. Retain conventional refinement unless the evidence supports a change.
+- [x] Check predictions on fresh scheduling and batching workloads and two synthetic prompt tasks under two model settings. [Retain manual choice](examples/benchmarks/DECISION.md#decision-and-reopening-conditions). Revisit after recurring misses or material changes.
 
 ### 35–37. Conditional work
 
