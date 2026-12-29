@@ -26,6 +26,8 @@ For recurring failures, the optional [evolutionary refinement protocol](EVOLUTIO
 
 For a software-only comparison, the [synthetic catalog](examples/catalog/README.md) compares an engineered index with bounded searches and verifies the finalists against a separate reference.
 
+The [test ordering study](examples/benchmarks/ORDERING.md) compares equal search budgets, verifies where parent choices diverged and shows why the selection winner still needed fresh workloads.
+
 ## Try it offline
 
 From a checkout of this repository, create a virtual environment and install the package. Building from source needs the build backend specified in [pyproject.toml](pyproject.toml).

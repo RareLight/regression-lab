@@ -30,6 +30,8 @@ The [fixtures](v1.py) use the standard library and the released Python interface
 - **Adversarial controls.** Reorder fields, toggle only the waiver, then remove the ID. Require the answers to stay fixed, reverse, then become HOLD respectively. The handoff accepts a reordered correct object and rejects stale behavior, a lost exception and duplicate keys. An always-pass, always-fail or unresolved grader cannot pass calibration.
 - **Delayed effects.** This narrower version of the [retention handoff](https://github.com/RareLight/plugin-marketplace/blob/030fb362f67b979c57d39942b0607c1f3e7d0c81/evaluations/selection.md) has two faulty implementations with three correct early replies. Count each complete conversation once. The test pauses after two calls, rejects replay of partial evidence and resumption under a different candidate, finishes with two further calls, compares against a fresh history and replays all four. Keep [the existing replay tests](../../tests/test_replay.py) for checkpoint corruption and changed grading.
 
+The subsequent [test ordering comparison](ORDERING.md) uses a separate scheduling problem and keeps these v1 cases as development controls.
+
 ## Before a strategy comparison
 
 1. **Development** includes every published case here, earlier studies and their derivatives. Use the [experiment record](../../EXPERIMENT_RECORD.md#optional-search-controls) to freeze the legal changes, score directions, limits, cost, uncertainty and actual decision threshold.

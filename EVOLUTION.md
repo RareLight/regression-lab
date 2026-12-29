@@ -1,6 +1,6 @@
 # Bounded evolutionary refinement
 
-Use this optional procedure when a failure recurs after a focused fix or when plausible fixes preserve different important behaviors. The question is whether retaining several lines of improvement earns its cost. The [first comparison](REFINEMENT.md) reached a shared solution before selection diverged.
+Use this optional procedure when a failure recurs after a focused fix or when plausible fixes preserve different important behaviors. The question is whether retaining several lines of improvement earns its cost. The [first comparison](REFINEMENT.md) reached a shared solution before selection diverged. In the [test ordering study](examples/benchmarks/ORDERING.md), all 64 paired trials chose different parents, yet the two policies selected the same finalists. Check both divergence and transfer to fresh workloads.
 
 Start with the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle). Reproduce the miss and a valid neighbor. Check the requirement, grader, installation, routing and available evidence before editing instructions. If a small repair resolves a known cause and survives its controls, finish there. Skip search when the expected result is disputed or the observation cannot be reproduced.
 

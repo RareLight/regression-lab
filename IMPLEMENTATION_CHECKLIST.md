@@ -1,6 +1,6 @@
 # Unified regression framework implementation checklist
 
-**Stages 34A and 34B.** The [short record](EVIDENCE.md) is in use for the Lab. The [v1 benchmarks](examples/benchmarks/README.md) are development controls. The next experiment is Stage 34C. Freeze independent selection and confirmation families before comparing strategies.
+**Stages 34A and 34B.** The [short record](EVIDENCE.md) is in use for the Lab. The [v1 benchmarks](examples/benchmarks/README.md) are development controls. The [Stage 34C comparison](examples/benchmarks/ORDERING.md) found no repeatable benefit from branch retention. Stage 34D will test a decision rule prospectively.
 
 **Stages 29–34 reviewed.** The [comparison and transfer decisions](REFINEMENT.md) retain 1.0.0, conventional refinement and existing integrations. Stages 35–37 remain conditional.
 
@@ -389,7 +389,8 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 
 ### 34C–34D. Compare methods and test prospective choices
 
-- [ ] Freeze the private splits and comparison budget. Compare conventional engineering, random, local and evolutionary methods. Report measured cost, uncertainty, failures and the first different choice.
+- [x] Freeze the private splits and comparison budget. Compare conventional engineering, random, local and evolutionary methods. Report measured cost, uncertainty, failures and the first different choice.
+- [x] Confirm both groups of locked finalists, replay the original histories after the tie correction and [report paired outcomes](examples/benchmarks/ORDERING.md#frozen-orders-on-unseen-workloads). Keep the current workflow.
 - [ ] Use fresh families to check predictions made before seeing the outcome. Retain conventional refinement unless the evidence supports a change.
 
 ### 35–37. Conditional work
