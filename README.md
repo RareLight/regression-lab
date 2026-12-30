@@ -1,58 +1,27 @@
 # Regression Lab
 
-A lightweight framework for evidence-driven software evaluation, regression testing, comparative experimentation and iterative improvement. Projects own their fixtures, expected behavior and release decisions. Regression Lab manages scheduling, isolated histories, checkpoints, mechanical grading and comparison reports.
-
-Regression Lab 1.0.0 supports Python 3.10 and later. Use a maintained Python release for new environments. The installed wheel uses only the standard library. Model trials are optional.
-
-For a project with its own trial scheduler, see the [Python execution and offline replay interfaces](DESIGN.md#python-execution-and-offline-replay). Most projects can use the CLI and an adapter.
-
-## Upgrading during 1.x
-
-The [compatibility policy](DESIGN.md#compatibility-policy) covers commands, suite and report formats, adapters and supported Python calls. Update the pinned revision and suite version together. Keep the original environment for interrupted work. See the [frozen examples](tests/compat/README.md) for upgrade checks.
-
-In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or unresolved explanation starting with `Forbidden marker` could previously stop the experiment. Custom graders that detect a transformed marker must return `fail` with that prefix. Literal markers still stop before custom grading.
-
-## Plan an experiment
-
-Start with an independent requirement and the smallest check that can settle the decision. See [how to challenge a check](EXPERIMENTS.md#challenge-an-evaluation) and [when to use search](EVOLUTION.md#when-search-helps).
-
-Record ordinary work in [three lines](EXPERIMENT_RECORD.md#ordinary-development), including when the first fix succeeds. The [first review](EVIDENCE.md) shows how to count follow-ups. Use the [offline refinement benchmarks](examples/benchmarks/README.md) to check whether a comparison can distinguish strategies before running it.
-
-When an earlier decision could change the work, the [decision register](DECISIONS.md) and [prior evidence questions](EXPERIMENTS.md#review-prior-evidence) are available for a targeted lookup. The [historical review pilot](HISTORY_PILOT.md) found no gain from routinely supplying both.
-
-Use the [experiment protocol](EXPERIMENTS.md) and [copyable record](EXPERIMENT_RECORD.md) to decide what to compare, when to stop and which findings to keep as tests. Follow the [worked Parcel experiment](examples/parcel/EXPERIMENT.md) to try a faulty answer key, a repair and a competing implementation offline.
-
-For recurring failures, the optional [evolutionary refinement protocol](EVOLUTION.md) describes a comparison with conventional edits. [Rehearse candidate selection](examples/parcel/SELECTION.md) offline before deciding whether to run that experiment.
-
-For a software-only comparison, the [synthetic catalog](examples/catalog/README.md) compares an engineered index with bounded searches and verifies the finalists against a separate reference.
-
-The [test ordering study](examples/benchmarks/ORDERING.md) compares equal search budgets, verifies where parent choices diverged and shows why the selection winner still needed fresh workloads.
-
-The [prospective decision study](examples/benchmarks/DECISION.md) tests when to stop and when to spend more on search. Automatic selection remains disabled.
+Check a change against the behavior a project promises. The project owns the requirements, fixtures and release decision. Regression Lab runs matched cases, saves checkpoints and compares results. The installed 1.0.0 wheel uses only the Python standard library.
 
 ## Try it offline
 
-From a checkout of this repository, create a virtual environment and install the package. Building from source needs the build backend specified in [pyproject.toml](pyproject.toml).
+Use a fresh checkout with Python 3.10 or later. Installation needs the [build backend](pyproject.toml). The [Parcel example](examples/parcel/evaluations/suite.json) needs no model, account or network.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-python -m unittest discover -s tests -v
 cd examples/parcel
 regression validate
-regression run --offline --name first --limit 1
-# Exit 2 with a paused checkpoint is expected here.
-regression resume --name first
+regression run --offline --name first
 regression report --name first
 ```
 
-The [parcel example](examples/parcel/evaluations/suite.json) tests an inclusive weight threshold and a zero-padded input. It runs a local program with no plugin, model account or project adapter. Change the comparison in [parcel.py](examples/parcel/parcel.py) to `>=` and run again with a new name. The boundary case should fail.
+Expect four passes. Exactly 50,000 grams is standard, one gram above requires manual handling and leading zeros preserve the answer. Use a fresh run name for each new comparison. The [walkthrough](examples/parcel/EXPERIMENT.md) demonstrates a faulty answer key and a repair in a disposable copy.
 
-```sh
-regression run --name changed
-regression report --name changed --against first
-```
+## Plan an experiment
+
+1. **Core** — Derive the expected result from the requirement. Compare the original and the smallest repair on the failing example and a nearby valid case. Keep the regression and [record the decision once](docs/EXPERIMENT_RECORD.md#ordinary-development). Stop when those checks settle the question and the project's required checks pass.
+2. **Advanced** — When results conflict, changes interact or a safeguard might be lost, use the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) to choose the extra checks that could change the decision.
 
 ## Adopt in a project
 
@@ -60,7 +29,7 @@ regression report --name changed --against first
 2. Add `evaluations/runs/` to the project's Git ignore file. Copy the example's **suite file only** and adjust the project name, command, tracked inputs and tests. The CLI runs at project root.
 3. Start with a real defect and the nearest valid control. State what must change and what must stay the same. Keep private inputs and scoring keys away from the system under test.
 4. Run `regression validate` and `regression run --offline` on a clean checkout. Pin your other development dependencies separately. Keep release credentials out of the test job.
-5. Use a [project adapter](DESIGN.md) only when cases, setup or scoring need Python. Keep existing unit tests, domain checks and review gates.
+5. Use a [project adapter](docs/DESIGN.md) only when cases, setup or scoring need Python. Keep existing unit tests, domain checks and review gates.
 
 ### Run levels
 
@@ -98,7 +67,25 @@ Use this when a structured answer can be correct while the recommended action is
 
 The review commands work offline and leave the original grades, run status, repeat schedule and release policy unchanged. A review pass alone cannot resolve a run for CI. When reviewers find a difference that deserves a repeat, start a fresh matched run under a new name.
 
-For a worked example of grading the same replies across model versions, see the [model and reviewer comparison](MODEL_COMPARISON.md). It separates whether the answer made the right decision from whether it introduced a new requirement.
+For a worked example of grading the same replies across model versions, see the [model and reviewer comparison](docs/archive/MODEL_COMPARISON.md). It separates whether the answer made the right decision from whether it introduced a new requirement.
+
+### Resume a paused run
+
+For a local rehearsal in `examples/parcel`, the first command deliberately pauses with exit 2 after one call. Check the saved state before resuming.
+
+```sh
+regression run --offline --name short --limit 1
+regression resume --name short
+regression report --name short --against first
+```
+
+Use the original environment and input snapshots. A changed experiment needs a new run. [Python callers](docs/DESIGN.md#python-execution-and-offline-replay) can use the existing scheduler and replay interface directly.
+
+## Upgrading during 1.x
+
+The [compatibility policy](docs/DESIGN.md#compatibility-policy) covers commands, suite and report formats, adapters and supported Python calls. Update the pinned revision and suite version together. Keep the original environment for interrupted work. See the [frozen examples](tests/compat/README.md) for upgrade checks.
+
+In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or unresolved explanation starting with `Forbidden marker` could previously stop the experiment. Custom graders that detect a transformed marker must return `fail` with that prefix. Literal markers still stop before custom grading.
 
 ## Evidence and maintenance
 
@@ -119,14 +106,17 @@ These codes describe ordinary command outcomes. An account check, build problem 
 
 Treat the entire run directory as private. The JSON summary and Markdown report show first results and totals. The private checkpoint contains actual replies, the blind review key, settings and fingerprints. The plan may contain absolute paths. The blind file removes arm labels and grading keys but contains verbatim replies. Review and sanitize any exported material. Use local, trusted suites only. Python adapters and commands execute with your permissions, including during validation of adapters.
 
-Read [design and compatibility](DESIGN.md) for scoring, historical comparisons, safe upgrades and limitations. See the [implementation checklist](IMPLEMENTATION_CHECKLIST.md) for adoption and release criteria.
-
-Licensed under the [GNU Affero General Public License version 3 only](LICENSE).
+Read [design and compatibility](docs/DESIGN.md) for scoring, historical comparisons, safe upgrades and limitations. See the [implementation checklist](IMPLEMENTATION_CHECKLIST.md) for adoption and release criteria.
 
 ## Routine monitoring
 
-Use the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) to turn a reported failure into a regression, decide when to rerun affected checks and review possible duplicates. The [short record](EXPERIMENT_RECORD.md#from-a-reported-failure) fits a routine fix.
+From the repository root, run `python -m unittest discover -s tests -v` to check the installed package. The [CI workflow](.github/workflows/test.yml) also checks Parcel and the offline [catalog](experiments/catalog/README.md) and [benchmark](experiments/benchmarks/README.md) tests across supported Python versions on pushes, pull requests and Wednesdays at 06:07 UTC. These checks use no models and publish no releases. Each consumer runs its own offline suite.
 
-GitHub Actions runs the installed-wheel tests and Parcel offline every Wednesday at 06:07 UTC as well as on pushes and pull requests. The three consumers run their own offline checks at staggered times. Dependabot proposes weekly GitHub Actions updates separately. Scheduled runs make no model calls and publish no releases.
+On failure, compare the affected Python version, dependency revision and fixture with the last passing run. Follow the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle). Change the runner only for a shared need or a failure of its contract.
 
-For a failure, retain the first failing run and compare its Python version, exact dependency revision and fixture with the last passing run. Reproduce the smallest failure locally. Check the nearest valid control before adjusting expectations. Keep project-specific cases and installed-host trials with their owners. Change the shared runner when the defect affects its contract or more than one consumer needs the same behavior.
+## Experimental methods and archive
+
+- **Experimental** — If focused checks stall, an agent may [propose a bounded experiment](EXPERIMENTS.md#propose-an-experiment). [Evolutionary refinement](experiments/EVOLUTION.md) and [extensive history review](EXPERIMENTS.md#review-prior-evidence) stay off until the user explicitly requests or approves them.
+- **Archive** — Consult [completed pilots, benchmarks and rejected alternatives](docs/archive/REFINEMENT.md#research-archive) for reference. See the [implementation checklist](IMPLEMENTATION_CHECKLIST.md) for decisions and reopening conditions.
+
+Licensed under the [GNU Affero General Public License version 3 only](LICENSE).

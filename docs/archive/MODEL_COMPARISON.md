@@ -76,7 +76,7 @@ A full pass requires a correct decision with no unsupported addition. We kept th
 
 ## Execution and limits
 
-We used ChatGPT-authenticated Codex CLI 0.180.0 at low effort with Regression Lab 1.0.0. Each isolated process used the [same command](src/regression_lab/codex.py) with the model argument set for that run. The experiment harness recorded the requested model and command for each configuration. It used no API key fallback. The published runner and its default model remain unchanged.
+We used ChatGPT-authenticated Codex CLI 0.180.0 at low effort with Regression Lab 1.0.0. Each isolated process used the [same command](../../src/regression_lab/codex.py) with the model argument set for that run. The experiment harness recorded the requested model and command for each configuration. It used no API key fallback. The published runner and its default model remain unchanged.
 
 | Requested author | Replies | Recorded input tokens | Recorded output tokens | Summed seconds |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,14 +1,16 @@
 # Unified regression framework implementation checklist
 
-**Stages 34A–34D.** The [short record](EVIDENCE.md) is in use for the Lab. The [v1 benchmarks](examples/benchmarks/README.md) are development controls. The [Stage 34C comparison](examples/benchmarks/ORDERING.md) found no repeatable benefit from branch retention. The [prospective rule](examples/benchmarks/DECISION.md) saved evaluations but earned a useful gain in only one domain. Continue conventional refinement with fresh checks. Keep search manual.
+**Current workflow.** Follow the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) and use [one short record](docs/EXPERIMENT_RECORD.md#ordinary-development). Add checks only when the decision warrants them or the project requires them. Agents may [propose experiments](EXPERIMENTS.md#propose-an-experiment) when focused checks stall. Start only with explicit user approval. Completed studies are [reference material](docs/archive/REFINEMENT.md#research-archive).
 
-**Stages 29–34 reviewed.** The [comparison and transfer decisions](REFINEMENT.md) retain 1.0.0, conventional refinement and existing integrations. Stages 35–37 remain conditional.
+**Stages 34A–34D.** The [v1 benchmarks](experiments/benchmarks/README.md) are development controls. The [Stage 34C comparison](docs/archive/ORDERING.md) found no repeatable benefit from branch retention. The [prospective rule](docs/archive/DECISION.md) saved evaluations but earned a useful gain in only one domain.
 
-**Stages 20–22 complete.** The [four-project retrospective](DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred.
+**Stages 29–34 reviewed.** The [comparison and transfer decisions](docs/archive/REFINEMENT.md) retain 1.0.0, conventional refinement and existing integrations. Stages 35–37 remain conditional.
+
+**Stages 20–22 complete.** The [four-project retrospective](docs/DECISIONS.md#shared-automation-for-experiment-history) and [lookup check](#21-finding-prior-decisions) informed the [matched comparison](docs/archive/HISTORY_PILOT.md). Keep the [procedure](EXPERIMENTS.md#review-prior-evidence) and [entry template](docs/EXPERIMENT_RECORD.md#decision-register-entry) optional. Stage 23 integration is deferred.
 
 **Stage 14 complete.** [Regression Lab 1.0.0](https://github.com/RareLight/regression-lab/releases/tag/v1.0.0) is stable and all three consumers have adopted it. See the [1.0 release checks](#14-verify-the-10-compatibility-policy).
 
-**Framework decision after [Stages 15–19](#results-based-iteration-toward-110).** Keep 1.0.0 and the existing consumer pins. The [protocol](EXPERIMENTS.md), [worked example](examples/parcel/EXPERIMENT.md) and [consumer evidence](PILOTS.md) are published. The [hosted checks](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed. Next, use the protocol in the consumer projects and bring recurring problems back to the framework.
+**Framework decision after [Stages 15–19](#results-based-iteration-toward-110).** Keep 1.0.0 and the existing consumer pins. The [protocol](EXPERIMENTS.md), [worked example](examples/parcel/EXPERIMENT.md) and [consumer evidence](docs/archive/PILOTS.md) are published. The [hosted checks](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed.
 
 ## 1. Discover the common requirements
 - [x] Inventory both evaluation suites, marketplace, Python versions, CI and available replay evidence.
@@ -180,12 +182,12 @@ Use this decision table to score the **claim and the recommended action** separa
 | P2 · Ambiguous grading and schema contracts | A boolean or float passed as schema 1. A conflicting exact answer overrode a JSON key. An unknown result version printed as schema 1. The CLI rejects these inputs and retains a valid historical reader. |
 | Maintenance · Shared versus local rules | Parcel uses the declarative command. The plugins use adapters and the marketplace tests handoff history. Keep the common scheduler, evidence checks and agreement comparison. Keep examples, rubrics, judgment and activation local. A provider abstraction, new persistence service or automatic consensus would add migration cost without addressing these faults. |
 
-The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](DESIGN.md#compatibility-policy) before promising stability.
+The same controlled replies were replayed after the fixes. The additional pending write leaves completed records and first scores unchanged. The remaining support risk is direct imports by Prompt Workshop. See the [compatibility policy](docs/DESIGN.md#compatibility-policy) before promising stability.
 
 #### 12D. Verify compatibility and decide readiness
 
 - [x] Inventory actual imports and command use across all consumers, including direct uses of `engine.run`, `digest`, `summarize`, Codex settings and skill helpers. Classify each as supported, internal or needing migration. Identify any required change before declaring it stable.
-- [x] Update [DESIGN.md](DESIGN.md) and the [user guide](README.md) with supported Python versions, suite fields, adapter hooks, result formats, exit codes, review privacy, compatibility window and deprecation policy. Specify which historical reports can be read and which runs require the original environment.
+- [x] Update [DESIGN.md](docs/DESIGN.md) and the [user guide](README.md) with supported Python versions, suite fields, adapter hooks, result formats, exit codes, review privacy, compatibility window and deprecation policy. Specify which historical reports can be read and which runs require the original environment.
 - [x] Add or verify contract tests for documented behavior, incompatible suites, old reports, interrupted checkpoints, grading errors, CLI exits and non-destructive failure. Confirm the examples work from a clean project without private workspace files.
 - [x] Rehearse an upgrade and rollback on the parcel example. Version 0.2.0 read the 0.1.0 reports, refused to resume the old checkpoint without changing its bytes and completed a new run. Restoring the original suite and runner completed the paused trial.
 - [x] Build the final candidate wheel from a clean source snapshot. Test the installed wheel on the minimum supported Python and a current version in [offline CI](.github/workflows/test.yml). Record local and hosted results separately. Repeat the parcel rehearsal if the relevant code changed.
@@ -219,7 +221,7 @@ Each consumer installed the same immutable revision from Git in a fresh environm
 
 ### 13. Support direct Python integrations
 
-- [x] Document [execution and offline replay](DESIGN.md#python-execution-and-offline-replay). Use the same ChatGPT-only runner for the CLI and Prompt Workshop’s custom trials. Preserve separate histories and grading rules.
+- [x] Document [execution and offline replay](docs/DESIGN.md#python-execution-and-offline-replay). Use the same ChatGPT-only runner for the CLI and Prompt Workshop’s custom trials. Preserve separate histories and grading rules.
 - [x] Replace the pilot’s private helper imports. Add offline verification for completed trials and negative tests for changed prompts, scheduling, grades and damaged evidence.
 - [x] Rehearse upgrades and rollback across Parcel and all three consumers. Earlier reports remained readable and rejected cross-version resumes preserved the old checkpoints.
 - [x] Publish the [signed 0.3.0 prerelease](https://github.com/RareLight/regression-lab/releases/tag/v0.3.0) and verify the installed Git revision in each consumer.
@@ -234,12 +236,12 @@ All 89 consumer tests passed in fresh environments. The new verifier reproduced 
 | Project Realignment | [Passed at `42cf3af`](https://github.com/RareLight/project-realignment/actions/runs/52298425086) | `505e11b` |
 | Plugin Marketplace | [Passed at `e765fee`](https://github.com/RareLight/plugin-marketplace/actions/runs/52298429403) | `bc40a2c` |
 
-The plugin versions stayed unchanged and both source package trees matched the marketplace copies. Restore the complete consumer revision with its original environment for unfinished 0.2.0 trials. The direct integration migration is complete. The [1.x compatibility policy](DESIGN.md#compatibility-policy) was adopted in stage 14.
+The plugin versions stayed unchanged and both source package trees matched the marketplace copies. Restore the complete consumer revision with its original environment for unfinished 0.2.0 trials. The direct integration migration is complete. The [1.x compatibility policy](docs/DESIGN.md#compatibility-policy) was adopted in stage 14.
 
 ### 14. Verify the 1.0 compatibility policy
 
 - [x] Pin Node 24 actions and schedule weekly GitHub Actions updates in all four repositories. Verify hosted checks and annotations.
-- [x] Adopt the [compatibility policy](DESIGN.md#compatibility-policy) and retain [historical test inputs](tests/compat/README.md).
+- [x] Adopt the [compatibility policy](docs/DESIGN.md#compatibility-policy) and retain [historical test inputs](tests/compat/README.md).
 - [x] Check the existing scheduler with positive, negative and unresolved grades. Fix false critical stops and retain real marker controls.
 - [x] Verify the release wheel, old reports, replay, refusal to resume incompatible runs and rollback. Challenge the tests with deliberate faults.
 - [x] Verify hosted checks, publish the signed release and compare the downloaded wheel to the tested build.
@@ -273,7 +275,7 @@ The goal is for a new project to run a defensible experiment, resume it after an
 
 ### 15. Document the experiment protocol
 
-- [x] Map one recent improvement and one simplification to the [existing commands](README.md#run-levels) and [Python interfaces](DESIGN.md#python-execution-and-offline-replay). Identify which steps required manual judgment or repeated bookkeeping.
+- [x] Map one recent improvement and one simplification to the [existing commands](README.md#run-levels) and [Python interfaces](docs/DESIGN.md#python-execution-and-offline-replay). Identify which steps required manual judgment or repeated bookkeeping.
 - [x] Write a short protocol and a copyable experiment record. Link both from the user guide. Show how a routine fix can stop after a reproduction and a valid control, and when uncertainty, interacting changes or suspect checks justify a comparison.
 - [x] Start the record with the decision, hypothesis, observation that would disprove it, protected behavior, unacceptable outcomes, meaningful benefit, cost limit and stopping rule. Derive expectations from requirements independently of the baseline.
 - [x] Capture the baseline revision, proposed alternatives, changed variable, matched inputs, environment, grader or rubric, run names and evidence locations. Include case selection, order, model settings where relevant, repeat policy and any planned independent review.
@@ -316,22 +318,22 @@ Use the linked reports as historical evidence. Reused examples count as known co
 
 ### 19. Verify compatibility and decide on release
 
-- [x] Review the combined changes against the [1.x compatibility policy](DESIGN.md#compatibility-policy). Check existing commands, exit codes, adapters, stored reports, review integrity and offline defaults. Document any optional additions and migration steps.
+- [x] Review the combined changes against the [1.x compatibility policy](docs/DESIGN.md#compatibility-policy). Check existing commands, exit codes, adapters, stored reports, review integrity and offline defaults. Document any optional additions and migration steps.
 - [x] Verify instructions, links, example outputs and privacy in a clean checkout. Run the framework suite and Parcel offline. For runner changes, repeat the [upgrade and rollback rehearsal](#12d-verify-compatibility-and-decide-readiness) with the built wheel, historical evidence and all three consumers.
 - [x] Confirm routine CI remains offline and separate from publication. Record local and hosted results, gaps, tested revisions and rollback steps. Make individual release and adoption decisions for the framework and consumers.
 - [x] Decide whether the evidence justifies 1.1.0, a documentation update alone or further work. If shipping, verify the published artifact against the tested build. For each adopting consumer, update the exact dependency and suite version together and verify its CI.
 
 ### Evidence and handoff
 
-- **15–16.** The [record](EXPERIMENT_RECORD.md) and [Parcel walkthrough](examples/parcel/EXPERIMENT.md) were exercised with a Git archive of `056b85c` and the released 1.0.0 wheel on Python 3.12.16. The documented shell blocks reproduced all five runs, the one-call pause and resume, rejection across different answer keys and the independent padded boundary check. The [published walkthrough](https://github.com/RareLight/regression-lab/blob/4d29be146399fbf60a21b73fa0225eb28a72ce35/examples/parcel/EXPERIMENT.md) matches the tested copy.
-- **17.** The [three consumer pilots](PILOTS.md) tested the scope of existing checks with controlled faults and restored each control. Offline replay verified 50 prior responses. The earlier peer review remained at 29/30 agreements. No new model behavior was measured. The coordinator's depth decision and fresh installed trials remain consumer tasks.
-- **18.** The [automation review](PILOTS.md#automation-decisions) found a narrower remedy. Identify the exact assertion for each claim and check that it fails on the intended fault. All three faults survived the offline smoke command alone and all three were caught by the named tests. No shared code change was accepted, so additional runner fault tests and migration work do not apply.
+- **15–16.** The [record](docs/EXPERIMENT_RECORD.md) and [Parcel walkthrough](examples/parcel/EXPERIMENT.md) were exercised with a Git archive of `056b85c` and the released 1.0.0 wheel on Python 3.12.16. The documented shell blocks reproduced all five runs, the one-call pause and resume, rejection across different answer keys and the independent padded boundary check. The [published walkthrough](https://github.com/RareLight/regression-lab/blob/4d29be146399fbf60a21b73fa0225eb28a72ce35/examples/parcel/EXPERIMENT.md) matches the tested copy.
+- **17.** The [three consumer pilots](docs/archive/PILOTS.md) tested the scope of existing checks with controlled faults and restored each control. Offline replay verified 50 prior responses. The earlier peer review remained at 29/30 agreements. No new model behavior was measured. The coordinator's depth decision and fresh installed trials remain consumer tasks.
+- **18.** The [automation review](docs/archive/PILOTS.md#automation-decisions) found a narrower remedy. Identify the exact assertion for each claim and check that it fails on the intended fault. All three faults survived the offline smoke command alone and all three were caught by the named tests. No shared code change was accepted, so additional runner fault tests and migration work do not apply.
 - **19.** All 37 framework tests and the four Parcel controls passed with the installed release. Consumer validation and offline suites passed. The public interfaces, Python support, suite and report formats, published wheel, workflows and three consumer pins are unchanged. Keep the released wheel and restore the prior documentation for rollback. No artifact release or consumer upgrade is planned.
 - [x] The [hosted workflow for `4d29be1`](https://github.com/RareLight/regression-lab/actions/runs/52324047904) passed the installed-wheel tests and Parcel smoke checks on CPython 3.10 through 3.15. The full experimental walkthrough ran locally. Reopen runner development if a reproducible gap remains after following the protocol.
 
 ### 21. Finding prior decisions
 
-We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-the-fault) again and reviewed the consumer reports against the current package files. The reviewed registers cover eight topics. The following diagnostic tested whether a fresh session could identify a topic from a question.
+We checked the [three deliberate faults](docs/DECISIONS.md#which-assertion-catches-the-fault) again and reviewed the consumer reports against the current package files. The reviewed registers cover eight topics. The following diagnostic tested whether a fresh session could identify a topic from a question.
 
 - We used isolated, tool-free Codex CLI 0.180.0 sessions with gpt-6.3-astra at low effort. Each lookup received eight synthetic questions together and a sorted list of the eight second-level register headings. No project files, private runs or prior messages were accessible. A match required the exact heading of the owning topic.
 - The first lookup matched 6/8. The repeat matched 5/8. Both missed the optional guide link and the unwaived score of 12. The repeat also missed checkpoint recovery. Adding each entry's opening decision paragraph to the headings produced 8/8 matches on the same questions. Separate answer checks with the two originally missed entries recovered the decisions, limits and relevant reports.
@@ -342,61 +344,67 @@ We checked the [three deliberate faults](DECISIONS.md#which-assertion-catches-th
 - [x] Freeze the cutoff, candidate, decision criteria, eight screening pairs and four reserved pairs. Verify that both configurations have the same report choices and receive no future outcomes.
 - [x] Compare independent selections and recommendations. Save blind judgments and disagreements before revealing labels. Verify the selected texts and replay all 48 author replies.
 - [x] Check the frozen workflow against the reserved pairs. Neither configuration gained a decision on the screen, so no split required a repeat or revision.
-- [x] Record the [decision and limitations](HISTORY_PILOT.md#review-and-limitations). Revisit selective retrieval only if actual reviews repeatedly miss prior evidence. Carry the unsupported zero assumption into semantic preservation testing.
+- [x] Record the [decision and limitations](docs/archive/HISTORY_PILOT.md#review-and-limitations). Revisit selective retrieval only if actual reviews repeatedly miss prior evidence. Carry the unsupported zero assumption into semantic preservation testing.
 
 ### 26. Check model compatibility and independent grading
 
-- [x] Freeze the [matched requests, historical evidence and released packages](MODEL_COMPARISON.md#design). Collect 48 first replies and 16 scheduled repeats across four author configurations. Verify all 64 offline.
-- [x] Calibrate two reviewers, include six archived replies and preserve original scores before adjudication. [Audit and recheck](MODEL_COMPARISON.md#reviewer-agreement-and-audit) the effect of omitted evidence and unclear coverage criteria.
-- [x] Record [where behavior transferred](MODEL_COMPARISON.md#results-by-task), remaining uncertainty, cost and reopening conditions. Update the experimental procedure and record. Keep the runner, consumer pins and packages unchanged.
+- [x] Freeze the [matched requests, historical evidence and released packages](docs/archive/MODEL_COMPARISON.md#design). Collect 48 first replies and 16 scheduled repeats across four author configurations. Verify all 64 offline.
+- [x] Calibrate two reviewers, include six archived replies and preserve original scores before adjudication. [Audit and recheck](docs/archive/MODEL_COMPARISON.md#reviewer-agreement-and-audit) the effect of omitted evidence and unclear coverage criteria.
+- [x] Record [where behavior transferred](docs/archive/MODEL_COMPARISON.md#results-by-task), remaining uncertainty, cost and reopening conditions. Update the experimental procedure and record. Keep the runner, consumer pins and packages unchanged.
 
 ### 27. Maintain the regression suites
 
-- [x] Connect the [short failure record](EXPERIMENT_RECORD.md#from-a-reported-failure) to the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle). Keep synthetic reproductions and controls with their owners.
+- [x] Connect the [short failure record](docs/EXPERIMENT_RECORD.md#from-a-reported-failure) to the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle). Keep synthetic reproductions and controls with their owners.
 - [x] Check the cadence against the four offline workflows and separate targeted, release, model and installed checks. Retain the existing weekly monitoring.
-- [x] Complete a [maintenance review](PILOTS.md#maintenance-review). Challenge existing tests with initial and reserved faults, verify the replacement against the old fault and review duplicate calls, stale claims, automation and release costs.
+- [x] Complete a [maintenance review](docs/archive/PILOTS.md#maintenance-review). Challenge existing tests with initial and reserved faults, verify the replacement against the old fault and review duplicate calls, stale claims, automation and release costs.
 
 ### 28. Formalize the method and experimental controls
 
-- [x] Define [bounded evolutionary refinement](EVOLUTION.md), when to use it and how to compare alternatives without exposing reserved cases. Add [optional branch history](EXPERIMENT_RECORD.md#optional-branch-history) to the private record.
-- [x] Rehearse [Parcel selection](examples/parcel/SELECTION.md) with Regression Lab 1.0.0. Replayed 38 local replies. Two complementary parents survived until a stronger child passed both protections and all four selection cases. The example refused an extra call.
+- [x] Define [bounded evolutionary refinement](experiments/EVOLUTION.md), when to use it and how to compare alternatives without exposing reserved cases. Add [optional branch history](docs/EXPERIMENT_RECORD.md#optional-branch-history) to the private record.
+- [x] Rehearse [Parcel selection](experiments/SELECTION.md) with Regression Lab 1.0.0. Replayed 38 local replies. Two complementary parents survived until a stronger child passed both protections and all four selection cases. The example refused an extra call.
 - [x] Verify the exercise rejects six deliberate faults in temporary copies. These bypassed the veto, dropped a specialist, kept a redundant tie, admitted a paused run, accepted unresolved evidence or exceeded the allowance. All 37 framework tests and four offline Parcel checks passed. Runner, packages and pins are unchanged.
 
 ### 29–33. Compare refinement methods and check consumer transfer
 
-- [x] Record the [shared first edit](REFINEMENT.md#a-shared-first-edit), independent scores, spend and lack of divergent selection.
-- [x] Review [consumer outcomes](REFINEMENT.md#consumer-transfer), preserve original grading and check transfer separately from installation.
+- [x] Record the [shared first edit](docs/archive/REFINEMENT.md#a-shared-first-edit), independent scores, spend and lack of divergent selection.
+- [x] Review [consumer outcomes](docs/archive/REFINEMENT.md#consumer-transfer), preserve original grading and check transfer separately from installation.
 
 ### 33B. Independent software pilot
 
-- [x] Run the [synthetic catalog](examples/catalog/README.md). Compare fixed and searched configurations, check all 64 against a reference and confirm on a second distribution. Record the storage and timing trade-offs.
+- [x] Run the [synthetic catalog](experiments/catalog/README.md). Compare fixed and searched configurations, check all 64 against a reference and confirm on a second distribution. Record the storage and timing trade-offs.
 - [x] Repeat the deterministic analysis and replay 744 replies. Keep fast test checks in CI and timing out of pass criteria.
 
 ### 34. Promotion decision
 
-- [x] Record the [promotion decision and reopening conditions](REFINEMENT.md#decisions-after-the-pilots). The experiment needed no shared runtime changes.
+- [x] Record the [promotion decision and reopening conditions](docs/archive/REFINEMENT.md#decisions-after-the-pilots). The experiment needed no shared runtime changes.
 
 ### 34A. Capture ordinary outcomes
 
-- [x] Extend the existing [record](EXPERIMENT_RECORD.md#ordinary-development). Rehearse three retrospective decisions, including a comparison that stopped early and a grader correction. Treat quota interruptions as operational events.
+- [x] Extend the existing [record](docs/EXPERIMENT_RECORD.md#ordinary-development). Rehearse three retrospective decisions, including a comparison that stopped early and a grader correction. Treat quota interruptions as operational events.
 - [x] Try it prospectively on benchmark design. Link the follow-up correction to that decision.
-- [x] Review the Workshop and Realignment revisions. [Separate repeated evidence from duplicated work](EVIDENCE.md#plugin-maintenance-review), keep the discriminating controls and remove duplicate attribution fields from short records.
+- [x] Review the Workshop and Realignment revisions. [Separate repeated evidence from duplicated work](docs/EVIDENCE.md#plugin-maintenance-review), keep the discriminating controls and remove duplicate attribution fields from short records.
 
 ### 34B. Check benchmark structure
 
-- [x] Document the six [public tasks](examples/benchmarks/README.md), alternatives, constraints, gains, evidence limits and private split procedure.
-- [x] Enumerate the small spaces. Verify different parent choices, early stopping, noise, late failure, adversarial controls, deterministic replay and resumption. Run the [offline tests](examples/benchmarks/test_v1.py) in CI.
+- [x] Document the six [public tasks](experiments/benchmarks/README.md), alternatives, constraints, gains, evidence limits and private split procedure.
+- [x] Enumerate the small spaces. Verify different parent choices, early stopping, noise, late failure, adversarial controls, deterministic replay and resumption. Run the [offline tests](experiments/benchmarks/test_v1.py) in CI.
 
 ### 34C–34D. Compare methods and test prospective choices
 
 - [x] Freeze the private splits and comparison budget. Compare conventional engineering, random, local and evolutionary methods. Report measured cost, uncertainty, failures and the first different choice.
-- [x] Confirm both groups of locked finalists, replay the original histories after the tie correction and [report paired outcomes](examples/benchmarks/ORDERING.md#frozen-orders-on-unseen-workloads). Keep the current workflow.
-- [x] Check predictions on fresh scheduling and batching workloads and two synthetic prompt tasks under two model settings. [Retain manual choice](examples/benchmarks/DECISION.md#decision-and-reopening-conditions). Revisit after recurring misses or material changes.
+- [x] Confirm both groups of locked finalists, replay the original histories after the tie correction and [report paired outcomes](docs/archive/ORDERING.md#frozen-orders-on-unseen-workloads). Keep the current workflow.
+- [x] Check predictions on fresh scheduling and batching workloads and two synthetic prompt tasks under two model settings. [Retain manual choice](docs/archive/DECISION.md#decision-and-reopening-conditions). Revisit after recurring misses or material changes.
+
+### Maintenance after 34D
+
+- [x] Consolidate the ordinary and reported-failure records. Separate advanced checks, experiments requiring user approval and historical studies. Keep the maintenance and checklist links used by consumers.
+- [x] Move supporting guides to [docs](docs/DESIGN.md), completed reports to the [archive](docs/archive/REFINEMENT.md#research-archive) and research fixtures to [experiments](experiments/benchmarks/README.md). Keep the [older formats](tests/compat/README.md) under active test for 1.x compatibility.
+- [x] Verify the offline example, pause and resume, faulty key, restored comparison and all three consumer suites. [Review CI cost and coverage](docs/DECISIONS.md#choosing-a-refinement-method).
 
 ### 35–37. Conditional work
 
 - [ ] If repeated work warrants it, qualify an existing tool in isolation before integration.
-- [ ] If a real consumer supplies a bounded problem, compare against a credible engineered solution with new expectations and fresh workloads.
+- [ ] If a real consumer supplies a bounded problem, compare against a credible engineered solution with fresh workloads. Seek approval for search only after focused repairs stall.
 - [ ] If a distinctive name is justified, rehearse migration and rollback separately, preserving 1.x compatibility.
 
 **Next maintenance review.** Start with the next real finding, material environment change or release candidate. Revisit claims affected by that event. Record actual duplication if equivalent live work is scheduled twice.

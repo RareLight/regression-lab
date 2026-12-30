@@ -11,7 +11,7 @@ This is one synthetic regression scheduling problem. It tests a decision in a wo
 - The unchanged order is the rollback option. The engineered order repeatedly picks the check that detects the most remaining incidents per cost, forcing the gate when due. This uses direct knowledge of the selection incidents and up to 28 marginal counts. The three searches see only the two totals for each order they request. None sees the confirmation families.
 - Uniform random search samples legal orders without replacement after the common start. Local search swaps two checks of the lowest-total incumbent. Branch retention changes only the parent rule. Keep orders that no other order beats on one selection family while matching or beating the other. Keep the first on ties. Expand the least tried survivor, then the earliest. Both swap methods draw an unseen legal neighbor, with a uniform restart if exhausted. No crossover, critique or adaptive screening.
 - Each search gets 24 distinct evaluations including the start. Record the first result saving at least 5% over the start with no selection family more than 10% worse. Continue to the cap for comparison. Rotate and reverse method order. Use matched seeds 0–31 and 32–63, fresh histories and no score sharing. Pick one finalist per method per group across all its attempts by total, then worst family, then lexical order. Freeze both groups before confirmation. Per-seed results measure consistency. A pooled finalist costs the whole group.
-- To earn further use, require at least 5% savings over each simpler alternative in **both** rounds, no family over 10% worse than direct engineering, no protection failure and actual divergence for the branch comparison. A broken check or incomplete evidence blocks a win. The [registration](../../EXPERIMENT_RECORD.md#optional-search-controls) was completed locally before proposals at base `4008309`. Its SHA-256 begins `0ed4b4a41890581b`. The frozen finalist manifest begins `1b922311decac281`.
+- To earn further use, require at least 5% savings over each simpler alternative in **both** rounds, no family over 10% worse than direct engineering, no protection failure and actual divergence for the branch comparison. A broken check or incomplete evidence blocks a win. The [registration](../EXPERIMENT_RECORD.md#optional-search-controls) was completed locally before proposals at base `4008309`. Its SHA-256 begins `0ed4b4a41890581b`. The frozen finalist manifest begins `1b922311decac281`.
 
 ## Selection and cost
 
@@ -52,13 +52,13 @@ The direct, local and retained orders were identical within each group. Against 
 
 Two deterministic checks graded anonymous claims in different orders, one by first completion time and one by charging all incidents still active at each check. Both distinguished a valid score from a one-unit error and rejected a late gate. Both accepted all 30 actual claims and rejected all 30 one-unit undercounts. These were arithmetic checks with preserved first verdicts. There were no human or model ratings. All legal orders on the eight opened families agreed across the scoring implementations.
 
-An independent replay caught a representation bug. Equal score pairs read as JSON lists could survive twice when compared with tuples. The original optimizer received tuples. After normalizing the duplicate check, list and tuple replays reproduced every original proposal, cost, parent and finalist. The new [test](test_ordering.py) protects that tie rule.
+An independent replay caught a representation bug. Equal score pairs read as JSON lists could survive twice when compared with tuples. The original optimizer received tuples. After normalizing the duplicate check, list and tuple replays reproduced every original proposal, cost, parent and finalist. The new [test](../../experiments/benchmarks/test_ordering.py) protects that tie rule.
 
 Run the public smoke example and controls from the repository root with Python 3.10 or later.
 
 ```sh
-python examples/benchmarks/ordering.py
-python -m unittest discover -s examples/benchmarks -v
+python experiments/benchmarks/ordering.py
+python -m unittest discover -s experiments/benchmarks -v
 ```
 
-The [example](ordering.py) contains the policies and a separate small demonstration. Exact incident assignments, mappings, first claims, hashes and replay scripts stay in the owner's private study directory. The public controls cannot reproduce private totals by themselves. No framework API, CI network requirement or plugin behavior changed.
+The [example](../../experiments/benchmarks/ordering.py) contains the policies and a separate small demonstration. Exact incident assignments, mappings, first claims, hashes and replay scripts stay in the owner's private study directory. The public controls cannot reproduce private totals by themselves. No framework API, CI network requirement or plugin behavior changed.

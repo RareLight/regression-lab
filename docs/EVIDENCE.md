@@ -16,15 +16,15 @@ These are retrospective examples, selected to check the record. They cannot esti
 | Decision and source | Observation | Action and next check |
 | --- | --- | --- |
 | Retirement Planning follow-up review, private revision comparison | The original checks passed. Replaying the corrected suite against the reviewed change exposed six related failures in one new comparison path. The corrected snapshot passed the same checks. | Record one introduced defect. Keep a change that invalidates reuse together with a valid neighbor. Leave separate working-copy findings unattributed when the reviewed snapshot is missing. |
-| Regression Lab, [short instruction repair](REFINEMENT.md#a-shared-first-edit), protocol at `559504c` | The first shared revision grew from 16 to 19 words. Both copies passed all six fresh cases after the original passed three. The entire study used 49 calls. | Stop on saturation. To compare methods, first show that distinct eligible parents can survive. |
-| Project Realignment and Regression Lab, [reviewer correction](REFINEMENT.md#consumer-transfer), reported at `c09e682` | Both reviewers missed the same source facts. Four of six judgments changed when that evidence was supplied. The two unknown-contract failures survived. | Keep the original scores and correction separate. Require a calibration pair that depends on the same kind of source facts. Recheck a surviving unsupported claim independently. |
+| Regression Lab, [short instruction repair](archive/REFINEMENT.md#a-shared-first-edit), protocol at `559504c` | The first shared revision grew from 16 to 19 words. Both copies passed all six fresh cases after the original passed three. The entire study used 49 calls. | Stop on saturation. To compare methods, first show that distinct eligible parents can survive. |
+| Project Realignment and Regression Lab, [reviewer correction](archive/REFINEMENT.md#consumer-transfer), reported at `c09e682` | Both reviewers missed the same source facts. Four of six judgments changed when that evidence was supplied. The two unknown-contract failures survived. | Keep the original scores and correction separate. Require a calibration pair that depends on the same kind of source facts. Recheck a surviving unsupported claim independently. |
 
 **What earned its place.** The before-and-after check established cause, the first result justified stopping, and the source link distinguished a broken evaluation from a remaining defect. Calls and instruction growth help interpret the repair. The historical review lacks comparable effort measurements, so no time saving is claimed. Keep costs optional and avoid a mandatory category list or a separate reporting system.
 
 ## First prospective use
 
-- **Decision.** Starting from Lab `c09e682`, can the [offline benchmarks](examples/benchmarks/README.md) show both when to stop and when two methods can choose different viable parents?
-- **Observation.** Parcel reached zero errors. The cache rules chose different parents. A [test](examples/benchmarks/test_v1.py) caught the triage rule assigning FLAG to blank and null IDs without a specification. Keeping those outcomes unresolved fixed the check. All nine tests passed without model calls.
+- **Decision.** Starting from Lab `c09e682`, can the [offline benchmarks](../experiments/benchmarks/README.md) show both when to stop and when two methods can choose different viable parents?
+- **Observation.** Parcel reached zero errors. The cache rules chose different parents. A [test](../experiments/benchmarks/test_v1.py) caught the triage rule assigning FLAG to blank and null IDs without a specification. Keeping those outcomes unresolved fixed the check. All nine tests passed without model calls.
 - **Action.** Keep the correction with this one design decision. Use the public cases for development and reserve independent tasks for comparison.
 
 ## Plugin maintenance review

@@ -1,8 +1,8 @@
 # Rehearse branch selection offline
 
-Use this exercise to check the [selection rules](../../EVOLUTION.md#select-parents-and-a-finalist) before running a search. It uses six prewritten predicates and a fixed answer key. It tests process decisions without measuring prompt quality or producing a method comparison.
+Use this exercise to check the [selection rules](EVOLUTION.md#select-parents-and-a-finalist) before running a search. It uses six prewritten predicates and a fixed answer key. It tests process decisions without measuring prompt quality or producing a method comparison.
 
-The [Parcel contract](parcel.py) makes handling manual only above 50,000 grams. Leading zeros have no effect. Protect the ordinary inputs 49999 and 50001. On the four selection inputs, record which cases each candidate passes. All predicates receive the entire set here so we can inspect even a disqualified candidate. Order equally successful candidates by simplicity, then creation order.
+The [Parcel contract](../examples/parcel/parcel.py) makes handling manual only above 50,000 grams. Leading zeros have no effect. Protect the ordinary inputs 49999 and 50001. On the four selection inputs, record which cases each candidate passes. All predicates receive the entire set here so we can inspect even a disqualified candidate. Order equally successful candidates by simplicity, then creation order.
 
 | Candidate | Change from parent | Selection wins among 50000, 050000, 050001, 100000 | Decision |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ def check(path, name, tasks, limit):
         global spent
         assert spent < 38
         spent += 1
-        return {"response": "manual" if rules[name](value) else "standard"}
+        return {"response": "manual" if rules[name](../examples/parcel/value) else "standard"}
 
     return engine.run(path, arms, tasks, reply, limit, inputs=[name],
                       raw=True, repeat=False)

@@ -11,7 +11,7 @@ The [test ordering study](ORDERING.md) supplied the starting hypothesis. A direc
 3. **Search locally** if the repair still misses and there is budget after reserving confirmation. Consider retaining alternatives only when interacting changes produce opposite gains in the two groups, both choices respect protections and there is room to try both. Without budget keep the best safe conventional option.
 4. **Confirm separately.** Compare each locked choice to the original on new data. Reject a new protected failure, lost correct answer or over 10% extra work in either numerical group. Do not count a gain below 5% over conventional work, or fewer than one additional correct answer on an exact task.
 
-The [frozen example](decision.py) uses only the two measured groups and pre-existing flags. Recurrent failures and unsuccessful prior repairs motivate investigation. They supply no bonus points. A prediction chooses how to spend the remaining budget. It cannot authorize adoption. The owner can decline search or revert to the original at any point.
+The [frozen example](../../experiments/benchmarks/decision.py) uses only the two measured groups and pre-existing flags. Recurrent failures and unsuccessful prior repairs motivate investigation. They supply no bonus points. A prediction chooses how to spend the remaining budget. It cannot authorize adoption. The owner can decline search or revert to the original at any point.
 
 ## Design and accounting
 
@@ -56,6 +56,6 @@ Keep the conventional approach and the independent transfer check. Reopen the qu
 
 ## Verification
 
-Run the [decision controls](test_decision.py) with `python -m unittest discover -s examples/benchmarks -v`. They exercise abstention, decision timing, thresholds, conflicting objectives and the reserved budget. The example takes two complete nonnegative group counts. The caller establishes whether the evidence is usable and handles confirmation. No live calls run in CI.
+Run the [decision controls](../../experiments/benchmarks/test_decision.py) with `python -m unittest discover -s experiments/benchmarks -v`. They exercise abstention, decision timing, thresholds, conflicting objectives and the reserved budget. The example takes two complete nonnegative group counts. The caller establishes whether the evidence is usable and handles confirmation. No live calls run in CI.
 
 The study started at `333ac68`. The frozen numeric and model plan digests begin `37699a863d83418e` and `fe3e9f9c8a3ca114`. The corresponding pre-transfer locks begin `471d3a48528ee325` and `3f4525dc27e36107`. Exact assignments, original replies and offline replay scripts stay in the private run directory. The public controls demonstrate the rule independently of those records.

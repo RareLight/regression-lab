@@ -1,6 +1,6 @@
 # Experiment protocol pilots
 
-**Decision.** Keep the 1.0.0 runner. Add the [protocol](EXPERIMENTS.md), [record](EXPERIMENT_RECORD.md) and [Parcel walkthrough](examples/parcel/EXPERIMENT.md). In each consumer the existing project tests protected a claim that its offline smoke check did not cover. The useful change was to require evidence for each claim in the experiment record.
+**Decision.** Keep the 1.0.0 runner. Add the [protocol](../../EXPERIMENTS.md), [record](../EXPERIMENT_RECORD.md) and [Parcel walkthrough](../../examples/parcel/EXPERIMENT.md). In each consumer the existing project tests protected a claim that its offline smoke check did not cover. The useful change was to require evidence for each claim in the experiment record.
 
 ## New offline comparisons
 
@@ -20,7 +20,7 @@ To reproduce, use a disposable checkout at each linked revision. From the projec
 
 ## Applying the record to prior decisions
 
-These are retrospective checks of stored evidence. They do not establish fresh model behavior. The linked [pilot reports](IMPLEMENTATION_CHECKLIST.md#17-pilot-the-protocol-in-the-three-consumers) contain the original decisions and limits.
+These are retrospective checks of stored evidence. They do not establish fresh model behavior. The linked [pilot reports](../../IMPLEMENTATION_CHECKLIST.md#17-pilot-the-protocol-in-the-three-consumers) contain the original decisions and limits.
 
 - **Project Realignment.** Does changing the reporting rule reduce unsupported recommendations without hiding confirmed gaps? We used the 1.1.0 and 1.1.1 source snapshots and `replay.verify` on 24 prose replies and eight structured controls. All 32 replayed. The stored reviewer accepted 3/5 versus 5/5 in the screen, 0/2 versus 2/2 on selected repeats and 4/5 versus 5/5 on the reserved examples. The mechanical verdicts for prose remained unresolved. Keep the revised rule and the separate coverage controls. This cycle did not test the coordinator's choice of verification depth.
 - **Prompt Workshop.** Could Build omit an example without dropping exceptions? Replaying the 1.0.0 and 1.0.1 snapshots reproduced 14 screening replies and four selected repeat replies. The stored reviewer accepted 7/7 per variant and 2/2 per variant respectively. Eight screening replies had mechanical passes. The remaining ten replies across both phases required review. Keep the shorter text and reciprocal boundary tests. The tie establishes no accuracy gain.
@@ -42,7 +42,7 @@ The added work was three focused checks per consumer across original, fault and 
 
 ## Maintenance review
 
-**2026-12-28.** We applied the [maintenance cycle](EXPERIMENTS.md#maintenance-cycle) to two decisions. Could a changed answer key silently accept the wrong behavior? Could we avoid repeating the same model calls across repositories? We tested the first question in clean source archives and the second with simulated replies. We made no live model calls.
+**2026-12-28.** We applied the [maintenance cycle](../../EXPERIMENTS.md#maintenance-cycle) to two decisions. Could a changed answer key silently accept the wrong behavior? Could we avoid repeating the same model calls across repositories? We tested the first question in clean source archives and the second with simulated replies. We made no live model calls.
 
 ### Can an incorrect answer key pass the suite?
 
@@ -76,6 +76,6 @@ The new Workshop shipping check replaces its narrower predecessor. We gave the c
 ### Decisions to revisit
 
 - **Model transfer.** The short edits passed across all four tested models. The [longer comparison](MODEL_COMPARISON.md#results-by-task) still found unsupported actions, missing evidence and lost updates. Keep the long cases. Recheck the affected claims after material changes.
-- **Historical advice.** Keep the [targeted lookup](EXPERIMENTS.md#review-prior-evidence) optional. Reuse the current requirement as the source of truth. Older examples cannot supply a missing contract.
+- **Historical advice.** Keep the [targeted lookup](../../EXPERIMENTS.md#review-prior-evidence) optional. Reuse the current requirement as the source of truth. Older examples cannot supply a missing contract.
 - **Shared costs.** The [grader audit](MODEL_COMPARISON.md#diagnostic-recheck) required six additional calls to recalibrate and recheck 34 items. Supply the relevant source facts and separate the decision from unsupported additions before scoring. Reconsider a shared helper if repeated grading corrections across projects can be traced to the same omission.
 - **Release.** Retain the shared runner, pins and plugin versions. The demonstrated gaps were in local tests. There is no new installable candidate. Follow each owner's release procedure if a behavior change is proposed.

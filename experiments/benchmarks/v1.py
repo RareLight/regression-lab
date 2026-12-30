@@ -9,7 +9,7 @@ from regression_lab import engine, replay
 
 def parcel_errors(*, numeric, strict):
     """Use the released Parcel inputs and literal keys. Change two decisions."""
-    suite = Path(__file__).parents[1] / 'parcel' / 'evaluations' / 'suite.json'
+    suite = Path(__file__).parents[2] / 'examples' / 'parcel' / 'evaluations' / 'suite.json'
     cases = json.loads(suite.read_text())['cases']
     errors = set()
     for family in cases.values():

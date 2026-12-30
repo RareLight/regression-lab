@@ -25,11 +25,11 @@ Patch releases correct defects and security issues. Minor releases may add optio
 - **Maintenance.** Maintain the latest release of the current major series. Older lines remain available for reproducibility without guaranteed backports. A major upgrade requires an explicit project decision.
 - **Private details.** Hash functions, summary construction, Codex flags, temporary files, checkpoint layouts, saved plans and reviewer internals can change. Resume requires the original environment, source and inputs, even within one package version. Use the supported replay and review commands to inspect evidence.
 
-The [compatibility tests](tests/compat/README.md) exercise archived suites, adapters and reports against the installed wheel. Preserve these examples when extending the suite. Verify restored environments and old reports independently of new runs.
+The [compatibility tests](../tests/compat/README.md) exercise archived suites, adapters and reports against the installed wheel. Preserve these examples when extending the suite. Verify restored environments and old reports independently of new runs.
 
 ## Suite format 1
 
-The [example](examples/parcel/evaluations/suite.json) is executable documentation. `schema` is the integer 1, `framework` is the exact installed package version and `project` is a stable identifier. `inputs` contains project-relative file globs covering runner and grader dependencies. Include any fixture that could affect a result. Missing declared files fail validation. Exclude run outputs.
+The [example](../examples/parcel/evaluations/suite.json) is executable documentation. `schema` is the integer 1, `framework` is the exact installed package version and `project` is a stable identifier. `inputs` contains project-relative file globs covering runner and grader dependencies. Include any fixture that could affect a result. Missing declared files fail validation. Exclude run outputs.
 
 A family maps to independent conversations, each containing an ordered list of turns. A turn supplies a nonempty `request`, optionally a list of literal `forbidden` strings, and one of the following scoring rules.
 
@@ -89,7 +89,7 @@ Each run records the framework version, source hashes, CLI identity, configurati
 
 The 0.1.0 runner shuffled an incomplete set after each pause. Its positions could change on resume. Version 0.2.0 retains partial results in the checkpoint and reports, and writes the blind file and private ordering key only at completion. Completed `blind.json` rows retain their original format. Keep 0.1.0 environments for unfinished experiments. The new review commands require a checkpoint with recorded completion state. Earlier summaries remain readable with `report`.
 
-The [review workflow](README.md#review-prose-without-seeing-the-configurations) binds each row to the completed checkpoint checksum and private answer key. Two identical replies have distinct opaque IDs. Reveal checks the checkpoint, ordering, responses, IDs and complete judgments before writing a separate result. A changed sheet cannot overwrite a revealed decision. Preserve the original directory for any subsequent adjudication. Blinding hides configuration labels, but a response may give clues about the instructions it received. Reviewers should judge what the reply recommends, including any qualifications, independently of the heading.
+The [review workflow](../README.md#review-prose-without-seeing-the-configurations) binds each row to the completed checkpoint checksum and private answer key. Two identical replies have distinct opaque IDs. Reveal checks the checkpoint, ordering, responses, IDs and complete judgments before writing a separate result. A changed sheet cannot overwrite a revealed decision. Preserve the original directory for any subsequent adjudication. Blinding hides configuration labels, but a response may give clues about the instructions it received. Reviewers should judge what the reply recommends, including any qualifications, independently of the heading.
 
 `agreement` validates both sheets against the same checkpoint and compares verdicts only. It reads without writing, omits reasons and configuration names from its output, and uses one-based row numbers. Matching labels can conceal different reasoning or a shared error. Check labeled controls and inspect any disputed rows against the project rubric before revealing configurations. The project retains both sheets and decides how to resolve disagreements. The tool cannot establish reviewer independence.
 

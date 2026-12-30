@@ -3,8 +3,8 @@
 This offline example compares ways to improve software without making model calls. Run from the repository root with the installed framework and Python 3.10 or later.
 
 ```sh
-python -m unittest discover -s examples/catalog
-python examples/catalog/pilot.py
+python -m unittest discover -s experiments/catalog
+python experiments/catalog/pilot.py
 ```
 
 ## Contract and frozen comparison
