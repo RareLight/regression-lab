@@ -167,6 +167,49 @@ class Trials(unittest.TestCase):
             for flag, value in (("--web-search", "disabled"), ("--sandbox", "read-only")):
                 self.assertEqual(runner.command[runner.command.index(flag) + 1], value)
 
+    def test_each_call_uses_a_new_empty_profile_and_workspace(self):
+        profile = self.out / "custom"
+        profile.mkdir()
+        auth = profile / "auth.json"
+        auth.write_text("synthetic login")
+        (profile / "AGENTS.md").write_text("global instruction")
+        (profile / "config.toml").write_text("personal configuration")
+        (self.out / ".agents").mkdir()
+        homes = []
+
+        def execute(command, *, cwd, env, **kwargs):
+            home, clean = Path(env["HOME"]), Path(env["CODEX_HOME"])
+            self.assertNotIn(home, homes)
+            self.assertNotEqual(home, self.out)
+            self.assertNotEqual(clean, profile)
+            self.assertEqual(list(Path(cwd).iterdir()), [])
+            self.assertEqual(list(clean.iterdir()), [clean / "auth.json"])
+            self.assertTrue((clean / "auth.json").is_symlink())
+            self.assertTrue((clean / "auth.json").samefile(auth))
+            self.assertFalse((home / ".agents").exists())
+            self.assertNotIn("CODEX_THREAD_ID", env)
+            self.assertIn("project_root_markers=[]", command)
+            self.assertIn("project_doc_max_bytes=0", command)
+            homes.append(home)
+            (clean / "AGENTS.md").write_text("previous trial")
+            if len(homes) == 2:
+                raise subprocess.TimeoutExpired(command, 1)
+            return Mock(stdout='{"type":"item.completed","item":{"type":"agent_message","text":"OK"}}\n'
+                               '{"type":"turn.completed"}')
+
+        with patch.dict(os.environ, HOME=str(self.out), CODEX_HOME=str(profile), CODEX_THREAD_ID="parent"), \
+                patch("subprocess.check_output", side_effect=["Logged in using ChatGPT", "v1"] * 3), \
+                patch("subprocess.run", side_effect=execute):
+            runner = CodexRunner()
+            self.assertEqual(runner("first")["response"], "OK")
+            with self.assertRaises(subprocess.TimeoutExpired):
+                runner("second")
+            self.assertEqual(os.environ["CODEX_HOME"], str(profile))
+            self.assertEqual(os.environ["CODEX_THREAD_ID"], "parent")
+        self.assertFalse(any(home.exists() for home in homes))
+        self.assertEqual(auth.read_text(), "synthetic login")
+        self.assertEqual((profile / "AGENTS.md").read_text(), "global instruction")
+
     def test_unexpected_tools_and_incomplete_turns_fail(self):
         with patch("subprocess.check_output", side_effect=["Logged in using ChatGPT", "v1"] * 3), patch(
                 "subprocess.run") as execute:

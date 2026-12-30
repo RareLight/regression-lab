@@ -27,6 +27,12 @@ Patch releases correct defects and security issues. Minor releases may add optio
 
 The [compatibility tests](../tests/compat/README.md) exercise archived suites, adapters and reports against the installed wheel. Preserve these examples when extending the suite. Verify restored environments and old reports independently of new runs.
 
+## Live context isolation
+
+A fresh working directory and `--ignore-user-config` alone can still expose global `AGENTS.md` and user skills. The updated runner advertises `CodexRunner.isolated_profiles` and gives each call a new temporary home, Codex profile and empty workspace. It removes inherited parent-session identifiers and disables project root discovery and project documents, including when a temporary directory sits inside a repository. Only the existing file-backed login is linked into the new profile. Profile or authentication failures stop the call without retrying in the original profile. File-backed login requires symbolic link support.
+
+This controls local instruction sources, not built-in model behavior, provider policies or the text a caller explicitly supplies. To test a deployment with project guidance, supply a frozen copy as a separate condition. Preserve required host policies. Keep historical checkpoints for replay. Use new runs for comparisons where isolation matters. For example, a global rule requiring explanatory prose can affect a label-only test in the earlier environment. The same rule must now be supplied explicitly to test that interaction.
+
 ## Suite format 1
 
 The [example](../examples/parcel/evaluations/suite.json) is executable documentation. `schema` is the integer 1, `framework` is the exact installed package version and `project` is a stable identifier. `inputs` contains project-relative file globs covering runner and grader dependencies. Include any fixture that could affect a result. Missing declared files fail validation. Exclude run outputs.

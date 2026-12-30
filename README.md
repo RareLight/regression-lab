@@ -1,6 +1,6 @@
 # Regression Lab
 
-Check a change against the behavior a project promises. The project owns the requirements, fixtures and release decision. Regression Lab runs matched cases, saves checkpoints and compares results. The installed 1.0.0 wheel uses only the Python standard library.
+Check a change against the behavior a project promises. The project owns the requirements, fixtures and release decision. Regression Lab runs matched cases, saves checkpoints and compares results. The installed 1.0.1 wheel uses only the Python standard library.
 
 ## Try it offline
 
@@ -52,6 +52,8 @@ regression resume --live --name pair --limit 12
 regression report --name pair
 ```
 
+Each model call starts with a temporary user home, Codex profile and workspace. An existing file-backed ChatGPT login is linked for the duration of the call. The runner disables project document loading and parent project discovery. Pass any intentional guidance explicitly. A fresh run is required when the earlier result may depend on global or project instructions. See [isolation and compatibility](docs/DESIGN.md#live-context-isolation).
+
 The limit applies to new calls per invocation. Resume after an interruption or allowance reset. A configuration split triggers at most one matched repeat of the entire family. Ties stop after the first pass. A detected forbidden marker blocks further calls. Never infer safety from the absence of a marker alone.
 
 If a grader errors after a reply arrives, resume with the same environment and inputs to retry scoring without reissuing that request. Keep the old directory if the fix changes the adapter or framework. Use a new run name for a changed experiment.
@@ -84,6 +86,8 @@ Use the original environment and input snapshots. A changed experiment needs a n
 ## Upgrading during 1.x
 
 The [compatibility policy](docs/DESIGN.md#compatibility-policy) covers commands, suite and report formats, adapters and supported Python calls. Update the pinned revision and suite version together. Keep the original environment for interrupted work. See the [frozen examples](tests/compat/README.md) for upgrade checks.
+
+Version 1.0.1 isolates the user profile for each live call. Pin the new revision and update the suite framework together before starting a new run. Previous reports remain readable.
 
 In 1.0.0, only a failing grade can trigger a forbidden-marker stop. A passing or unresolved explanation starting with `Forbidden marker` could previously stop the experiment. Custom graders that detect a transformed marker must return `fail` with that prefix. Literal markers still stop before custom grading.
 
